@@ -82,7 +82,7 @@ blocks:
         image_position: "left"
         items:
           - "We do not want data we don't need and prefer deleting data over trying to protect it."
-          - "No analytics, trackers, website-, mail- or ssh auth logs."
+          - "No analytics, trackers, mail- or ssh auth logs. Website hosting and request processing: see <a href=\"/documentation/privacy-information/#website-privacy-information\">Website Privacy Information</a>."
           - "You download and delete mail from our servers yourself. Mail you do not delete is deleted after 14 days."
 
       - title: "Private Payment"

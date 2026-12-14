@@ -21,6 +21,8 @@ Formal company registration details, postal address, and any legally required st
 
 privacy.fish servers are located in Norwegian data centers. The service is designed around the legal obligations that apply in Norway while retaining as little useful data as possible.
 
+Website delivery uses Cloudflare. Statements about Norwegian hosting refer to the mail-service infrastructure, not to this website’s delivery.
+
 We disclose only the minimum data legally required and challenge overbroad requests where legally possible.
 
 ## Service position

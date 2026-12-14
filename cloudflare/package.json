@@ -1,0 +1,16 @@
+{
+  "name": "privacy-fish-archive",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "verify": "node verify.mjs",
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

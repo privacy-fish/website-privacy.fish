@@ -41,7 +41,7 @@ reading_time_suffix = "min read"
 description = "A privacy-first email service built to minimize retained data, attack surface, and trust. Private and secure access to the internet is a human right."
 resources_heading = "Resources"
 legal_heading = "Legal"
-jurisdiction_note = "Hosted in Norway. Built to retain as little useful data as possible."
+jurisdiction_note = "Hosted in Norway. Built to retain as little useful data as possible. Website delivery uses Cloudflare. Statements about Norwegian hosting refer to the mail-service infrastructure, not to this website’s delivery."
 copyright_tagline = "Privacy-first email, by design."
 
 [[params.footer.resources]]
@@ -110,7 +110,7 @@ reading_time_suffix = "Min. Lesezeit"
 description = "Ein datenschutzorientierter E-Mail-Dienst, der gespeicherte Daten, Angriffsfläche und Vertrauen minimiert. Privater und sicherer Zugang zum Internet ist ein Menschenrecht."
 resources_heading = "Ressourcen"
 legal_heading = "Rechtliches"
-jurisdiction_note = "In Norwegen gehostet. Gebaut, um so wenig nützliche Daten wie möglich zu speichern."
+jurisdiction_note = "In Norwegen gehostet. Gebaut, um so wenig nützliche Daten wie möglich zu speichern. Die Website wird über Cloudflare ausgeliefert. Angaben zum Hosting in Norwegen beziehen sich auf die Infrastruktur des E-Mail-Dienstes, nicht auf die Auslieferung dieser Website."
 copyright_tagline = "Privacy-first E-Mail, by design."
 
 [[languages.de.params.footer.resources]]

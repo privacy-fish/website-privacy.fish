@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="de" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<title>Referenzen | privacy.fish</title>
+
+<meta name="description" content="Referenzhinweise zu Kontolimits, unterstützten Domains, Speicherdauer, Kompatibilität und operativen Annahmen.">
+<meta name="author" content="privacy.fish">
+
+<link rel="canonical" href="https://privacy.fish/de/documentation/references/">
+
+  <link rel="alternate" hreflang="en-US" href="https://privacy.fish/documentation/references/">
+
+  <link rel="alternate" hreflang="de-DE" href="https://privacy.fish/de/documentation/references/">
+
+
+  
+    
+      <link rel="alternate" hreflang="x-default" href="https://privacy.fish/documentation/references/">
+    
+  
+    
+  
+
+
+
+
+  
+  
+    <link rel="preload" as="image" href="/images/logo.svg" fetchpriority="high">
+  
+
+
+<script defer src="/js/site.js"></script>
+
+  
+  
+    
+      
+        <link rel="stylesheet" href="/css/main.fb4a1f3f2e5e5ee26fc03b846c7a7a3826a0bf94345f04cf7e04c336ec88c41d.css" integrity="sha256-&#43;0ofPy5eXuJvwDuEbHp6OCagv5Q0XwTPfgTDNuyIxB0=" crossorigin="anonymous" />
+      
+    
+  
+
+
+
+<meta property="og:url" content="https://privacy.fish/de/documentation/references/">
+  <meta property="og:site_name" content="privacy.fish">
+  <meta property="og:title" content="Referenzen">
+  <meta property="og:description" content="Referenzhinweise zu Kontolimits, unterstützten Domains, Speicherdauer, Kompatibilität und operativen Annahmen.">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="documentation">
+      <meta property="og:image" content="https://privacy.fish/images/logo.svg">
+
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://privacy.fish/images/logo.svg">
+  <meta name="twitter:title" content="Referenzen">
+  <meta name="twitter:description" content="Referenzhinweise zu Kontolimits, unterstützten Domains, Speicherdauer, Kompatibilität und operativen Annahmen.">
+
+
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+  </head>
+  <body class="relative">
+    <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-deep/8 bg-white/88 backdrop-blur-xl">
+  
+  
+  
+  
+  
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    <a href="/de/" title="privacy.fish home" class="no-underline">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/logo.svg" alt="privacy.fish logo" class="h-12 w-auto sm:h-14" loading="eager" fetchpriority="high" />
+  
+
+
+    </a>
+
+    <div class="hidden items-center gap-3 xl:flex">
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/#hero"
+          title="Start"
+          data-nav="/#hero"
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Start
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/blog/"
+          title="Blog"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Blog
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/documentation/"
+          title="Dokumentation"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean active bg-ocean-soft/80 text-ocean"
+        >
+          Dokumentation
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/faq/"
+          title="FAQ"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          FAQ
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+        <a
+          href="https://github.com/privacy-fish"
+          title="Code"
+          
+          target="_blank" rel="noreferrer"
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Code
+        </a>
+      
+    </div>
+
+    <div class="hidden items-center gap-3 xl:flex">
+      <details class="group relative">
+    <summary
+      class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-deep/10 bg-white px-3 py-2 text-sm font-bold text-deep/72 shadow-[0_14px_34px_-28px_rgba(6,47,73,0.5)] transition hover:border-ocean/24 hover:bg-ocean-soft/60 hover:text-ocean [&::-webkit-details-marker]:hidden"
+      aria-label="Sprache"
+    >
+      <span class="flex min-w-0 items-center gap-2">
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-5 w-5 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+        <span class="hidden sm:inline min-w-0 truncate">Deutsch</span>
+      </span>
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-3.5 w-3.5 shrink-0 transition group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M297.4 470.6C309.9 483.1 330.2 483.1 342.7 470.6L534.7 278.6C547.2 266.1 547.2 245.8 534.7 233.3C522.2 220.8 501.9 220.8 489.4 233.3L320 402.7L150.6 233.4C138.1 220.9 117.8 220.9 105.3 233.4C92.8 245.9 92.8 266.2 105.3 278.7L297.3 470.7z"/></svg>
+
+
+    </summary>
+
+    <div class="absolute right-0 z-50 mt-3 w-72 overflow-hidden rounded-[1.5rem] border border-deep/10 bg-white shadow-[0_24px_70px_-42px_rgba(6,47,73,0.34)]">
+      <div class="border-b border-deep/8 px-4 py-3">
+        <p class="text-[0.68rem] font-extrabold tracking-[0.22em] text-amber uppercase">Sprache</p>
+      </div>
+      <div class="max-h-80 overflow-y-auto p-2"><a
+            href="/documentation/references/"
+            title="Zu English wechseln"
+            
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean text-deep/72"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">English</span>
+            
+          </a><a
+            href="/de/documentation/references/"
+            title="Zu Deutsch wechseln"
+            aria-current="true"
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean bg-ocean-soft/80 text-ocean"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">Deutsch</span>
+            
+              <span class="h-2 w-2 rounded-full bg-amber"></span>
+            
+          </a></div>
+    </div>
+  </details>
+      <a
+        href="/de/signup/"
+        title="Konto erstellen"
+        class="inline-flex items-center justify-center rounded-full bg-ocean px-5 py-2.5 text-sm font-bold text-white shadow-[0_16px_32px_-18px_rgba(52,142,195,0.7)] transition hover:bg-deep"
+      >
+        Konto erstellen
+      </a>
+    </div>
+
+    <button
+      data-mobile-menu-toggle
+      data-open-label="Menü öffnen"
+      data-close-label="Menü schließen"
+      type="button"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-transparent text-deep transition hover:bg-ocean-soft hover:text-ocean xl:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Menü öffnen"
+    >
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M96 160C96 142.3 110.3 128 128 128L512 128C529.7 128 544 142.3 544 160C544 177.7 529.7 192 512 192L128 192C110.3 192 96 177.7 96 160zM96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320zM544 480C544 497.7 529.7 512 512 512L128 512C110.3 512 96 497.7 96 480C96 462.3 110.3 448 128 448L512 448C529.7 448 544 462.3 544 480z"/></svg>
+
+
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    data-mobile-menu
+    hidden
+    aria-hidden="true"
+    class="pointer-events-none max-h-0 overflow-hidden border-t border-transparent bg-white opacity-0 shadow-none transition-all duration-500 [&.is-open]:pointer-events-auto [&.is-open]:max-h-[32rem] [&.is-open]:border-deep/8 [&.is-open]:opacity-100 xl:hidden"
+  >
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 sm:px-6 lg:px-8">
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/#hero"
+          title="Start"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Start
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/blog/"
+          title="Blog"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Blog
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/documentation/"
+          title="Dokumentation"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean bg-ocean-soft/70 text-ocean"
+        >
+          Dokumentation
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/faq/"
+          title="FAQ"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          FAQ
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+        <a
+          href="https://github.com/privacy-fish"
+          title="Code"
+          target="_blank" rel="noreferrer"
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Code
+        </a>
+      
+
+      <div class="px-1 py-2">
+        <details class="group relative w-full">
+    <summary
+      class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-deep/10 bg-white px-3 py-2 text-sm font-bold text-deep/72 shadow-[0_14px_34px_-28px_rgba(6,47,73,0.5)] transition hover:border-ocean/24 hover:bg-ocean-soft/60 hover:text-ocean [&::-webkit-details-marker]:hidden w-full justify-between"
+      aria-label="Sprache"
+    >
+      <span class="flex min-w-0 items-center gap-2">
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-5 w-5 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+        <span class=" min-w-0 truncate">Deutsch</span>
+      </span>
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-3.5 w-3.5 shrink-0 transition group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M297.4 470.6C309.9 483.1 330.2 483.1 342.7 470.6L534.7 278.6C547.2 266.1 547.2 245.8 534.7 233.3C522.2 220.8 501.9 220.8 489.4 233.3L320 402.7L150.6 233.4C138.1 220.9 117.8 220.9 105.3 233.4C92.8 245.9 92.8 266.2 105.3 278.7L297.3 470.7z"/></svg>
+
+
+    </summary>
+
+    <div class="relative z-10 mt-3 w-full overflow-hidden rounded-[1.5rem] border border-deep/10 bg-white shadow-[0_24px_70px_-42px_rgba(6,47,73,0.34)]">
+      <div class="border-b border-deep/8 px-4 py-3">
+        <p class="text-[0.68rem] font-extrabold tracking-[0.22em] text-amber uppercase">Sprache</p>
+      </div>
+      <div class="max-h-60 overflow-y-auto p-2"><a
+            href="/documentation/references/"
+            title="Zu English wechseln"
+            
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean text-deep/72"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">English</span>
+            
+          </a><a
+            href="/de/documentation/references/"
+            title="Zu Deutsch wechseln"
+            aria-current="true"
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean bg-ocean-soft/80 text-ocean"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">Deutsch</span>
+            
+              <span class="h-2 w-2 rounded-full bg-amber"></span>
+            
+          </a></div>
+    </div>
+  </details>
+      </div>
+
+      <a
+        href="/de/signup/"
+        title="Konto erstellen"
+        class="mt-3 inline-flex items-center justify-center rounded-full bg-ocean px-5 py-3 text-sm font-bold text-white transition hover:bg-deep"
+      >
+        Konto erstellen
+      </a>
+    </div>
+  </div>
+</header>
+
+    <main>
+      
+  
+  
+  
+  
+  
+    
+  
+
+  <section class="bg-[linear-gradient(180deg,#ffffff_0%,#edf5fb_100%)] pt-28 pb-12 sm:pt-32">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-bold tracking-[0.18em] text-ocean uppercase">
+        
+          <a href="/de/documentation/" title="Dokumentation" class="transition hover:text-deep">Dokumentation</a>
+          <span class="h-1 w-1 rounded-full bg-amber"></span>
+        
+        <span>Dokumentation</span>
+      </div>
+
+      <h1 class="mt-5 max-w-4xl text-5xl font-extrabold tracking-[-0.05em] text-deep sm:text-6xl">
+        Referenzen
+      </h1>
+
+      
+        <div class="mt-8 aspect-[21/9] max-w-5xl overflow-hidden rounded-[2rem] border border-deep/8 bg-mist shadow-[0_30px_80px_-58px_rgba(6,47,73,0.36)]">
+          <video
+            class="h-full w-full object-cover object-center"
+            muted
+            playsinline
+            preload="auto"
+            data-limited-video
+            data-play-count="1"
+            poster="/videos/posters/data-minimization-by-default.jpg"
+          >
+            <source src="/videos/data-minimization-by-default.mp4" type="video/mp4" />
+          </video>
+        </div>
+      
+
+      
+        <p class="mt-5 max-w-4xl text-[1.4rem] leading-10 text-deep/80">Referenzhinweise zu Kontolimits, unterstützten Domains, Speicherdauer, Kompatibilität und operativen Annahmen.</p>
+      
+
+      
+        <div class="mt-6 flex flex-wrap gap-3 text-sm font-semibold text-deep/66">
+          <span>3 Min. Lesezeit</span>
+          
+        </div>
+      
+    </div>
+  </section>
+
+  <section class="bg-white pb-20">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="grid gap-12 py-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+        <article class="prose prose-lg prose-headings:scroll-mt-32 prose-headings:font-display prose-headings:tracking-[-0.03em] prose-headings:text-deep prose-h2:text-[32px] prose-h2:font-extrabold prose-p:text-deep/88 prose-a:text-ocean prose-strong:text-deep prose-li:text-deep/88 prose-blockquote:text-deep/84 prose-th:text-deep prose-td:text-deep/84 prose-code:text-ocean prose-code:before:content-none prose-code:after:content-none prose-pre:bg-deep prose-pre:text-white max-w-none">
+          <h2 id="limits">Limits</h2>
+<h3 id="geräte-pro-konto">Geräte pro Konto</h3>
+<p>Du kannst 10 Geräte pro Konto verwenden. Du kannst mehr verwenden, wenn du SSH falsch benutzt.</p>
+<p>Wir erlauben bis zu 10 hochgeladene SSH Public Keys. Diese werden genutzt, um dir Zugang zum Dienst zu geben und deine empfangenen E-Mails zu verschlüsseln.</p>
+<p>Jedes Gerät sollte seinen eigenen privaten und öffentlichen SSH-Schlüssel haben. Du solltest Private Keys nicht von einem Gerät auf ein anderes kopieren, sondern für jedes Gerät immer ein neues SSH-Schlüsselpaar erzeugen. Die einzige Ausnahme ist ein Backup-SSH-Schlüsselpaar, das du offline speichern willst, zum Beispiel auf einem USB-Stick.</p>
+<h3 id="rotierende-aliase">Rotierende Aliase</h3>
+<h3 id="unterstützte-domains">Unterstützte Domains</h3>
+<p>Dein Benutzername und Alias funktionieren immer mit allen hier aufgeführten Domains:</p>
+<ul>
+<li>@privacy.fish</li>
+<li>@pfi.sh</li>
+<li>privacyfish.net</li>
+<li>datenschutzfisch.de</li>
+<li>detaeschutzfischli.ch</li>
+</ul>
+<h3 id="speicherdauer-und-größe">Speicherdauer und Größe</h3>
+<p>Wenn unsere Server eine E-Mail für dich empfangen, wird sie verschlüsselt, bevor die verschlüsselte E-Mail auf die Festplatte geschrieben wird. Danach hast du bis zu 14 Tage Zeit, die E-Mail herunterzuladen. Du kannst sie anschließend von unseren Servern löschen, oder sie wird nach 14 Tagen automatisch gelöscht.</p>
+<p>Deine Mailbox ist 100 MB groß und kann nicht erweitert werden. Wenn deine Mailbox voll ist, werden eingehende E-Mails abgewiesen und die Person, die dir eine E-Mail gesendet hat, erhält eine E-Mail mit dem Fehler „SMTP 552 Mailbox full“.</p>
+<p>100 MB ist für zwei Wochen viel Platz. Hier ist <a href="https://www.emailtooltester.com/en/blog/email-usage-statistics/" title="die Quelle, auf der diese Berechnung basiert" target="_blank" rel="nofollow noopener noreferrer">die Quelle, auf der diese Berechnung basiert</a>
+:</p>
+<pre tabindex="0"><code>80.6 E-Mails pro Tag × 0.075 MB pro E-Mail × 7 Tage ≈ 42.3 MB pro Woche
+</code></pre><p>Wir empfehlen, deine E-Mails mindestens wöchentlich herunterzuladen und sie danach von unseren Servern zu löschen.</p>
+<h2 id="kompatibilität">Kompatibilität</h2>
+<h3 id="unterstützte-betriebssysteme">Unterstützte Betriebssysteme</h3>
+<p>Derzeit wird nur der Kommandozeilen-Client unterstützt.</p>
+<p>Wir arbeiten an grafischen Apps für alle anderen Betriebssysteme.</p>
+<h3 id="unterstützte-e-mail-clients">Unterstützte E-Mail-Clients</h3>
+<p>Die Client-App nutzt deine heruntergeladenen und entschlüsselten E-Mails (<code>.eml</code>-Dateien), um sie über POP3 jeder E-Mail-Client-App / jedem Mail User Agent deiner Wahl bereitzustellen. Alle E-Mail-Clients, die POP3 und SMTP unterstützen, sollten funktionieren.</p>
+<h3 id="bekannte-einschränkungen">Bekannte Einschränkungen</h3>
+<h2 id="fehlerbehebung">Fehlerbehebung</h2>
+<h3 id="kundensupport">Kundensupport</h3>
+<p>Wenn du Probleme bei der Nutzung des Dienstes hast, öffne bitte ein Issue auf <a href="https://github.com/privacy-fish" title="github.com/privacy-fish" target="_blank" rel="nofollow noopener noreferrer">github.com/privacy-fish</a>
+ und beschreibe dein Problem. Wenn es sinnvoll ist, füge einen Screenshot hinzu.</p>
+<p>Für technische Probleme bieten wir keinen Support per E-Mail oder auf anderem Weg als GitHub an.</p>
+<h3 id="kontowiederherstellung">Kontowiederherstellung</h3>
+<p>Da wir die Zahlung-zu-Benutzerkonto-Zuordnung 14 Tage nach Eingang deiner Zahlung löschen, können wir nur bis dahin identifizieren, welche natürliche Person das Konto erstellt hat. Danach haben wir keine Möglichkeit mehr zu wissen, welcher Mensch dieses Konto tatsächlich besitzt.</p>
+<p>TODO beschreiben, wie Key-Privilegien funktionieren</p>
+<h2 id="rechtliches">Rechtliches</h2>
+<h3 id="rechtlicher-kontakt">Rechtlicher Kontakt</h3>
+<p>Bitte sende uns eine E-Mail an <a href="mailto:legal@privacy.fish" title="legal@privacy.fish">legal@privacy.fish</a>
+</p>
+<h3 id="allgemeine-geschäftsbedingungen">Allgemeine Geschäftsbedingungen</h3>
+<p>Unsere Allgemeinen Geschäftsbedingungen findest du unter <a href="https://privacy.fish/legal/terms-and-conditions" title="https://privacy.fish/legal/terms-and-conditions" target="_blank" rel="nofollow noopener noreferrer">https://privacy.fish/legal/terms-and-conditions</a>
+</p>
+<h3 id="erstattungen">Erstattungen</h3>
+<p>Erstattungen sind für Bargeld-per-Brief- und Kryptowährungszahlungen nicht möglich.</p>
+<p>Erstattungen sind nur bis 14 Tage nach Eingang deiner Zahlung möglich. Wenn du dein Konto innerhalb dieser Zeit erstellt hast, sende bitte eine E-Mail an <a href="mailto:refunds@privacy.fish" title="refunds@privacy.fish">refunds@privacy.fish</a>
+ und gib den Zahlungscode an, den du für die Zahlung verwendet hast, sowie Zeitpunkt und Zahlungsmethode.</p>
+<p>Wir antworten dann innerhalb von fünf Arbeitstagen auf deine E-Mail.</p>
+<h3 id="missbrauchsbearbeitung">Missbrauchsbearbeitung</h3>
+<p>Wir handeln nur bei gültigen norwegischen Rechtsanordnungen oder wenn es nötig ist, die Privacy.Fish-Infrastruktur während eines Angriffs zu schützen.</p>
+<h4 id="nicht-autorisierte-zahlungen">Nicht autorisierte Zahlungen</h4>
+<p>Wenn du eine nicht autorisierte Zahlung an uns festgestellt hast, kontaktiere bitte <a href="mailto:legal@privacy.fish" title="legal@privacy.fish">legal@privacy.fish</a>
+ mit einem Screenshot der Transaktion.</p>
+<h4 id="nicht-autorisierte-kontonutzung">Nicht autorisierte Kontonutzung</h4>
+<p>Da wir keine Möglichkeit haben zu identifizieren, welcher Mensch welches Privacy.Fish-Konto besitzt, können wir dir bei der Wiederherstellung deines Kontos in keiner Weise helfen.</p>
+<h3 id="du-hast-spam-oder-viren-von-einem-privacyfish-konto-erhalten">Du hast Spam oder Viren von einem @privacy.fish-Konto erhalten</h3>
+<p>Bitte leite die Spam- oder bösartige E-Mail an <a href="mailto:spam@privacy.fish" title="spam@privacy.fish">spam@privacy.fish</a>
+ weiter.</p>
+<h3 id="rechtmäßige-anfragen">Rechtmäßige Anfragen</h3>
+<p>Bitte sende uns eine E-Mail an <a href="mailto:legal@privacy.fish" title="legal@privacy.fish">legal@privacy.fish</a>
+</p>
+
+        </article>
+        
+          <aside class="hidden font-display lg:sticky lg:top-28 lg:block lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto">
+            <div class="p-1">
+              <div
+                data-doc-toc
+                class="text-sm leading-6 text-deep/68 [&_a.active]:text-amber [&_a.active]:before:scale-100 [&_a.active]:before:opacity-100 [&_a]:relative [&_a]:block [&_a]:py-2 [&_a]:pl-5 [&_a]:font-bold [&_a]:text-deep/66 [&_a]:no-underline [&_a]:transition [&_a]:before:absolute [&_a]:before:top-[1.05rem] [&_a]:before:left-0 [&_a]:before:h-2 [&_a]:before:w-2 [&_a]:before:scale-50 [&_a]:before:rounded-full [&_a]:before:bg-amber [&_a]:before:opacity-0 [&_a]:before:transition [&_a:hover]:text-amber [&_a:hover]:before:scale-100 [&_a:hover]:before:opacity-70 [&_li]:my-0 [&_ul]:space-y-0.5 [&_ul_ul]:mt-0.5 [&_ul_ul]:pl-4 [&_ul_ul_a]:text-[0.82rem] [&_ul_ul_a]:font-semibold"
+              >
+                <nav id="TableOfContents">
+  <ul>
+    <li><a href="#limits" title="Limits">Limits</a>
+      <ul>
+        <li><a href="#geräte-pro-konto" title="Geräte pro Konto">Geräte pro Konto</a></li>
+        <li><a href="#rotierende-aliase" title="Rotierende Aliase">Rotierende Aliase</a></li>
+        <li><a href="#unterstützte-domains" title="Unterstützte Domains">Unterstützte Domains</a></li>
+        <li><a href="#speicherdauer-und-größe" title="Speicherdauer und Größe">Speicherdauer und Größe</a></li>
+      </ul>
+    </li>
+    <li><a href="#kompatibilität" title="Kompatibilität">Kompatibilität</a>
+      <ul>
+        <li><a href="#unterstützte-betriebssysteme" title="Unterstützte Betriebssysteme">Unterstützte Betriebssysteme</a></li>
+        <li><a href="#unterstützte-e-mail-clients" title="Unterstützte E-Mail-Clients">Unterstützte E-Mail-Clients</a></li>
+        <li><a href="#bekannte-einschränkungen" title="Bekannte Einschränkungen">Bekannte Einschränkungen</a></li>
+      </ul>
+    </li>
+    <li><a href="#fehlerbehebung" title="Fehlerbehebung">Fehlerbehebung</a>
+      <ul>
+        <li><a href="#kundensupport" title="Kundensupport">Kundensupport</a></li>
+        <li><a href="#kontowiederherstellung" title="Kontowiederherstellung">Kontowiederherstellung</a></li>
+      </ul>
+    </li>
+    <li><a href="#rechtliches" title="Rechtliches">Rechtliches</a>
+      <ul>
+        <li><a href="#rechtlicher-kontakt" title="Rechtlicher Kontakt">Rechtlicher Kontakt</a></li>
+        <li><a href="#allgemeine-geschäftsbedingungen" title="Allgemeine Geschäftsbedingungen">Allgemeine Geschäftsbedingungen</a></li>
+        <li><a href="#erstattungen" title="Erstattungen">Erstattungen</a></li>
+        <li><a href="#missbrauchsbearbeitung" title="Missbrauchsbearbeitung">Missbrauchsbearbeitung</a></li>
+        <li><a href="#du-hast-spam-oder-viren-von-einem-privacyfish-konto-erhalten" title="Du hast Spam oder Viren von einem @privacy.fish-Konto erhalten">Du hast Spam oder Viren von einem @privacy.fish-Konto erhalten</a></li>
+        <li><a href="#rechtmäßige-anfragen" title="Rechtmäßige Anfragen">Rechtmäßige Anfragen</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </aside>
+        
+      </div>
+
+      
+        <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+          
+            <a
+              href="/de/documentation/"
+              title="Zurück zu Dokumentation"
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-deep/12 bg-white px-6 py-3 text-sm font-bold text-deep transition hover:border-ocean/28 hover:text-ocean"
+            >
+              
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M73.4 297.4C60.9 309.9 60.9 330.2 73.4 342.7L233.4 502.7C245.9 515.2 266.2 515.2 278.7 502.7C291.2 490.2 291.2 469.9 278.7 457.4L173.3 352L544 352C561.7 352 576 337.7 576 320C576 302.3 561.7 288 544 288L173.3 288L278.7 182.6C291.2 170.1 291.2 149.8 278.7 137.3C266.2 124.8 245.9 124.8 233.4 137.3L73.4 297.3z"/></svg>
+
+
+              Zurück zu Dokumentation
+            </a>
+          
+          
+          <a
+            href="/de/signup/"
+            title="Konto erstellen"
+            class="inline-flex items-center justify-center rounded-full bg-ocean px-6 py-3 text-sm font-bold text-white transition hover:bg-deep"
+          >
+            Konto erstellen
+          </a>
+        </div>
+      
+    </div>
+  </section>
+
+  <script defer src="/js/feature-videos.js"></script>
+
+    </main>
+    <footer class="border-t border-deep/8 bg-[linear-gradient(180deg,#ffffff_0%,#edf7fd_100%)]">
+  
+  
+  <div class="mx-auto max-w-7xl px-6 pt-16 pb-8 lg:px-8 lg:pt-20">
+    <div class="flex flex-col gap-12 border-b border-deep/8 pb-12 lg:flex-row lg:items-start lg:justify-between">
+      <div class="max-w-xl lg:flex-none">
+        <a href="/de/" title="privacy.fish home" class="inline-block no-underline">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/logo.svg" alt="privacy.fish logo" class="h-16 w-auto sm:h-20" loading="lazy" />
+  
+
+
+        </a>
+
+        <p class="mt-6 max-w-lg text-base leading-8 text-deep/70">
+          Ein datenschutzorientierter E-Mail-Dienst, der gespeicherte Daten, Angriffsfläche und Vertrauen minimiert. Privater und sicherer Zugang zum Internet ist ein Menschenrecht.
+        </p>
+      </div>
+
+      <div class="grid gap-8 sm:grid-cols-2 lg:ml-auto lg:flex-none lg:grid-cols-[max-content_minmax(18rem,22rem)] lg:gap-20">
+        <div>
+          <h2 class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">Ressourcen</h2>
+          <nav class="mt-5 space-y-3 text-sm font-semibold text-deep/68">
+            
+              
+              
+              
+              
+              <a href="/de/blog/" title="Blog"  class="block transition hover:text-ocean">Blog</a>
+            
+              
+              
+              
+              
+              <a href="/de/documentation/" title="Dokumentation"  class="block transition hover:text-ocean">Dokumentation</a>
+            
+              
+              
+              
+              
+              <a href="https://github.com/privacy-fish" title="Code" target="_blank" rel="noreferrer" class="block transition hover:text-ocean">Code</a>
+            
+            
+          </nav>
+        </div>
+
+        <div>
+          <h2 class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">Rechtliches</h2>
+          <nav class="mt-5 space-y-3 text-sm font-semibold text-deep/68">
+            
+              
+              
+              <a href="/de/legal-information/" title="Impressum und Unternehmensangaben" class="block transition hover:text-ocean">Impressum und Unternehmensangaben</a>
+            
+              
+              
+              <a href="/de/terms-and-conditions/" title="Allgemeine Geschäftsbedingungen" class="block transition hover:text-ocean">Allgemeine Geschäftsbedingungen</a>
+            
+          </nav>
+          <p class="mt-6 text-sm leading-6 text-deep/54">
+            In Norwegen gehostet. Gebaut, um so wenig nützliche Daten wie möglich zu speichern. Die Website wird über Cloudflare ausgeliefert. Angaben zum Hosting in Norwegen beziehen sich auf die Infrastruktur des E-Mail-Dienstes, nicht auf die Auslieferung dieser Website.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 pt-6 text-sm text-deep/58 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; 2026 privacy.fish</p>
+      <p>Privacy-first E-Mail, by design.</p>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>

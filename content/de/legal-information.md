@@ -21,6 +21,8 @@ Formale Unternehmensdaten, Postanschrift und gesetzlich erforderliche Kennzeichn
 
 Die Server von privacy.fish stehen in norwegischen Rechenzentren. Der Dienst ist so gestaltet, dass er die in Norwegen geltenden Pflichten erfüllt und gleichzeitig so wenig nützliche Daten wie möglich speichert.
 
+Die Website wird über Cloudflare ausgeliefert. Angaben zum Hosting in Norwegen beziehen sich auf die Infrastruktur des E-Mail-Dienstes, nicht auf die Auslieferung dieser Website.
+
 Wir geben nur die gesetzlich zwingend erforderlichen Mindestdaten heraus und gehen gegen zu weit gefasste Anfragen vor, soweit das rechtlich möglich ist.
 
 ## Position des Dienstes

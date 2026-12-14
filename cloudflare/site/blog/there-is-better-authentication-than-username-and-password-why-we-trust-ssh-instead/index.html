@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<title>There Is Better Authentication Than Username And Password: Why We Trust SSH Instead | privacy.fish</title>
+
+<meta name="description" content="Why Privacy.Fish uses SSH keypairs instead of username-and-password email login.">
+<meta name="author" content="privacy.fish">
+
+<link rel="canonical" href="https://privacy.fish/blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/">
+
+  <link rel="alternate" hreflang="en-US" href="https://privacy.fish/blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/">
+
+  <link rel="alternate" hreflang="de-DE" href="https://privacy.fish/de/blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/">
+
+
+  
+    
+      <link rel="alternate" hreflang="x-default" href="https://privacy.fish/blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/">
+    
+  
+    
+  
+
+
+
+
+  
+  
+    <link rel="preload" as="image" href="/images/logo.svg" fetchpriority="high">
+  
+
+
+<script defer src="/js/site.js"></script>
+
+  
+  
+    
+      
+        <link rel="stylesheet" href="/css/main.fb4a1f3f2e5e5ee26fc03b846c7a7a3826a0bf94345f04cf7e04c336ec88c41d.css" integrity="sha256-&#43;0ofPy5eXuJvwDuEbHp6OCagv5Q0XwTPfgTDNuyIxB0=" crossorigin="anonymous" />
+      
+    
+  
+
+
+
+<meta property="og:url" content="https://privacy.fish/blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/">
+  <meta property="og:site_name" content="privacy.fish">
+  <meta property="og:title" content="There Is Better Authentication Than Username And Password: Why We Trust SSH Instead">
+  <meta property="og:description" content="Why Privacy.Fish uses SSH keypairs instead of username-and-password email login.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="blog">
+    <meta property="article:published_time" content="2026-05-06T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-05-06T00:00:00+00:00">
+  <meta property="og:image" content="https://privacy.fish/videos/posters/blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/ssh-as-sign-in.jpg">
+    <meta property="og:image:alt" content="There Is Better Authentication Than Username And Password: Why We Trust SSH Instead">
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://privacy.fish/videos/posters/blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/ssh-as-sign-in.jpg">
+    <meta name="twitter:image:alt" content="There Is Better Authentication Than Username And Password: Why We Trust SSH Instead">
+  <meta name="twitter:title" content="There Is Better Authentication Than Username And Password: Why We Trust SSH Instead">
+  <meta name="twitter:description" content="Why Privacy.Fish uses SSH keypairs instead of username-and-password email login.">
+
+
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+  </head>
+  <body class="relative">
+    <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-deep/8 bg-white/88 backdrop-blur-xl">
+  
+  
+  
+  
+  
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    <a href="/" title="privacy.fish home" class="no-underline">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/logo.svg" alt="privacy.fish logo" class="h-12 w-auto sm:h-14" loading="eager" fetchpriority="high" />
+  
+
+
+    </a>
+
+    <div class="hidden items-center gap-3 xl:flex">
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/#hero"
+          title="Home"
+          data-nav="/#hero"
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Home
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/blog/"
+          title="Blog"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean active bg-ocean-soft/80 text-ocean"
+        >
+          Blog
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/documentation/"
+          title="Documentation"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Documentation
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/faq/"
+          title="FAQ"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          FAQ
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+        <a
+          href="https://github.com/privacy-fish"
+          title="Code"
+          
+          target="_blank" rel="noreferrer"
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Code
+        </a>
+      
+    </div>
+
+    <div class="hidden items-center gap-3 xl:flex">
+      <details class="group relative">
+    <summary
+      class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-deep/10 bg-white px-3 py-2 text-sm font-bold text-deep/72 shadow-[0_14px_34px_-28px_rgba(6,47,73,0.5)] transition hover:border-ocean/24 hover:bg-ocean-soft/60 hover:text-ocean [&::-webkit-details-marker]:hidden"
+      aria-label="Language"
+    >
+      <span class="flex min-w-0 items-center gap-2">
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-5 w-5 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+        <span class="hidden sm:inline min-w-0 truncate">English</span>
+      </span>
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-3.5 w-3.5 shrink-0 transition group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M297.4 470.6C309.9 483.1 330.2 483.1 342.7 470.6L534.7 278.6C547.2 266.1 547.2 245.8 534.7 233.3C522.2 220.8 501.9 220.8 489.4 233.3L320 402.7L150.6 233.4C138.1 220.9 117.8 220.9 105.3 233.4C92.8 245.9 92.8 266.2 105.3 278.7L297.3 470.7z"/></svg>
+
+
+    </summary>
+
+    <div class="absolute right-0 z-50 mt-3 w-72 overflow-hidden rounded-[1.5rem] border border-deep/10 bg-white shadow-[0_24px_70px_-42px_rgba(6,47,73,0.34)]">
+      <div class="border-b border-deep/8 px-4 py-3">
+        <p class="text-[0.68rem] font-extrabold tracking-[0.22em] text-amber uppercase">Language</p>
+      </div>
+      <div class="max-h-80 overflow-y-auto p-2"><a
+            href="/blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/"
+            title="Switch to English"
+            aria-current="true"
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean bg-ocean-soft/80 text-ocean"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">English</span>
+            
+              <span class="h-2 w-2 rounded-full bg-amber"></span>
+            
+          </a><a
+            href="/de/blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/"
+            title="Switch to Deutsch"
+            
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean text-deep/72"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">Deutsch</span>
+            
+          </a></div>
+    </div>
+  </details>
+      <a
+        href="/signup/"
+        title="Create Your Account"
+        class="inline-flex items-center justify-center rounded-full bg-ocean px-5 py-2.5 text-sm font-bold text-white shadow-[0_16px_32px_-18px_rgba(52,142,195,0.7)] transition hover:bg-deep"
+      >
+        Create Your Account
+      </a>
+    </div>
+
+    <button
+      data-mobile-menu-toggle
+      data-open-label="Open menu"
+      data-close-label="Close menu"
+      type="button"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-transparent text-deep transition hover:bg-ocean-soft hover:text-ocean xl:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Open menu"
+    >
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M96 160C96 142.3 110.3 128 128 128L512 128C529.7 128 544 142.3 544 160C544 177.7 529.7 192 512 192L128 192C110.3 192 96 177.7 96 160zM96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320zM544 480C544 497.7 529.7 512 512 512L128 512C110.3 512 96 497.7 96 480C96 462.3 110.3 448 128 448L512 448C529.7 448 544 462.3 544 480z"/></svg>
+
+
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    data-mobile-menu
+    hidden
+    aria-hidden="true"
+    class="pointer-events-none max-h-0 overflow-hidden border-t border-transparent bg-white opacity-0 shadow-none transition-all duration-500 [&.is-open]:pointer-events-auto [&.is-open]:max-h-[32rem] [&.is-open]:border-deep/8 [&.is-open]:opacity-100 xl:hidden"
+  >
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 sm:px-6 lg:px-8">
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/#hero"
+          title="Home"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Home
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/blog/"
+          title="Blog"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean bg-ocean-soft/70 text-ocean"
+        >
+          Blog
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/documentation/"
+          title="Documentation"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Documentation
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/faq/"
+          title="FAQ"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          FAQ
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+        <a
+          href="https://github.com/privacy-fish"
+          title="Code"
+          target="_blank" rel="noreferrer"
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Code
+        </a>
+      
+
+      <div class="px-1 py-2">
+        <details class="group relative w-full">
+    <summary
+      class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-deep/10 bg-white px-3 py-2 text-sm font-bold text-deep/72 shadow-[0_14px_34px_-28px_rgba(6,47,73,0.5)] transition hover:border-ocean/24 hover:bg-ocean-soft/60 hover:text-ocean [&::-webkit-details-marker]:hidden w-full justify-between"
+      aria-label="Language"
+    >
+      <span class="flex min-w-0 items-center gap-2">
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-5 w-5 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+        <span class=" min-w-0 truncate">English</span>
+      </span>
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-3.5 w-3.5 shrink-0 transition group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M297.4 470.6C309.9 483.1 330.2 483.1 342.7 470.6L534.7 278.6C547.2 266.1 547.2 245.8 534.7 233.3C522.2 220.8 501.9 220.8 489.4 233.3L320 402.7L150.6 233.4C138.1 220.9 117.8 220.9 105.3 233.4C92.8 245.9 92.8 266.2 105.3 278.7L297.3 470.7z"/></svg>
+
+
+    </summary>
+
+    <div class="relative z-10 mt-3 w-full overflow-hidden rounded-[1.5rem] border border-deep/10 bg-white shadow-[0_24px_70px_-42px_rgba(6,47,73,0.34)]">
+      <div class="border-b border-deep/8 px-4 py-3">
+        <p class="text-[0.68rem] font-extrabold tracking-[0.22em] text-amber uppercase">Language</p>
+      </div>
+      <div class="max-h-60 overflow-y-auto p-2"><a
+            href="/blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/"
+            title="Switch to English"
+            aria-current="true"
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean bg-ocean-soft/80 text-ocean"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">English</span>
+            
+              <span class="h-2 w-2 rounded-full bg-amber"></span>
+            
+          </a><a
+            href="/de/blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/"
+            title="Switch to Deutsch"
+            
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean text-deep/72"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">Deutsch</span>
+            
+          </a></div>
+    </div>
+  </details>
+      </div>
+
+      <a
+        href="/signup/"
+        title="Create Your Account"
+        class="mt-3 inline-flex items-center justify-center rounded-full bg-ocean px-5 py-3 text-sm font-bold text-white transition hover:bg-deep"
+      >
+        Create Your Account
+      </a>
+    </div>
+  </div>
+</header>
+
+    <main>
+      
+  
+  
+  
+    
+  
+
+  <section class="bg-[linear-gradient(180deg,#ffffff_0%,#edf5fb_100%)] pt-28 pb-12 sm:pt-32">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+        <div>
+          <h1 class="max-w-4xl text-4xl font-extrabold tracking-[-0.05em] text-deep">
+            There Is Better Authentication Than Username And Password: Why We Trust SSH Instead
+          </h1>
+
+          
+            <div class="mt-5 flex flex-wrap items-center gap-3 text-xs font-bold tracking-[0.18em] text-ocean uppercase transition hover:text-deep">
+              <span>6 min read</span>
+              
+                <span class="h-1 w-1 rounded-full bg-amber"></span>
+                <span>May 6, 2026</span>
+              
+            </div>
+          
+
+          
+
+          
+            <div class="mt-8 aspect-[21/9] overflow-hidden rounded-[2rem] border border-deep/8 bg-mist shadow-[0_30px_80px_-58px_rgba(6,47,73,0.36)]">
+              <video
+                class="h-full w-full object-cover object-center"
+                muted
+                playsinline
+                preload="auto"
+                data-limited-video
+                data-play-count="1"
+                poster="/videos/posters/blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/ssh-as-sign-in.jpg"
+              >
+                <source src="/videos/blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/ssh-as-sign-in.mp4" type="video/mp4" />
+              </video>
+            </div>
+          
+
+          
+            <p class="mt-5 max-w-4xl text-[1.4rem] leading-10 text-deep/80">Why Privacy.Fish uses SSH keypairs instead of username-and-password email login.</p>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white pb-20">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="grid gap-12 py-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+        <article class="prose prose-lg prose-headings:scroll-mt-32 prose-headings:font-display prose-headings:tracking-[-0.03em] prose-headings:text-deep prose-h2:text-[32px] prose-h2:font-extrabold prose-p:text-deep/88 prose-a:text-ocean prose-strong:text-deep prose-li:text-deep/88 prose-blockquote:text-deep/84 prose-th:text-deep prose-td:text-deep/84 prose-code:text-ocean prose-code:before:content-none prose-code:after:content-none prose-pre:bg-deep prose-pre:text-white max-w-none">
+          <h2 id="the-problems-with-classic-username-and-password-authentication">The Problems with Classic Username and Password Authentication</h2>
+<p>Username + password authentication is the default choice for most web services because everyone understands it, every framework supports it, and it fits normal login, reset, and support workflows.</p>
+<p>The cost is a predictable operational security problem: users reuse passwords, phishing pages can collect them, weak passwords can be guessed, and username/password pairs leaked from one service can be tried automatically against other services (credential stuffing). The service also has to maintain password-verification data that becomes valuable breach material.</p>
+<p>It also provides poor device separation. If the same password is entered into every client and stored wherever those clients decide to store it, compromise of one device, app profile, or copied credential can become compromise of the whole account.</p>
+<h2 id="how-ssh-keypair-authentication-works">How SSH Keypair Authentication Works</h2>
+<p>SSH keypair authentication works differently from username + password login. The user creates a keypair: a private key and its corresponding public key. The public key is provided at signup and copied to our email servers. The private key stays with the user. When the user connects, the server does not ask for the private key and the client does not upload it. Instead, OpenSSH performs a cryptographic challenge-response exchange: the client signs authentication data with the private key, and the server verifies that signature with the public key it already has.</p>
+<p>We can do even more: it just so happens that compatible SSH public keys can also be used as recipients for age-encrypted files, which lets us use the same keypair model for stored email encryption.</p>
+<h3 id="why-ssh-public-keys-can-be-public">Why SSH Public Keys Can Be Public</h3>
+<p>An SSH public key can be posted publicly on the internet because it only lets others check signatures made by the corresponding private key; it cannot create those signatures itself. Hence, an attacker compromising our users&rsquo; SSH public keys does not gain the ability to log into their accounts.</p>
+<p>Even a well-configured password-hash database can be attacked by testing password guesses offline; an SSH public key does not give the attacker a comparable path to derive the matching private key. The sensitive part is the private key, and that should remain on the user&rsquo;s device, hardware token, encrypted backup, or offline storage.</p>
+<h3 id="the-user-experience-of-ssh-keypair-authentication">The User Experience of SSH Keypair Authentication</h3>
+<p>For Privacy.Fish users, this means account access starts with managing keypairs instead of memorizing a mailbox password.</p>
+<p>Each of our users can have two Account Control Public Keys and up to eight Email Public Keys.</p>
+<p>The eight Email Public Keys can be used to send, download, and delete emails from our servers.</p>
+<p>The two Account Control Public Keys can add or remove Account Control Public Keys as well as Email Public Keys, as well as everything Email Public Keys can do. We recommend storing them securely and offline.</p>
+<p>Users who prefer to keep it simple and only have one device can sign up and use the service with only one keypair, used as the Account Control Public Key.</p>
+<p>That is unfamiliar for many email users. People understand passwords intuitively because every website uses them. Keypairs are more technical. We chose SSH keypair authentication because Privacy.Fish puts privacy and security above convenience.</p>
+<h2 id="why-we-trust-openssh-as-the-authentication-system-for-our-email-service">Why We Trust OpenSSH as the Authentication System for Our Email Service</h2>
+<p>This is not only laziness, although yes, OpenSSH being installed by default on our OpenBSD-based servers certainly helps. Privacy.Fish uses OpenSSH for user authentication because it offers us a mature, heavily tested authentication stack.</p>
+<h3 id="openssh-is-widely-deployed-and-heavily-audited">OpenSSH Is Widely Deployed and Heavily Audited</h3>
+<p><a href="https://www.openssh.com/" title="OpenSSH" target="_blank" rel="nofollow noopener noreferrer">OpenSSH</a>
+ is one of the most widely deployed remote-access stacks in the world. It has been attacked, audited, patched, hardened, and operationally abused for decades. That does not make it perfect. It does mean that trusting OpenSSH is a very different risk decision from trusting a small custom login protocol or a webmail-specific authentication layer.</p>
+<p>There is another important distinction: TLS around IMAP, POP3, or SMTP AUTH protects the transport, but the application still often ends in a password-style login. SSH combines encrypted transport and public-key authentication in one mature protocol. We do not think &ldquo;SSH good, TLS bad&rdquo; is the right mental model. The real issue is that password-based email protocols usually require more exposed authentication surfaces than we want to run.</p>
+<h3 id="one-authentication-stack-is-better-than-two">One Authentication Stack Is Better than Two</h3>
+<p>If Privacy.Fish ran IMAP for reading, plus POP3 for downloading and deleting, plus SMTP AUTH for sending, plus webmail for browser access, every one of those surfaces would need to accept user authentication. Each surface would need rate limiting, monitoring, hardening, logs, patching, abuse handling, and configuration review. Even if every component were well-chosen open source software, the total attack surface would be larger.</p>
+<p>So we keep the user authentication model centered on SSH. That is not normal email UX, but it is a much smaller and cleaner design.</p>
+<h3 id="the-same-public-key-model-fits-age-encryption-for-storing-emails">The Same Public-Key Model Fits Age Encryption for Storing Emails</h3>
+<p>The same public-key model also fits how Privacy.Fish stores email in encrypted form. For each incoming message, Privacy.Fish writes an age-encrypted file whose recipients are the user&rsquo;s compatible SSH public keys. One of the matching private keys are needed to decrypt that <code>.age</code> file, so the server can store encrypted delivery storage.</p>
+<p><a href="https://github.com/FiloSottile/age" title="Age" target="_blank" rel="nofollow noopener noreferrer">Age</a>
+ also gives authenticated encryption. If an encrypted email file is modified, decryption fails instead of silently producing altered plaintext. That does not solve every possible server-side manipulation problem, but it gives us the most important baseline property: stored email should not be useful to read without the user&rsquo;s private key.</p>
+<h2 id="why-we-accept-the-usability-cost">Why We Accept the Usability Cost</h2>
+<p>SSH keypair authentication asks more from users, but it lets Privacy.Fish ask for and store less.</p>
+<h3 id="ssh-keys-are-more-work-than-passwords">SSH Keys Are More Work than Passwords</h3>
+<p>SSH keys are harder than passwords. Users need to generate keys, keep private keys safe, copy public keys during signup, understand which key belongs to which device, and keep backups.</p>
+<p>A password login is easier for most people, especially because most people are not focused on their privacy when choosing an email provider. Privacy.Fish is built for users who decided that protecting their privacy is worth an extra step because they want authentication that is considered more secure than username + password login.</p>
+<h2 id="is-ssh-authentication-worth-considering-for-your-service">Is SSH Authentication Worth Considering for Your Service?</h2>
+<p>We use SSH keys because they fit the Privacy.Fish philosophy: collect less, store less, expose less, and let the user control the important secrets. Password-based email is convenient, but that convenience tends to move risk and data into the provider&rsquo;s hands. SSH keys move more responsibility to the user, but they let us avoid reusable mailbox passwords, skip entire IMAP/POP3/SMTP/Webmail AUTH password surfaces, and build email access around OpenSSH and age instead of a traditional mailbox-login stack.</p>
+<p>That is not the right tradeoff for everyone. It is the right tradeoff for Privacy.Fish.</p>
+
+        </article>
+        
+          <aside class="hidden font-display lg:sticky lg:top-28 lg:block lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto">
+            <div class="p-1">
+              <div
+                data-doc-toc
+                class="text-sm leading-6 text-deep/68 [&_a.active]:text-amber [&_a.active]:before:scale-100 [&_a.active]:before:opacity-100 [&_a]:relative [&_a]:block [&_a]:py-2 [&_a]:pl-5 [&_a]:font-bold [&_a]:text-deep/66 [&_a]:no-underline [&_a]:transition [&_a]:before:absolute [&_a]:before:top-[1.05rem] [&_a]:before:left-0 [&_a]:before:h-2 [&_a]:before:w-2 [&_a]:before:scale-50 [&_a]:before:rounded-full [&_a]:before:bg-amber [&_a]:before:opacity-0 [&_a]:before:transition [&_a:hover]:text-amber [&_a:hover]:before:scale-100 [&_a:hover]:before:opacity-70 [&_li]:my-0 [&_ul]:space-y-0.5 [&_ul_ul]:mt-0.5 [&_ul_ul]:pl-4 [&_ul_ul_a]:text-[0.82rem] [&_ul_ul_a]:font-semibold"
+              >
+                <nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-problems-with-classic-username-and-password-authentication" title="The Problems with Classic Username and Password Authentication">The Problems with Classic Username and Password Authentication</a></li>
+    <li><a href="#how-ssh-keypair-authentication-works" title="How SSH Keypair Authentication Works">How SSH Keypair Authentication Works</a>
+      <ul>
+        <li><a href="#why-ssh-public-keys-can-be-public" title="Why SSH Public Keys Can Be Public">Why SSH Public Keys Can Be Public</a></li>
+        <li><a href="#the-user-experience-of-ssh-keypair-authentication" title="The User Experience of SSH Keypair Authentication">The User Experience of SSH Keypair Authentication</a></li>
+      </ul>
+    </li>
+    <li><a href="#why-we-trust-openssh-as-the-authentication-system-for-our-email-service" title="Why We Trust OpenSSH as the Authentication System for Our Email Service">Why We Trust OpenSSH as the Authentication System for Our Email Service</a>
+      <ul>
+        <li><a href="#openssh-is-widely-deployed-and-heavily-audited" title="OpenSSH Is Widely Deployed and Heavily Audited">OpenSSH Is Widely Deployed and Heavily Audited</a></li>
+        <li><a href="#one-authentication-stack-is-better-than-two" title="One Authentication Stack Is Better than Two">One Authentication Stack Is Better than Two</a></li>
+        <li><a href="#the-same-public-key-model-fits-age-encryption-for-storing-emails" title="The Same Public-Key Model Fits Age Encryption for Storing Emails">The Same Public-Key Model Fits Age Encryption for Storing Emails</a></li>
+      </ul>
+    </li>
+    <li><a href="#why-we-accept-the-usability-cost" title="Why We Accept the Usability Cost">Why We Accept the Usability Cost</a>
+      <ul>
+        <li><a href="#ssh-keys-are-more-work-than-passwords" title="SSH Keys Are More Work than Passwords">SSH Keys Are More Work than Passwords</a></li>
+      </ul>
+    </li>
+    <li><a href="#is-ssh-authentication-worth-considering-for-your-service" title="Is SSH Authentication Worth Considering for Your Service?">Is SSH Authentication Worth Considering for Your Service?</a></li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </aside>
+        
+      </div>
+
+      
+    </div>
+  </section>
+
+  <script defer src="/js/feature-videos.js"></script>
+
+    </main>
+    <footer class="border-t border-deep/8 bg-[linear-gradient(180deg,#ffffff_0%,#edf7fd_100%)]">
+  
+  
+  <div class="mx-auto max-w-7xl px-6 pt-16 pb-8 lg:px-8 lg:pt-20">
+    <div class="flex flex-col gap-12 border-b border-deep/8 pb-12 lg:flex-row lg:items-start lg:justify-between">
+      <div class="max-w-xl lg:flex-none">
+        <a href="/" title="privacy.fish home" class="inline-block no-underline">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/logo.svg" alt="privacy.fish logo" class="h-16 w-auto sm:h-20" loading="lazy" />
+  
+
+
+        </a>
+
+        <p class="mt-6 max-w-lg text-base leading-8 text-deep/70">
+          A privacy-first email service built to minimize retained data, attack surface, and trust. Private and secure access to the internet is a human right.
+        </p>
+      </div>
+
+      <div class="grid gap-8 sm:grid-cols-2 lg:ml-auto lg:flex-none lg:grid-cols-[max-content_minmax(18rem,22rem)] lg:gap-20">
+        <div>
+          <h2 class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">Resources</h2>
+          <nav class="mt-5 space-y-3 text-sm font-semibold text-deep/68">
+            
+              
+              
+              
+              
+              <a href="/blog/" title="Blog"  class="block transition hover:text-ocean">Blog</a>
+            
+              
+              
+              
+              
+              <a href="/documentation/" title="Documentation"  class="block transition hover:text-ocean">Documentation</a>
+            
+              
+              
+              
+              
+              <a href="https://github.com/privacy-fish" title="Code" target="_blank" rel="noreferrer" class="block transition hover:text-ocean">Code</a>
+            
+            
+          </nav>
+        </div>
+
+        <div>
+          <h2 class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">Legal</h2>
+          <nav class="mt-5 space-y-3 text-sm font-semibold text-deep/68">
+            
+              
+              
+              <a href="/legal-information/" title="Company legal information" class="block transition hover:text-ocean">Company legal information</a>
+            
+              
+              
+              <a href="/terms-and-conditions/" title="Terms and conditions" class="block transition hover:text-ocean">Terms and conditions</a>
+            
+          </nav>
+          <p class="mt-6 text-sm leading-6 text-deep/54">
+            Hosted in Norway. Built to retain as little useful data as possible. Website delivery uses Cloudflare. Statements about Norwegian hosting refer to the mail-service infrastructure, not to this website’s delivery.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 pt-6 text-sm text-deep/58 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; 2026 privacy.fish</p>
+      <p>Privacy-first email, by design.</p>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>

@@ -1,0 +1,1784 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+	<meta name="generator" content="Hugo 0.161.1">
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<title>privacy.fish | Uncompromisingly private and secure email</title>
+
+<meta name="description" content="A privacy-first email service built to minimize retained data, attack surface, and trust.">
+<meta name="author" content="privacy.fish">
+
+<link rel="canonical" href="https://privacy.fish/">
+
+  <link rel="alternate" hreflang="en-US" href="https://privacy.fish/">
+
+  <link rel="alternate" hreflang="de-DE" href="https://privacy.fish/de/">
+
+
+  
+    
+      <link rel="alternate" hreflang="x-default" href="https://privacy.fish/">
+    
+  
+    
+  
+
+
+
+
+  
+  
+    <link rel="preload" as="image" href="/images/logo.svg" fetchpriority="high">
+  
+
+
+<script defer src="/js/site.js"></script>
+
+  
+  
+    
+      
+        <link rel="stylesheet" href="/css/main.fb4a1f3f2e5e5ee26fc03b846c7a7a3826a0bf94345f04cf7e04c336ec88c41d.css" integrity="sha256-&#43;0ofPy5eXuJvwDuEbHp6OCagv5Q0XwTPfgTDNuyIxB0=" crossorigin="anonymous" />
+      
+    
+  
+
+
+
+<meta property="og:url" content="https://privacy.fish/">
+  <meta property="og:site_name" content="privacy.fish">
+  <meta property="og:title" content="privacy.fish">
+  <meta property="og:description" content="A privacy-first email service built to minimize retained data, attack surface, and trust.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+      <meta property="og:image" content="https://privacy.fish/images/logo.svg">
+
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://privacy.fish/images/logo.svg">
+  <meta name="twitter:title" content="privacy.fish">
+  <meta name="twitter:description" content="A privacy-first email service built to minimize retained data, attack surface, and trust.">
+
+
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+  </head>
+  <body class="relative">
+    <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-deep/8 bg-white/88 backdrop-blur-xl">
+  
+  
+  
+  
+  
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    <a href="/" title="privacy.fish home" class="no-underline">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/logo.svg" alt="privacy.fish logo" class="h-12 w-auto sm:h-14" loading="eager" fetchpriority="high" />
+  
+
+
+    </a>
+
+    <div class="hidden items-center gap-3 xl:flex">
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/#hero"
+          title="Home"
+          data-nav="/#hero"
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean active bg-ocean-soft/80 text-ocean"
+        >
+          Home
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/blog/"
+          title="Blog"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Blog
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/documentation/"
+          title="Documentation"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Documentation
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/faq/"
+          title="FAQ"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          FAQ
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+        <a
+          href="https://github.com/privacy-fish"
+          title="Code"
+          
+          target="_blank" rel="noreferrer"
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Code
+        </a>
+      
+    </div>
+
+    <div class="hidden items-center gap-3 xl:flex">
+      <details class="group relative">
+    <summary
+      class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-deep/10 bg-white px-3 py-2 text-sm font-bold text-deep/72 shadow-[0_14px_34px_-28px_rgba(6,47,73,0.5)] transition hover:border-ocean/24 hover:bg-ocean-soft/60 hover:text-ocean [&::-webkit-details-marker]:hidden"
+      aria-label="Language"
+    >
+      <span class="flex min-w-0 items-center gap-2">
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-5 w-5 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+        <span class="hidden sm:inline min-w-0 truncate">English</span>
+      </span>
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-3.5 w-3.5 shrink-0 transition group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M297.4 470.6C309.9 483.1 330.2 483.1 342.7 470.6L534.7 278.6C547.2 266.1 547.2 245.8 534.7 233.3C522.2 220.8 501.9 220.8 489.4 233.3L320 402.7L150.6 233.4C138.1 220.9 117.8 220.9 105.3 233.4C92.8 245.9 92.8 266.2 105.3 278.7L297.3 470.7z"/></svg>
+
+
+    </summary>
+
+    <div class="absolute right-0 z-50 mt-3 w-72 overflow-hidden rounded-[1.5rem] border border-deep/10 bg-white shadow-[0_24px_70px_-42px_rgba(6,47,73,0.34)]">
+      <div class="border-b border-deep/8 px-4 py-3">
+        <p class="text-[0.68rem] font-extrabold tracking-[0.22em] text-amber uppercase">Language</p>
+      </div>
+      <div class="max-h-80 overflow-y-auto p-2"><a
+            href="/"
+            title="Switch to English"
+            aria-current="true"
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean bg-ocean-soft/80 text-ocean"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">English</span>
+            
+              <span class="h-2 w-2 rounded-full bg-amber"></span>
+            
+          </a><a
+            href="/de/"
+            title="Switch to Deutsch"
+            
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean text-deep/72"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">Deutsch</span>
+            
+          </a></div>
+    </div>
+  </details>
+      <a
+        href="/signup/"
+        title="Create Your Account"
+        class="inline-flex items-center justify-center rounded-full bg-ocean px-5 py-2.5 text-sm font-bold text-white shadow-[0_16px_32px_-18px_rgba(52,142,195,0.7)] transition hover:bg-deep"
+      >
+        Create Your Account
+      </a>
+    </div>
+
+    <button
+      data-mobile-menu-toggle
+      data-open-label="Open menu"
+      data-close-label="Close menu"
+      type="button"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-transparent text-deep transition hover:bg-ocean-soft hover:text-ocean xl:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Open menu"
+    >
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M96 160C96 142.3 110.3 128 128 128L512 128C529.7 128 544 142.3 544 160C544 177.7 529.7 192 512 192L128 192C110.3 192 96 177.7 96 160zM96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320zM544 480C544 497.7 529.7 512 512 512L128 512C110.3 512 96 497.7 96 480C96 462.3 110.3 448 128 448L512 448C529.7 448 544 462.3 544 480z"/></svg>
+
+
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    data-mobile-menu
+    hidden
+    aria-hidden="true"
+    class="pointer-events-none max-h-0 overflow-hidden border-t border-transparent bg-white opacity-0 shadow-none transition-all duration-500 [&.is-open]:pointer-events-auto [&.is-open]:max-h-[32rem] [&.is-open]:border-deep/8 [&.is-open]:opacity-100 xl:hidden"
+  >
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 sm:px-6 lg:px-8">
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/#hero"
+          title="Home"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean bg-ocean-soft/70 text-ocean"
+        >
+          Home
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/blog/"
+          title="Blog"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Blog
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/documentation/"
+          title="Documentation"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Documentation
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/faq/"
+          title="FAQ"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          FAQ
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+        <a
+          href="https://github.com/privacy-fish"
+          title="Code"
+          target="_blank" rel="noreferrer"
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Code
+        </a>
+      
+
+      <div class="px-1 py-2">
+        <details class="group relative w-full">
+    <summary
+      class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-deep/10 bg-white px-3 py-2 text-sm font-bold text-deep/72 shadow-[0_14px_34px_-28px_rgba(6,47,73,0.5)] transition hover:border-ocean/24 hover:bg-ocean-soft/60 hover:text-ocean [&::-webkit-details-marker]:hidden w-full justify-between"
+      aria-label="Language"
+    >
+      <span class="flex min-w-0 items-center gap-2">
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-5 w-5 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+        <span class=" min-w-0 truncate">English</span>
+      </span>
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-3.5 w-3.5 shrink-0 transition group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M297.4 470.6C309.9 483.1 330.2 483.1 342.7 470.6L534.7 278.6C547.2 266.1 547.2 245.8 534.7 233.3C522.2 220.8 501.9 220.8 489.4 233.3L320 402.7L150.6 233.4C138.1 220.9 117.8 220.9 105.3 233.4C92.8 245.9 92.8 266.2 105.3 278.7L297.3 470.7z"/></svg>
+
+
+    </summary>
+
+    <div class="relative z-10 mt-3 w-full overflow-hidden rounded-[1.5rem] border border-deep/10 bg-white shadow-[0_24px_70px_-42px_rgba(6,47,73,0.34)]">
+      <div class="border-b border-deep/8 px-4 py-3">
+        <p class="text-[0.68rem] font-extrabold tracking-[0.22em] text-amber uppercase">Language</p>
+      </div>
+      <div class="max-h-60 overflow-y-auto p-2"><a
+            href="/"
+            title="Switch to English"
+            aria-current="true"
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean bg-ocean-soft/80 text-ocean"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">English</span>
+            
+              <span class="h-2 w-2 rounded-full bg-amber"></span>
+            
+          </a><a
+            href="/de/"
+            title="Switch to Deutsch"
+            
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean text-deep/72"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">Deutsch</span>
+            
+          </a></div>
+    </div>
+  </details>
+      </div>
+
+      <a
+        href="/signup/"
+        title="Create Your Account"
+        class="mt-3 inline-flex items-center justify-center rounded-full bg-ocean px-5 py-3 text-sm font-bold text-white transition hover:bg-deep"
+      >
+        Create Your Account
+      </a>
+    </div>
+  </div>
+</header>
+
+    <main>
+      
+  
+
+  
+  
+
+
+  
+  
+
+
+<section
+  id="hero"
+  class="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#edf5fb_72%,#f7fafc_100%)] pt-28 pb-10 sm:pt-32 sm:pb-12 lg:pt-36 lg:pb-14"
+>
+  <div class="absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(circle_at_top_right,rgba(52,142,195,0.14),transparent_42%)]"></div>
+  <div class="absolute right-0 top-18 hidden h-64 w-64 rounded-full bg-sun/18 blur-3xl lg:block"></div>
+  <div class="absolute left-[-4rem] top-36 hidden h-40 w-40 rounded-full bg-ocean/10 blur-3xl lg:block"></div>
+
+  <div class="relative mx-auto flex max-w-7xl flex-col justify-between gap-10 px-4 sm:px-6 lg:flex-row lg:items-center lg:gap-14 lg:px-8">
+    <div class="w-full max-w-2xl">
+      
+        <div class="inline-flex items-center gap-2 rounded-full border border-ocean/18 bg-white px-4 py-2 text-[0.72rem] font-bold tracking-[0.22em] text-ocean uppercase shadow-[0_16px_32px_-24px_rgba(6,47,73,0.32)]">
+          <span class="h-2 w-2 rounded-full bg-sun"></span>
+          <span>Hosted in Norway</span>
+        </div>
+      
+
+      <h1 class="mt-7 text-[2.25rem] font-extrabold leading-[1.05] tracking-[-0.045em] text-deep min-[380px]:text-[2.55rem] sm:text-6xl sm:leading-[1.02] lg:text-7xl">
+        <span class="text-sun">Email:</span> Uncompromisingly <span class="text-ocean">Private and Secure</span>
+      </h1>
+
+      
+        <p class="mt-6 max-w-2xl text-xl leading-8 text-deep/70">
+          Private email hosting built around data minimization and open-source infrastructure.
+        </p>
+      
+
+      <div class="mt-9 flex flex-col gap-4 overflow-hidden sm:flex-row">
+        
+          
+          <a
+            href="/signup/"
+            title="Create Your Account"
+            class="inline-flex min-w-0 items-center justify-center gap-2 rounded-full bg-ocean px-6 py-3.5 text-sm font-bold text-white shadow-[0_18px_38px_-18px_rgba(52,142,195,0.82)] transition hover:bg-deep sm:px-7 sm:text-base"
+          >
+            Create Your Account
+            
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
+
+
+          </a>
+        
+
+        
+          
+          <a
+            href="https://github.com/privacy-fish"
+            title="Code"
+            class="inline-flex min-w-0 items-center justify-center rounded-full border border-deep/12 bg-white px-6 py-3.5 text-sm font-bold text-deep transition hover:border-ocean/32 hover:text-ocean sm:px-7 sm:text-base"
+          >
+            Code
+          </a>
+        
+      </div>
+    </div>
+
+    <div class="relative w-full">
+      <div class="absolute inset-0 rounded-[2.75rem] bg-[linear-gradient(135deg,rgba(52,142,195,0.14),rgba(255,201,65,0.18))] blur-2xl"></div>
+      <div class="relative min-w-0 overflow-hidden rounded-[2rem] border border-white/75 bg-[linear-gradient(150deg,#ffffff_0%,#f6fbfe_58%,#fff8e8_100%)] p-4 shadow-[0_42px_92px_-54px_rgba(6,47,73,0.48)] ring-1 ring-deep/6 sm:rounded-[2.75rem] sm:p-7">
+        <div>
+          
+          <h2 class="max-w-xl text-[1.55rem] font-extrabold leading-tight break-words text-deep sm:text-[2rem]">Securely Designed to Protect Privacy</h2>
+        </div>
+
+        
+          <div class="mt-7 grid gap-3">
+            
+              <div class="grid min-w-0 grid-cols-[2.5rem_1fr] gap-3 rounded-[1.35rem] border border-deep/8 bg-white/86 p-3 shadow-[0_20px_54px_-42px_rgba(6,47,73,0.42)] sm:grid-cols-[3rem_1fr] sm:gap-4 sm:rounded-[1.6rem] sm:p-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[1rem] bg-ocean text-white shadow-[0_16px_30px_-18px_rgba(52,142,195,0.9)] sm:h-12 sm:w-12 sm:rounded-[1.15rem]">
+                  
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-4 w-4 text-white sm:h-5 sm:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M320 64C324.6 64 329.2 65 333.4 66.9L521.8 146.8C543.8 156.1 560.2 177.8 560.1 204C559.6 303.2 518.8 484.7 346.5 567.2C329.8 575.2 310.4 575.2 293.7 567.2C121.3 484.7 80.6 303.2 80.1 204C80 177.8 96.4 156.1 118.4 146.8L306.7 66.9C310.9 65 315.4 64 320 64zM320 130.8L320 508.9C458 442.1 495.1 294.1 496 205.5L320 130.9L320 130.9z"/></svg>
+
+
+                </span>
+                <div class="min-w-0">
+                  <p class="text-lg font-extrabold text-deep">Privacy by Design</p>
+                  <p class="mt-1 text-sm leading-6 text-deep/66">Only data required to run the email servers is collected, and any data no longer needed is deleted.</p>
+                </div>
+              </div>
+            
+              <div class="grid min-w-0 grid-cols-[2.5rem_1fr] gap-3 rounded-[1.35rem] border border-deep/8 bg-white/86 p-3 shadow-[0_20px_54px_-42px_rgba(6,47,73,0.42)] sm:grid-cols-[3rem_1fr] sm:gap-4 sm:rounded-[1.6rem] sm:p-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[1rem] bg-ocean text-white shadow-[0_16px_30px_-18px_rgba(52,142,195,0.9)] sm:h-12 sm:w-12 sm:rounded-[1.15rem]">
+                  
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-4 w-4 text-white sm:h-5 sm:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M320 64C324.6 64 329.2 65 333.4 66.9L521.8 146.8C543.8 156.1 560.2 177.8 560.1 204C559.6 303.2 518.8 484.7 346.5 567.2C329.8 575.2 310.4 575.2 293.7 567.2C121.3 484.7 80.6 303.2 80.1 204C80 177.8 96.4 156.1 118.4 146.8L306.7 66.9C310.9 65 315.4 64 320 64zM320 130.8L320 508.9C458 442.1 495.1 294.1 496 205.5L320 130.9L320 130.9z"/></svg>
+
+
+                </span>
+                <div class="min-w-0">
+                  <p class="text-lg font-extrabold text-deep">Verifiable Security</p>
+                  <p class="mt-1 text-sm leading-6 text-deep/66">All our code is open source and can be audited by the community and external cybersecurity firms.</p>
+                </div>
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="mt-6 grid gap-2 sm:grid-cols-2">
+            
+              <div class="rounded-[1.25rem] border border-deep/8 bg-white/72 px-4 py-3">
+                <p class="text-xl font-extrabold leading-tight text-deep sm:text-2xl">10 Devices</p>
+                <p class="mt-1 text-sm leading-5 text-deep/62">Per account</p>
+              </div>
+            
+              <div class="rounded-[1.25rem] border border-deep/8 bg-white/72 px-4 py-3">
+                <p class="text-xl font-extrabold leading-tight text-deep sm:text-2xl">0 Compromise</p>
+                <p class="mt-1 text-sm leading-5 text-deep/62">On what matters</p>
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="mt-6 rounded-[1.35rem] bg-[linear-gradient(135deg,#062f49_0%,#0a4166_100%)] px-5 py-4 text-white shadow-[0_18px_44px_-30px_rgba(6,47,73,0.72)]">
+            <p class="text-2xl font-extrabold leading-tight sm:text-3xl">20,00 € One time payment</p>
+            <p class="mt-1 text-sm leading-5 text-white/72">One registration fee. No subscriptions and no recurring costs.</p>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+
+  
+    <div id="compat" class="relative mx-auto mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-full border border-deep/8 bg-white/88 px-4 py-3 shadow-[0_24px_60px_-52px_rgba(6,47,73,0.3)] ring-1 ring-white/70 backdrop-blur sm:px-5">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <p class="shrink-0 text-[0.68rem] font-bold tracking-[0.22em] text-deep/54 uppercase">
+            Compatible with
+          </p>
+          <div class="flex flex-wrap gap-2">
+            
+              
+                <span class="inline-flex items-center gap-2 rounded-full border border-deep/8 bg-white px-3 py-1.5 text-xs font-semibold text-deep">
+                  <span class="h-1.5 w-1.5 rounded-full bg-ocean"></span>
+                  Command Line
+                </span>
+              
+            
+              
+                <span class="inline-flex items-center gap-2 rounded-full border border-deep/8 bg-white px-3 py-1.5 text-xs font-semibold text-deep">
+                  <span class="h-1.5 w-1.5 rounded-full bg-ocean"></span>
+                  Linux
+                </span>
+              
+            
+              
+                <span class="inline-flex items-center gap-2 rounded-full border border-deep/8 bg-white px-3 py-1.5 text-xs font-semibold text-deep">
+                  <span class="h-1.5 w-1.5 rounded-full bg-ocean"></span>
+                  macOS
+                </span>
+              
+            
+              
+                <span class="inline-flex items-center gap-2 rounded-full border border-deep/8 bg-white px-3 py-1.5 text-xs font-semibold text-deep">
+                  <span class="h-1.5 w-1.5 rounded-full bg-ocean"></span>
+                  Windows
+                </span>
+              
+            
+              
+                <span class="inline-flex items-center gap-2 rounded-full border border-deep/8 bg-white px-3 py-1.5 text-xs font-semibold text-deep">
+                  <span class="h-1.5 w-1.5 rounded-full bg-ocean"></span>
+                  Android
+                </span>
+              
+            
+              
+                <span class="inline-flex items-center gap-2 rounded-full border border-deep/8 bg-white/72 px-3 py-1.5 text-xs font-semibold text-deep/48">
+                  <span class="h-1.5 w-1.5 rounded-full bg-amber"></span>
+                  No iPhone support
+                </span>
+              
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  
+</section>
+<section id="intro" class="scroll-mt-32 bg-white pt-10 pb-20 lg:pt-12 lg:pb-24">
+  <div class="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:px-8">
+    <div>
+      
+        <p class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">Norwegian Privacy</p>
+      
+      
+        <h2 class="mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.04em] text-deep sm:text-5xl"><span class="text-sun">Private and Secure</span> <span class="text-deep">Access to the Internet</span> <span class="text-ocean">Is a Human Right</span></h2>
+      
+      
+        <div class="mt-5 max-w-md text-base leading-7 text-deep/66">An email address is a requirement for participating in the modern internet. It is the first thing most modern services ask for. Its privacy should be protected.</div>
+      
+    </div>
+
+    <div class="rounded-[2.5rem] border border-deep/8 bg-mist/55 p-8 shadow-[0_26px_60px_-48px_rgba(6,47,73,0.38)] sm:p-10">
+      <div class="space-y-6 text-lg leading-8 text-deep/75">
+        
+          <p>Your email address is the key to most of your online life. When your email provider tracks it, your identity becomes easier to profile, target, and expose.</p>
+        
+          <p>Privacy.Fish treats email as private infrastructure, not as a data source.</p>
+        
+          <p>We collect only what is required to run the mail servers, publish our code, and design every technical decision around privacy and security.</p>
+        
+      </div>
+
+      
+        
+        <div class="mt-8">
+          <a
+            href="/documentation/company-philosophy/"
+            title="Read our company philosophy page"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-ocean px-6 py-3 text-base font-bold text-white transition hover:bg-deep"
+          >
+            Read our company philosophy page
+            
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
+
+
+          </a>
+        </div>
+      
+    </div>
+  </div>
+</section>
+<section id="counter" class="scroll-mt-32 bg-white pb-8">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="grid gap-4 rounded-[2.5rem] border border-deep/8 bg-white p-4 shadow-[0_28px_80px_-56px_rgba(6,47,73,0.32)] sm:grid-cols-2 lg:grid-cols-4 lg:p-5">
+      
+        <div class="rounded-[1.9rem] bg-mist/65 px-6 py-7">
+          <p class="text-4xl font-extrabold tracking-[-0.04em] text-deep sm:text-5xl">∞</p>
+          <p class="mt-3 text-sm font-bold tracking-[0.14em] text-deep/60 uppercase">Privacy Aliases</p>
+        </div>
+      
+        <div class="rounded-[1.9rem] bg-mist/65 px-6 py-7">
+          <p class="text-4xl font-extrabold tracking-[-0.04em] text-deep sm:text-5xl">20 €</p>
+          <p class="mt-3 text-sm font-bold tracking-[0.14em] text-deep/60 uppercase">One Time Payment</p>
+        </div>
+      
+        <div class="rounded-[1.9rem] bg-mist/65 px-6 py-7">
+          <p class="text-4xl font-extrabold tracking-[-0.04em] text-deep sm:text-5xl">10</p>
+          <p class="mt-3 text-sm font-bold tracking-[0.14em] text-deep/60 uppercase">Devices</p>
+        </div>
+      
+        <div class="rounded-[1.9rem] bg-mist/65 px-6 py-7">
+          <p class="text-4xl font-extrabold tracking-[-0.04em] text-deep sm:text-5xl">0</p>
+          <p class="mt-3 text-sm font-bold tracking-[0.14em] text-deep/60 uppercase">Compromise on Privacy and Security</p>
+        </div>
+      
+    </div>
+  </div>
+</section>
+<section id="features" class="scroll-mt-32 bg-[#fdfdfd] py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      
+        <p class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">What we do differently</p>
+      
+      
+        <h2 class="mt-4 text-4xl font-extrabold tracking-[-0.04em] text-deep sm:text-5xl">
+          What separates us from all others
+        </h2>
+      
+      
+        <p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-deep/68">
+          Every design decision puts your privacy first — from encryption at rest to how we handle payments and logs.
+        </p>
+      
+    </div>
+
+    <div class="mt-16 space-y-16 lg:space-y-20">
+      
+        
+        
+        
+        
+        
+          
+        
+        <article class="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+          
+            <div class="">
+              <div class="overflow-hidden rounded-[1.5rem]">
+                
+                  <video
+                    class="aspect-[320/137] w-full object-cover object-center"
+                    muted
+                    playsinline
+                    preload="auto"
+                    aria-label="Data Minimization by Default"
+                    data-limited-video
+                    data-play-count="2"
+                    poster="/videos/posters/data-minimization-by-default.jpg"
+                  >
+                    <source src="/videos/data-minimization-by-default.mp4" type="video/mp4" />
+                  </video>
+                
+              </div>
+            </div>
+          
+
+          <div class="lg:order-2">
+            <h3 class="text-2xl font-extrabold tracking-[-0.03em] text-deep sm:text-3xl">Data Minimization by Default</h3>
+            <ul class="mt-5 grid gap-y-3">
+              
+                <li class="flex items-start gap-3 text-sm leading-6 text-deep/72 sm:text-base">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+                  <span>We do not want data we don't need and prefer deleting data over trying to protect it.</span>
+                </li>
+              
+                <li class="flex items-start gap-3 text-sm leading-6 text-deep/72 sm:text-base">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+                  <span>No analytics, trackers, mail- or ssh auth logs. Website hosting and request processing: see <a href="/documentation/privacy-information/#website-privacy-information">Website Privacy Information</a>.</span>
+                </li>
+              
+                <li class="flex items-start gap-3 text-sm leading-6 text-deep/72 sm:text-base">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+                  <span>You download and delete mail from our servers yourself. Mail you do not delete is deleted after 14 days.</span>
+                </li>
+              
+            </ul>
+          </div>
+        </article>
+      
+        
+        
+        
+        
+        
+          
+        
+        <article class="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+          
+            <div class="lg:order-2">
+              <div class="overflow-hidden rounded-[1.5rem]">
+                
+                  <video
+                    class="aspect-video w-full object-cover object-center"
+                    muted
+                    playsinline
+                    preload="auto"
+                    aria-label="Private Payment"
+                    data-limited-video
+                    data-play-count="2"
+                    poster="/videos/posters/private-payment.jpg"
+                  >
+                    <source src="/videos/private-payment.mp4" type="video/mp4" />
+                  </video>
+                
+              </div>
+            </div>
+          
+
+          <div class="">
+            <h3 class="text-2xl font-extrabold tracking-[-0.03em] text-deep sm:text-3xl">Private Payment</h3>
+            <ul class="mt-5 grid gap-y-3">
+              
+                <li class="flex items-start gap-3 text-sm leading-6 text-deep/72 sm:text-base">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+                  <span>After signup, you receive a temporary payment code valid for 30 days.</span>
+                </li>
+              
+                <li class="flex items-start gap-3 text-sm leading-6 text-deep/72 sm:text-base">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+                  <span>Once payment is received and the account is created, the code is deleted so the payment cannot be linked to the account anymore.</span>
+                </li>
+              
+                <li class="flex items-start gap-3 text-sm leading-6 text-deep/72 sm:text-base">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+                  <span>We support cash by letter, cryptocurrencies, SEPA bank transfer, PayPal and credit cards.</span>
+                </li>
+              
+            </ul>
+          </div>
+        </article>
+      
+        
+        
+        
+        
+        
+          
+        
+        <article class="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+          
+            <div class="">
+              <div class="overflow-hidden rounded-[1.5rem]">
+                
+                  <video
+                    class="aspect-[320/137] w-full object-cover object-center"
+                    muted
+                    playsinline
+                    preload="auto"
+                    aria-label="Norway’s Privacy Jurisdiction"
+                    data-limited-video
+                    data-play-count="2"
+                    poster="/videos/posters/norways-privacy-jurisdiction.jpg"
+                  >
+                    <source src="/videos/norways-privacy-jurisdiction.mp4" type="video/mp4" />
+                  </video>
+                
+              </div>
+            </div>
+          
+
+          <div class="lg:order-2">
+            <h3 class="text-2xl font-extrabold tracking-[-0.03em] text-deep sm:text-3xl">Norway’s Privacy Jurisdiction</h3>
+            <ul class="mt-5 grid gap-y-3">
+              
+                <li class="flex items-start gap-3 text-sm leading-6 text-deep/72 sm:text-base">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+                  <span>Norwegian law only requires us to save when you logged in and from with IP:port, for 12 months.</span>
+                </li>
+              
+                <li class="flex items-start gap-3 text-sm leading-6 text-deep/72 sm:text-base">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+                  <span>All other jurisdictions come with broader surveillance requirements. For example Switzerland can require sender, recipient, protocol, mailbox-event, and server metadata, while Germany requires large email providers to maintain lawful-interception infrastructure.</span>
+                </li>
+              
+                <li class="flex items-start gap-3 text-sm leading-6 text-deep/72 sm:text-base">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+                  <span>VPN access is encouraged and tor .onion addresses are available for all servers.</span>
+                </li>
+              
+            </ul>
+          </div>
+        </article>
+      
+        
+        
+        
+        
+        
+          
+        
+        <article class="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+          
+            <div class="lg:order-2">
+              <div class="overflow-hidden rounded-[1.5rem]">
+                
+                  <video
+                    class="aspect-[320/137] w-full object-cover object-center"
+                    muted
+                    playsinline
+                    preload="auto"
+                    aria-label="Security Model"
+                    data-limited-video
+                    data-play-count="2"
+                    poster="/videos/posters/security-model.jpg"
+                  >
+                    <source src="/videos/security-model.mp4" type="video/mp4" />
+                  </video>
+                
+              </div>
+            </div>
+          
+
+          <div class="">
+            <h3 class="text-2xl font-extrabold tracking-[-0.03em] text-deep sm:text-3xl">Security Model</h3>
+            <ul class="mt-5 grid gap-y-3">
+              
+                <li class="flex items-start gap-3 text-sm leading-6 text-deep/72 sm:text-base">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+                  <span>Built using the most secure open source software (OpenBSD, OpenSMTPD, OpenSSH) and only minimal custom code. Everything is auditable open source code.</span>
+                </li>
+              
+                <li class="flex items-start gap-3 text-sm leading-6 text-deep/72 sm:text-base">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+                  <span>To prevent patched exploits from leaving persistent access, all servers are rebuilt weekly, while only stored emails and your SSH public keys are migrated.</span>
+                </li>
+              
+                <li class="flex items-start gap-3 text-sm leading-6 text-deep/72 sm:text-base">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+                  <span>Admin workstations are OpenBSD Raspberry Pis, replaced monthly with only the SSH private key migrated, and firewalled to only reach our servers and stw.no.</span>
+                </li>
+              
+            </ul>
+          </div>
+        </article>
+      
+        
+        
+        
+        
+        
+          
+        
+        <article class="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+          
+            <div class="">
+              <div class="overflow-hidden rounded-[1.5rem]">
+                
+                  <video
+                    class="aspect-[320/137] w-full object-cover object-center"
+                    muted
+                    playsinline
+                    preload="auto"
+                    aria-label="Secure Email Workflow"
+                    data-limited-video
+                    data-play-count="2"
+                    poster="/videos/posters/secure-email-workflow.jpg"
+                  >
+                    <source src="/videos/secure-email-workflow.mp4" type="video/mp4" />
+                  </video>
+                
+              </div>
+            </div>
+          
+
+          <div class="lg:order-2">
+            <h3 class="text-2xl font-extrabold tracking-[-0.03em] text-deep sm:text-3xl">Secure Email Workflow</h3>
+            <ul class="mt-5 grid gap-y-3">
+              
+                <li class="flex items-start gap-3 text-sm leading-6 text-deep/72 sm:text-base">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+                  <span>Security before convenience - There is no webmail, password login, IMAP, or POP3 - only SSH and SFTP access through our client app.</span>
+                </li>
+              
+                <li class="flex items-start gap-3 text-sm leading-6 text-deep/72 sm:text-base">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+                  <span>Your emails are stored age-encrypted using your SSH public keys and are securely deleted after 14 days or when you delete them yourself.</span>
+                </li>
+              
+                <li class="flex items-start gap-3 text-sm leading-6 text-deep/72 sm:text-base">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+                  <span>If a recipient’s mail server cannot prove its identity with a valid TLS certificate, the app asks you to cancel or send anyway.</span>
+                </li>
+              
+            </ul>
+          </div>
+        </article>
+      
+    </div>
+  </div>
+</section>
+
+<script defer src="/js/feature-videos.js"></script>
+<section id="audience" class="scroll-mt-32 bg-white py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      
+        <p class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">Should you use it?</p>
+      
+      
+        <h2 class="mt-4 text-4xl font-extrabold tracking-[-0.04em] text-deep sm:text-5xl">Privacy Requires Making a Choice</h2>
+      
+    </div>
+
+    <div class="mt-14 grid gap-6 lg:grid-cols-2">
+      <article class="rounded-[2.25rem] border border-ocean/18 bg-mist/55 p-8 shadow-[0_24px_70px_-54px_rgba(52,142,195,0.38)]">
+        <div class="relative flex items-center gap-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-ocean text-white">
+            
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M320 576C178.6 576 64 461.4 64 320C64 178.6 178.6 64 320 64C461.4 64 576 178.6 576 320C576 461.4 461.4 576 320 576zM438 209.7C427.3 201.9 412.3 204.3 404.5 215L285.1 379.2L233 327.1C223.6 317.7 208.4 317.7 199.1 327.1C189.8 336.5 189.7 351.7 199.1 361L271.1 433C276.1 438 282.9 440.5 289.9 440C296.9 439.5 303.3 435.9 307.4 430.2L443.3 243.2C451.1 232.5 448.7 217.5 438 209.7z"/></svg>
+
+
+          </div>
+          <h3 class="text-2xl font-extrabold tracking-[-0.03em] text-deep">Built for</h3>
+        </div>
+        <ul class="relative mt-6 space-y-3">
+          
+            <li class="flex items-start gap-3 text-base leading-7 text-deep/80">
+              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ocean"></span>
+              <span>You are privacy-conscious and want an email provider that collects as little data as possible.</span>
+            </li>
+          
+            <li class="flex items-start gap-3 text-base leading-7 text-deep/80">
+              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ocean"></span>
+              <span>You do not want your email or personal data permanently stored on someone else’s servers.</span>
+            </li>
+          
+            <li class="flex items-start gap-3 text-base leading-7 text-deep/80">
+              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ocean"></span>
+              <span>You prefer a small, focused service built exclusively for the best possible privacy and security.</span>
+            </li>
+          
+        </ul>
+      </article>
+
+      <article class="rounded-[2.25rem] border border-amber/20 bg-[linear-gradient(180deg,#ffffff_0%,#fff8e8_100%)] p-8 shadow-[0_24px_70px_-54px_rgba(244,167,12,0.35)]">
+        <div class="relative flex items-center gap-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber text-white">
+            
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320C64 461.4 178.6 576 320 576zM231 231C240.4 221.6 255.6 221.6 264.9 231L319.9 286L374.9 231C384.3 221.6 399.5 221.6 408.8 231C418.1 240.4 418.2 255.6 408.8 264.9L353.8 319.9L408.8 374.9C418.2 384.3 418.2 399.5 408.8 408.8C399.4 418.1 384.2 418.2 374.9 408.8L319.9 353.8L264.9 408.8C255.5 418.2 240.3 418.2 231 408.8C221.7 399.4 221.6 384.2 231 374.9L286 319.9L231 264.9C221.6 255.5 221.6 240.3 231 231z"/></svg>
+
+
+          </div>
+          <h3 class="text-2xl font-extrabold tracking-[-0.03em] text-deep">Not built for</h3>
+        </div>
+        <ul class="relative mt-6 space-y-3">
+          
+            <li class="flex items-start gap-3 text-base leading-7 text-deep/80">
+              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+              <span>You need your email provider to permanently store mail instead of downloading it to your own devices.</span>
+            </li>
+          
+            <li class="flex items-start gap-3 text-base leading-7 text-deep/80">
+              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+              <span>You need browser email access, even if that means exposing even more metadata or readable mail to the provider.</span>
+            </li>
+          
+            <li class="flex items-start gap-3 text-base leading-7 text-deep/80">
+              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+              <span>You need bundled extras like calendar, contacts, cloud storage, or office tools, even if they add attackable code.</span>
+            </li>
+          
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="how-it-works" class="scroll-mt-32 overflow-hidden bg-mist/55 py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      
+        <p class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">How it works</p>
+      
+      
+        <h2 class="mt-4 text-4xl font-extrabold tracking-[-0.04em] text-deep sm:text-5xl">From Signup to Inbox</h2>
+      
+      
+        <p class="mt-5 text-lg leading-8 text-deep/68">After the legal consumer refund period of 14 days has expired, we will permanently delete all information on which account is associated with which received payment.</p>
+      
+    </div>
+
+    <div class="relative mx-auto mt-16 max-w-4xl">
+      
+        
+        
+        <article class="relative grid gap-5 pb-10 md:grid-cols-[4rem_minmax(0,1fr)] md:gap-8 lg:gap-10 lg:pb-12">
+          <div class="relative z-10 flex items-start justify-start md:pt-8">
+            
+              <div class="absolute left-8 top-16 hidden h-[calc(100%+3rem)] w-px bg-ocean/38 md:block"></div>
+            
+            <div class="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_18px_42px_-28px_rgba(6,47,73,0.55)] ring-1 ring-ocean/18">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-ocean text-base font-extrabold tracking-[0.08em] text-white">
+                01
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="group relative overflow-hidden rounded-[2rem] border border-deep/8 bg-white p-6 shadow-[0_24px_76px_-58px_rgba(6,47,73,0.42)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_34px_86px_-58px_rgba(6,47,73,0.5)] sm:p-7 lg:p-8">
+              <div class="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#348ec3_0%,#ffc941_100%)]"></div>
+              
+                <h3 class="text-xl font-extrabold tracking-[-0.03em] text-deep">Use the App to Generate Keypairs on Your Devices</h3>
+              
+              <p class="mt-2 text-base leading-7 text-deep/72">Install the open source Privacy.Fish app and generate SSH keypairs for each device. Copy the public keys to the device you complete the signup form with.</p>
+            </div>
+          </div>
+        </article>
+      
+        
+        
+        <article class="relative grid gap-5 pb-10 md:grid-cols-[4rem_minmax(0,1fr)] md:gap-8 lg:gap-10 lg:pb-12">
+          <div class="relative z-10 flex items-start justify-start md:pt-8">
+            
+              <div class="absolute left-8 top-16 hidden h-[calc(100%+3rem)] w-px bg-ocean/38 md:block"></div>
+            
+            <div class="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_18px_42px_-28px_rgba(6,47,73,0.55)] ring-1 ring-ocean/18">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-ocean text-base font-extrabold tracking-[0.08em] text-white">
+                02
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="group relative overflow-hidden rounded-[2rem] border border-deep/8 bg-white p-6 shadow-[0_24px_76px_-58px_rgba(6,47,73,0.42)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_34px_86px_-58px_rgba(6,47,73,0.5)] sm:p-7 lg:p-8">
+              <div class="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#348ec3_0%,#ffc941_100%)]"></div>
+              
+                <h3 class="text-xl font-extrabold tracking-[-0.03em] text-deep">Signup and Pay Privately</h3>
+              
+              <p class="mt-2 text-base leading-7 text-deep/72">Copy your list of public keys into the signup form and use our privacy-respecting payment methods. We create your account within 24 hours after payment.</p>
+            </div>
+          </div>
+        </article>
+      
+        
+        
+        <article class="relative grid gap-5 pb-10 md:grid-cols-[4rem_minmax(0,1fr)] md:gap-8 lg:gap-10 lg:pb-12">
+          <div class="relative z-10 flex items-start justify-start md:pt-8">
+            
+            <div class="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_18px_42px_-28px_rgba(6,47,73,0.55)] ring-1 ring-ocean/18">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-ocean text-base font-extrabold tracking-[0.08em] text-white">
+                03
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="group relative overflow-hidden rounded-[2rem] border border-deep/8 bg-white p-6 shadow-[0_24px_76px_-58px_rgba(6,47,73,0.42)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_34px_86px_-58px_rgba(6,47,73,0.5)] sm:p-7 lg:p-8">
+              <div class="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#348ec3_0%,#ffc941_100%)]"></div>
+              
+                <h3 class="text-xl font-extrabold tracking-[-0.03em] text-deep">Connect the App to Your Email Client</h3>
+              
+              <p class="mt-2 text-base leading-7 text-deep/72">Point your email app to this app’s local SMTP and POP3 ports, and it will handle sending, fetching, and decrypting your mail through our servers.</p>
+            </div>
+          </div>
+        </article>
+      
+    </div>
+
+    
+  </div>
+</section>
+<section id="tradeoffs" class="scroll-mt-32 bg-[linear-gradient(180deg,#ffffff_0%,#fff8e8_100%)] py-20 lg:py-24">
+  <div class="mx-auto max-w-6xl px-6 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      
+        <p class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">Our Trust Model</p>
+      
+      
+        <h2 class="mt-4 text-4xl font-extrabold tracking-[-0.04em] text-deep sm:text-5xl">You Verify Everything</h2>
+      
+      
+        <div class="mt-5 text-lg leading-8 text-deep/75 [&_a]:font-bold [&_a]:text-ocean [&_a]:underline [&_a]:decoration-ocean/30 [&_a]:underline-offset-4 [&_a:hover]:text-deep [&_a:hover]:decoration-deep/40">“Every secret creates a potential failure point.” — <a href="https://en.wikipedia.org/wiki/Bruce_Schneier" title="Bruce Schneier" target="_blank" rel="nofollow noopener noreferrer">Bruce Schneier</a></div>
+      
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      
+        <article class="rounded-[1.8rem] border border-amber/20 bg-white p-6 shadow-[0_18px_50px_-38px_rgba(244,167,12,0.38)]">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-sun/35 text-amber">
+            
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-5 w-5 text-amber" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M392.8 65.2C375.8 60.3 358.1 70.2 353.2 87.2L225.2 535.2C220.3 552.2 230.2 569.9 247.2 574.8C264.2 579.7 281.9 569.8 286.8 552.8L414.8 104.8C419.7 87.8 409.8 70.1 392.8 65.2zM457.4 201.3C444.9 213.8 444.9 234.1 457.4 246.6L530.8 320L457.4 393.4C444.9 405.9 444.9 426.2 457.4 438.7C469.9 451.2 490.2 451.2 502.7 438.7L598.7 342.7C611.2 330.2 611.2 309.9 598.7 297.4L502.7 201.4C490.2 188.9 469.9 188.9 457.4 201.4zM182.7 201.3C170.2 188.8 149.9 188.8 137.4 201.3L41.4 297.3C28.9 309.8 28.9 330.1 41.4 342.6L137.4 438.6C149.9 451.1 170.2 451.1 182.7 438.6C195.2 426.1 195.2 405.8 182.7 393.3L109.3 320L182.6 246.6C195.1 234.1 195.1 213.8 182.6 201.3z"/></svg>
+
+
+          </div>
+          <h3 class="mt-4 text-lg font-extrabold tracking-[-0.02em] text-deep">Everything Open Source</h3>
+          <div class="mt-2 text-base leading-7 text-deep/72 [&_a]:font-bold [&_a]:text-ocean [&_a]:underline [&_a]:decoration-ocean/30 [&_a]:underline-offset-4 [&_a:hover]:text-deep [&_a:hover]:decoration-deep/40">All software used to build and administrate Privacy.Fish is public on <a href="https://github.com/privacy-fish" title="github" target="_blank" rel="nofollow noopener noreferrer">github</a>
+ and our infrastructure can be inspected instead of blindly trusted.</div>
+        </article>
+      
+        <article class="rounded-[1.8rem] border border-amber/20 bg-white p-6 shadow-[0_18px_50px_-38px_rgba(244,167,12,0.38)]">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-sun/35 text-amber">
+            
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-5 w-5 text-amber" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M384 96L512 96C529.7 96 544 110.3 544 128C544 145.7 529.7 160 512 160L398.4 160C393.2 185.8 375.5 207.1 352 217.3L352 512L512 512C529.7 512 544 526.3 544 544C544 561.7 529.7 576 512 576L128 576C110.3 576 96 561.7 96 544C96 526.3 110.3 512 128 512L288 512L288 217.3C264.5 207 246.8 185.7 241.6 160L128 160C110.3 160 96 145.7 96 128C96 110.3 110.3 96 128 96L256 96C270.6 76.6 293.8 64 320 64C346.2 64 369.4 76.6 384 96zM439.6 384L584.4 384L512 259.8L439.6 384zM512 480C449.1 480 396.8 446 386 401.1C383.4 390.1 387 378.8 392.7 369L487.9 205.8C492.9 197.2 502.1 192 512 192C521.9 192 531.1 197.3 536.1 205.8L631.3 369C637 378.8 640.6 390.1 638 401.1C627.2 445.9 574.9 480 512 480zM126.8 259.8L54.4 384L199.3 384L126.8 259.8zM.9 401.1C-1.7 390.1 1.9 378.8 7.6 369L102.8 205.8C107.8 197.2 117 192 126.9 192C136.8 192 146 197.3 151 205.8L246.2 369C251.9 378.8 255.5 390.1 252.9 401.1C242.1 445.9 189.8 480 126.9 480C64 480 11.7 446 .9 401.1z"/></svg>
+
+
+          </div>
+          <h3 class="mt-4 text-lg font-extrabold tracking-[-0.02em] text-deep">Norwegian Jurisdiction</h3>
+          <div class="mt-2 text-base leading-7 text-deep/72 [&_a]:font-bold [&_a]:text-ocean [&_a]:underline [&_a]:decoration-ocean/30 [&_a]:underline-offset-4 [&_a:hover]:text-deep [&_a:hover]:decoration-deep/40">We chose Norway for the best privacy-respecting laws for our service, even though they have rather high taxes. Bcause privacy comes first.</div>
+        </article>
+      
+        <article class="rounded-[1.8rem] border border-amber/20 bg-white p-6 shadow-[0_18px_50px_-38px_rgba(244,167,12,0.38)]">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-sun/35 text-amber">
+            
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-5 w-5 text-amber" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M192 160L192 144C192 99.8 278 64 384 64C490 64 576 99.8 576 144L576 160C576 190.6 534.7 217.2 474 230.7C471.6 227.9 469.1 225.2 466.6 222.7C451.1 207.4 431.1 195.8 410.2 187.2C368.3 169.7 313.7 160.1 256 160.1C234.1 160.1 212.7 161.5 192.2 164.2C192 162.9 192 161.5 192 160.1zM496 417L496 370.8C511.1 366.9 525.3 362.3 538.2 356.9C551.4 351.4 564.3 344.7 576 336.6L576 352C576 378.8 544.5 402.5 496 417zM496 321L496 288C496 283.5 495.6 279.2 495 275C510.5 271.1 525 266.4 538.2 260.8C551.4 255.2 564.3 248.6 576 240.5L576 255.9C576 282.7 544.5 306.4 496 320.9zM64 304L64 288C64 243.8 150 208 256 208C362 208 448 243.8 448 288L448 304C448 348.2 362 384 256 384C150 384 64 348.2 64 304zM448 400C448 444.2 362 480 256 480C150 480 64 444.2 64 400L64 384.6C75.6 392.7 88.5 399.3 101.8 404.9C143.7 422.4 198.3 432 256 432C313.7 432 368.3 422.3 410.2 404.9C423.4 399.4 436.3 392.7 448 384.6L448 400zM448 480.6L448 496C448 540.2 362 576 256 576C150 576 64 540.2 64 496L64 480.6C75.6 488.7 88.5 495.3 101.8 500.9C143.7 518.4 198.3 528 256 528C313.7 528 368.3 518.3 410.2 500.9C423.4 495.4 436.3 488.7 448 480.6z"/></svg>
+
+
+          </div>
+          <h3 class="mt-4 text-lg font-extrabold tracking-[-0.02em] text-deep">Aligned Incentives</h3>
+          <div class="mt-2 text-base leading-7 text-deep/72 [&_a]:font-bold [&_a]:text-ocean [&_a]:underline [&_a]:decoration-ocean/30 [&_a]:underline-offset-4 [&_a:hover]:text-deep [&_a:hover]:decoration-deep/40">Privacy.Fish is funded by a one-time account fee, not ads, tracking, subscriptions, or selling access to your data.</div>
+        </article>
+      
+    </div>
+  </div>
+</section>
+<section id="pricing" class="scroll-mt-32 bg-white py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      
+        <p class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">Pricing</p>
+      
+      
+        <h2 class="mt-4 text-4xl font-extrabold tracking-[-0.04em] text-deep sm:text-5xl">One Time Payment</h2>
+      
+      
+        <p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-deep/68">No subscriptions or hidden fees. Payment to account association is deleted after account creation.</p>
+      
+    </div>
+
+    <div class="mt-14 grid gap-6 lg:grid-cols-[0.92fr_1.08fr]">
+      <article class="rounded-[2.25rem] border border-deep/8 bg-[linear-gradient(180deg,#ffffff_0%,#fff8e8_100%)] p-8 shadow-[0_30px_80px_-56px_rgba(6,47,73,0.34)] sm:p-10">
+        <span class="inline-flex items-center rounded-full bg-sun px-4 py-1.5 text-[0.72rem] font-bold tracking-[0.18em] text-deep uppercase">
+          One-time payment
+        </span>
+
+        <div class="mt-6 flex items-end gap-2">
+          <span class="text-7xl font-extrabold tracking-[-0.06em] text-deep sm:text-8xl">€ 20</span>
+        </div>
+        <p class="mt-2 text-sm font-bold tracking-[0.14em] text-deep/58 uppercase">For company lifetime access</p>
+
+        <div class="mt-8 space-y-3">
+          <div class="rounded-[1.5rem] border border-deep/8 bg-white p-4">
+            <p class="text-sm font-bold text-deep">Manual provisioning</p>
+            <p class="mt-1 text-sm leading-6 text-deep/65">Accounts are created by an administrator within 24 hours of payment.</p>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          
+          
+          <a
+            href="/signup/"
+            title="Create Your Account"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-ocean px-7 py-3.5 text-base font-bold text-white transition hover:bg-deep"
+          >
+            Create Your Account
+            
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
+
+
+          </a>
+        </div>
+      </article>
+
+      <div class="rounded-[2.25rem] border border-deep/8 bg-mist/60 p-8 sm:p-10">
+        <h3 class="text-2xl font-extrabold tracking-[-0.03em] text-deep">What’s included</h3>
+        <ul class="mt-6 grid gap-4">
+          
+            <li class="flex items-start gap-3 rounded-[1.5rem] border border-white/70 bg-white p-4 text-base leading-7 text-deep/78">
+              <span class="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ocean text-white">
+                
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-3 w-3 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
+
+
+              </span>
+              <span>Main username, 10 random and unlimited rotating aliases</span>
+            </li>
+          
+            <li class="flex items-start gap-3 rounded-[1.5rem] border border-white/70 bg-white p-4 text-base leading-7 text-deep/78">
+              <span class="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ocean text-white">
+                
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-3 w-3 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
+
+
+              </span>
+              <span>All our domains work with your main username and all aliases</span>
+            </li>
+          
+            <li class="flex items-start gap-3 rounded-[1.5rem] border border-white/70 bg-white p-4 text-base leading-7 text-deep/78">
+              <span class="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ocean text-white">
+                
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-3 w-3 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
+
+
+              </span>
+              <span>Maximum of 10 devices per account</span>
+            </li>
+          
+        </ul>
+
+        
+          <div class="mt-8 rounded-[1.75rem] border border-deep/8 bg-white p-5">
+            <p class="text-sm font-bold text-deep">Payment methods:</p>
+            <p class="mt-2 text-sm leading-7 text-deep/68">Cash by letter, Cryptocurrencies, SEPA bank transfer, Credit card and PayPal</p>
+          </div>
+        
+
+        
+          <div class="mt-5 rounded-[1.75rem] border border-amber/24 bg-[linear-gradient(135deg,#ffffff_0%,#fff8e6_100%)] p-5 shadow-[0_20px_54px_-48px_rgba(6,47,73,0.36)]">
+            <p class="text-sm font-bold text-deep">Refund information:</p>
+            <p class="mt-2 text-sm leading-7 text-deep/68">Refunds are only possible before the account is created, because the payment-to-account association is destroyed right after.</p>
+          </div>
+        
+
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  
+
+    </main>
+    <footer class="border-t border-deep/8 bg-[linear-gradient(180deg,#ffffff_0%,#edf7fd_100%)]">
+  
+  
+  <div class="mx-auto max-w-7xl px-6 pt-16 pb-8 lg:px-8 lg:pt-20">
+    <div class="flex flex-col gap-12 border-b border-deep/8 pb-12 lg:flex-row lg:items-start lg:justify-between">
+      <div class="max-w-xl lg:flex-none">
+        <a href="/" title="privacy.fish home" class="inline-block no-underline">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/logo.svg" alt="privacy.fish logo" class="h-16 w-auto sm:h-20" loading="lazy" />
+  
+
+
+        </a>
+
+        <p class="mt-6 max-w-lg text-base leading-8 text-deep/70">
+          A privacy-first email service built to minimize retained data, attack surface, and trust. Private and secure access to the internet is a human right.
+        </p>
+      </div>
+
+      <div class="grid gap-8 sm:grid-cols-2 lg:ml-auto lg:flex-none lg:grid-cols-[max-content_minmax(18rem,22rem)] lg:gap-20">
+        <div>
+          <h2 class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">Resources</h2>
+          <nav class="mt-5 space-y-3 text-sm font-semibold text-deep/68">
+            
+              
+              
+              
+              
+              <a href="/blog/" title="Blog"  class="block transition hover:text-ocean">Blog</a>
+            
+              
+              
+              
+              
+              <a href="/documentation/" title="Documentation"  class="block transition hover:text-ocean">Documentation</a>
+            
+              
+              
+              
+              
+              <a href="https://github.com/privacy-fish" title="Code" target="_blank" rel="noreferrer" class="block transition hover:text-ocean">Code</a>
+            
+            
+          </nav>
+        </div>
+
+        <div>
+          <h2 class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">Legal</h2>
+          <nav class="mt-5 space-y-3 text-sm font-semibold text-deep/68">
+            
+              
+              
+              <a href="/legal-information/" title="Company legal information" class="block transition hover:text-ocean">Company legal information</a>
+            
+              
+              
+              <a href="/terms-and-conditions/" title="Terms and conditions" class="block transition hover:text-ocean">Terms and conditions</a>
+            
+          </nav>
+          <p class="mt-6 text-sm leading-6 text-deep/54">
+            Hosted in Norway. Built to retain as little useful data as possible. Website delivery uses Cloudflare. Statements about Norwegian hosting refer to the mail-service infrastructure, not to this website’s delivery.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 pt-6 text-sm text-deep/58 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; 2026 privacy.fish</p>
+      <p>Privacy-first email, by design.</p>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>

@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="de" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<title>Privates Anmeldeformular: Der datenschutzfreundlichste Einmalzahlungs-Flow, den man bauen kann | privacy.fish</title>
+
+<meta name="description" content="Wie Privacy.Fish ein privates Anmeldeformular mit selbst gehostetem Captcha, Einmalzahlungen, temporären Zahlungscodes und minimalen Anmeldedaten gebaut hat.">
+<meta name="author" content="privacy.fish">
+
+<link rel="canonical" href="https://privacy.fish/de/blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/">
+
+  <link rel="alternate" hreflang="en-US" href="https://privacy.fish/blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/">
+
+  <link rel="alternate" hreflang="de-DE" href="https://privacy.fish/de/blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/">
+
+
+  
+    
+      <link rel="alternate" hreflang="x-default" href="https://privacy.fish/blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/">
+    
+  
+    
+  
+
+
+
+
+  
+  
+    <link rel="preload" as="image" href="/images/logo.svg" fetchpriority="high">
+  
+
+
+<script defer src="/js/site.js"></script>
+
+  
+  
+    
+      
+        <link rel="stylesheet" href="/css/main.fb4a1f3f2e5e5ee26fc03b846c7a7a3826a0bf94345f04cf7e04c336ec88c41d.css" integrity="sha256-&#43;0ofPy5eXuJvwDuEbHp6OCagv5Q0XwTPfgTDNuyIxB0=" crossorigin="anonymous" />
+      
+    
+  
+
+
+
+<meta property="og:url" content="https://privacy.fish/de/blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/">
+  <meta property="og:site_name" content="privacy.fish">
+  <meta property="og:title" content="Privates Anmeldeformular: Der datenschutzfreundlichste Einmalzahlungs-Flow, den man bauen kann">
+  <meta property="og:description" content="Wie Privacy.Fish ein privates Anmeldeformular mit selbst gehostetem Captcha, Einmalzahlungen, temporären Zahlungscodes und minimalen Anmeldedaten gebaut hat.">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="blog">
+    <meta property="article:published_time" content="2026-05-06T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-05-06T00:00:00+00:00">
+  <meta property="og:image" content="https://privacy.fish/videos/posters/blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/anonymous-online-payment.jpg">
+    <meta property="og:image:alt" content="Privates Anmeldeformular: Der datenschutzfreundlichste Einmalzahlungs-Flow, den man bauen kann">
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://privacy.fish/videos/posters/blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/anonymous-online-payment.jpg">
+    <meta name="twitter:image:alt" content="Privates Anmeldeformular: Der datenschutzfreundlichste Einmalzahlungs-Flow, den man bauen kann">
+  <meta name="twitter:title" content="Privates Anmeldeformular: Der datenschutzfreundlichste Einmalzahlungs-Flow, den man bauen kann">
+  <meta name="twitter:description" content="Wie Privacy.Fish ein privates Anmeldeformular mit selbst gehostetem Captcha, Einmalzahlungen, temporären Zahlungscodes und minimalen Anmeldedaten gebaut hat.">
+
+
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+  </head>
+  <body class="relative">
+    <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-deep/8 bg-white/88 backdrop-blur-xl">
+  
+  
+  
+  
+  
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    <a href="/de/" title="privacy.fish home" class="no-underline">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/logo.svg" alt="privacy.fish logo" class="h-12 w-auto sm:h-14" loading="eager" fetchpriority="high" />
+  
+
+
+    </a>
+
+    <div class="hidden items-center gap-3 xl:flex">
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/#hero"
+          title="Start"
+          data-nav="/#hero"
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Start
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/blog/"
+          title="Blog"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean active bg-ocean-soft/80 text-ocean"
+        >
+          Blog
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/documentation/"
+          title="Dokumentation"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Dokumentation
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/faq/"
+          title="FAQ"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          FAQ
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+        <a
+          href="https://github.com/privacy-fish"
+          title="Code"
+          
+          target="_blank" rel="noreferrer"
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Code
+        </a>
+      
+    </div>
+
+    <div class="hidden items-center gap-3 xl:flex">
+      <details class="group relative">
+    <summary
+      class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-deep/10 bg-white px-3 py-2 text-sm font-bold text-deep/72 shadow-[0_14px_34px_-28px_rgba(6,47,73,0.5)] transition hover:border-ocean/24 hover:bg-ocean-soft/60 hover:text-ocean [&::-webkit-details-marker]:hidden"
+      aria-label="Sprache"
+    >
+      <span class="flex min-w-0 items-center gap-2">
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-5 w-5 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+        <span class="hidden sm:inline min-w-0 truncate">Deutsch</span>
+      </span>
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-3.5 w-3.5 shrink-0 transition group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M297.4 470.6C309.9 483.1 330.2 483.1 342.7 470.6L534.7 278.6C547.2 266.1 547.2 245.8 534.7 233.3C522.2 220.8 501.9 220.8 489.4 233.3L320 402.7L150.6 233.4C138.1 220.9 117.8 220.9 105.3 233.4C92.8 245.9 92.8 266.2 105.3 278.7L297.3 470.7z"/></svg>
+
+
+    </summary>
+
+    <div class="absolute right-0 z-50 mt-3 w-72 overflow-hidden rounded-[1.5rem] border border-deep/10 bg-white shadow-[0_24px_70px_-42px_rgba(6,47,73,0.34)]">
+      <div class="border-b border-deep/8 px-4 py-3">
+        <p class="text-[0.68rem] font-extrabold tracking-[0.22em] text-amber uppercase">Sprache</p>
+      </div>
+      <div class="max-h-80 overflow-y-auto p-2"><a
+            href="/blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/"
+            title="Zu English wechseln"
+            
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean text-deep/72"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">English</span>
+            
+          </a><a
+            href="/de/blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/"
+            title="Zu Deutsch wechseln"
+            aria-current="true"
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean bg-ocean-soft/80 text-ocean"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">Deutsch</span>
+            
+              <span class="h-2 w-2 rounded-full bg-amber"></span>
+            
+          </a></div>
+    </div>
+  </details>
+      <a
+        href="/de/signup/"
+        title="Konto erstellen"
+        class="inline-flex items-center justify-center rounded-full bg-ocean px-5 py-2.5 text-sm font-bold text-white shadow-[0_16px_32px_-18px_rgba(52,142,195,0.7)] transition hover:bg-deep"
+      >
+        Konto erstellen
+      </a>
+    </div>
+
+    <button
+      data-mobile-menu-toggle
+      data-open-label="Menü öffnen"
+      data-close-label="Menü schließen"
+      type="button"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-transparent text-deep transition hover:bg-ocean-soft hover:text-ocean xl:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Menü öffnen"
+    >
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M96 160C96 142.3 110.3 128 128 128L512 128C529.7 128 544 142.3 544 160C544 177.7 529.7 192 512 192L128 192C110.3 192 96 177.7 96 160zM96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320zM544 480C544 497.7 529.7 512 512 512L128 512C110.3 512 96 497.7 96 480C96 462.3 110.3 448 128 448L512 448C529.7 448 544 462.3 544 480z"/></svg>
+
+
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    data-mobile-menu
+    hidden
+    aria-hidden="true"
+    class="pointer-events-none max-h-0 overflow-hidden border-t border-transparent bg-white opacity-0 shadow-none transition-all duration-500 [&.is-open]:pointer-events-auto [&.is-open]:max-h-[32rem] [&.is-open]:border-deep/8 [&.is-open]:opacity-100 xl:hidden"
+  >
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 sm:px-6 lg:px-8">
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/#hero"
+          title="Start"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Start
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/blog/"
+          title="Blog"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean bg-ocean-soft/70 text-ocean"
+        >
+          Blog
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/documentation/"
+          title="Dokumentation"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Dokumentation
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/faq/"
+          title="FAQ"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          FAQ
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+        <a
+          href="https://github.com/privacy-fish"
+          title="Code"
+          target="_blank" rel="noreferrer"
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Code
+        </a>
+      
+
+      <div class="px-1 py-2">
+        <details class="group relative w-full">
+    <summary
+      class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-deep/10 bg-white px-3 py-2 text-sm font-bold text-deep/72 shadow-[0_14px_34px_-28px_rgba(6,47,73,0.5)] transition hover:border-ocean/24 hover:bg-ocean-soft/60 hover:text-ocean [&::-webkit-details-marker]:hidden w-full justify-between"
+      aria-label="Sprache"
+    >
+      <span class="flex min-w-0 items-center gap-2">
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-5 w-5 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+        <span class=" min-w-0 truncate">Deutsch</span>
+      </span>
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-3.5 w-3.5 shrink-0 transition group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M297.4 470.6C309.9 483.1 330.2 483.1 342.7 470.6L534.7 278.6C547.2 266.1 547.2 245.8 534.7 233.3C522.2 220.8 501.9 220.8 489.4 233.3L320 402.7L150.6 233.4C138.1 220.9 117.8 220.9 105.3 233.4C92.8 245.9 92.8 266.2 105.3 278.7L297.3 470.7z"/></svg>
+
+
+    </summary>
+
+    <div class="relative z-10 mt-3 w-full overflow-hidden rounded-[1.5rem] border border-deep/10 bg-white shadow-[0_24px_70px_-42px_rgba(6,47,73,0.34)]">
+      <div class="border-b border-deep/8 px-4 py-3">
+        <p class="text-[0.68rem] font-extrabold tracking-[0.22em] text-amber uppercase">Sprache</p>
+      </div>
+      <div class="max-h-60 overflow-y-auto p-2"><a
+            href="/blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/"
+            title="Zu English wechseln"
+            
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean text-deep/72"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">English</span>
+            
+          </a><a
+            href="/de/blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/"
+            title="Zu Deutsch wechseln"
+            aria-current="true"
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean bg-ocean-soft/80 text-ocean"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">Deutsch</span>
+            
+              <span class="h-2 w-2 rounded-full bg-amber"></span>
+            
+          </a></div>
+    </div>
+  </details>
+      </div>
+
+      <a
+        href="/de/signup/"
+        title="Konto erstellen"
+        class="mt-3 inline-flex items-center justify-center rounded-full bg-ocean px-5 py-3 text-sm font-bold text-white transition hover:bg-deep"
+      >
+        Konto erstellen
+      </a>
+    </div>
+  </div>
+</header>
+
+    <main>
+      
+  
+  
+  
+    
+  
+
+  <section class="bg-[linear-gradient(180deg,#ffffff_0%,#edf5fb_100%)] pt-28 pb-12 sm:pt-32">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+        <div>
+          <h1 class="max-w-4xl text-4xl font-extrabold tracking-[-0.05em] text-deep">
+            Privates Anmeldeformular: Der datenschutzfreundlichste Einmalzahlungs-Flow, den man bauen kann
+          </h1>
+
+          
+            <div class="mt-5 flex flex-wrap items-center gap-3 text-xs font-bold tracking-[0.18em] text-ocean uppercase transition hover:text-deep">
+              <span>11 Min. Lesezeit</span>
+              
+                <span class="h-1 w-1 rounded-full bg-amber"></span>
+                <span>May 6, 2026</span>
+              
+            </div>
+          
+
+          
+            <div class="mt-6 inline-flex items-center gap-2 rounded-full border border-amber/30 bg-amber/8 px-4 py-2 text-sm font-bold text-deep/74">
+              <span class="h-2 w-2 rounded-full bg-amber"></span>
+              <span>Dieser Blogbeitrag wurde von KI übersetzt.</span>
+            </div>
+          
+
+          
+            <div class="mt-8 aspect-[21/9] overflow-hidden rounded-[2rem] border border-deep/8 bg-mist shadow-[0_30px_80px_-58px_rgba(6,47,73,0.36)]">
+              <video
+                class="h-full w-full object-cover object-center"
+                muted
+                playsinline
+                preload="auto"
+                data-limited-video
+                data-play-count="1"
+                poster="/videos/posters/blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/anonymous-online-payment.jpg"
+              >
+                <source src="/videos/blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/anonymous-online-payment.mp4" type="video/mp4" />
+              </video>
+            </div>
+          
+
+          
+            <p class="mt-5 max-w-4xl text-[1.4rem] leading-10 text-deep/80">Wie Privacy.Fish ein privates Anmeldeformular mit selbst gehostetem Captcha, Einmalzahlungen, temporären Zahlungscodes und minimalen Anmeldedaten gebaut hat.</p>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white pb-20">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="grid gap-12 py-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+        <article class="prose prose-lg prose-headings:scroll-mt-32 prose-headings:font-display prose-headings:tracking-[-0.03em] prose-headings:text-deep prose-h2:text-[32px] prose-h2:font-extrabold prose-p:text-deep/88 prose-a:text-ocean prose-strong:text-deep prose-li:text-deep/88 prose-blockquote:text-deep/84 prose-th:text-deep prose-td:text-deep/84 prose-code:text-ocean prose-code:before:content-none prose-code:after:content-none prose-pre:bg-deep prose-pre:text-white max-w-none">
+          <p>Privacy.Fish hat die Checkout-Komplexität eines Limonadenstands: ein Produkt, ein Preis, eine Zahlung, kein Abo namens Premium Plus Ultra. Das macht unser Leben einfacher als bei einem normalen Webshop mit Warenkörben, Lieferadressen, Rabattcodes, wiederkehrenden Kunden und Erstattungsabläufen. Die meisten Checkout-Systeme sind dafür gebaut, sich Kunden dauerhaft zu merken. Wir wollten das Gegenteil: bestätigen, dass das richtige Konto bezahlt wurde, und danach die Verbindung zwischen Zahlung und Konto löschen, sobald wir können.</p>
+<p>Unsere Antwort ist ein privates Anmeldeformular rund um Einmalzahlungen, temporäre Zahlungscodes, ein selbst gehostetes Captcha gegen Bots und die Löschung der Zahlung-zu-Konto-Verknüpfung nach 14 Tagen, sobald die norwegische Verbraucher-Widerrufsfrist abgelaufen ist.</p>
+<p>Die Implementierung ist öffentlich: Der <a href="https://github.com/privacy-fish/website-privacy.fish" title="Code für diese Website" target="_blank" rel="nofollow noopener noreferrer">Code für diese Website</a>
+ ist Open Source.</p>
+<h2 id="warum-private-anmeldeformulare-schwieriger-sind-als-sie-aussehen">Warum private Anmeldeformulare schwieriger sind, als sie aussehen</h2>
+<p>Ein normales Anmeldeformular ist meistens der Anfang einer langen Identitätskette: E-Mail-Verifikation, Passwort-Resets, Kartentokens, Rechnungen, Support-Tickets, Betrugsprüfungen, Analytics, Marketing-Tags, Abo-Verlängerungen, Chargeback-Bearbeitung und Kunden-Dashboards. Jedes Teil kann einzeln sinnvoll sein, aber zusammen sorgen sie dafür, dass der Dienst viel mehr behält, als der erste Bildschirm vermuten lässt.</p>
+<p>Für Privacy.Fish ist das Ziel anders. Wir wollen wissen, dass ein Konto bezahlt wurde. Wir wollen nicht dauerhaft wissen, wer es bezahlt hat.</p>
+<h3 id="das-problem-mit-normalen-checkout-systemen">Das Problem mit normalen Checkout-Systemen</h3>
+<p>Die meisten Checkout-Systeme sind für Conversion, Buchhaltung, Betrugsprävention, Upsells, Abos und Kundensupport gebaut. Datenschutz wird meistens später als Policy-Dokument ergänzt. Das technische Ergebnis ist vorhersehbar: Der Checkout-Anbieter kann Browsersitzung, IP-Adresse, Gerätedaten, gewählte Zahlungsmethode, Betrag, Zeitpunkt, Produkt und irgendeine Form von Kundenkennung sehen.</p>
+<p>Für einen Shop, der physische Waren versendet, mag das akzeptabel sein. Für einen Datenschutzdienst ist es ein schlechter Standard.</p>
+<h3 id="das-problem-mit-abos">Das Problem mit Abos</h3>
+<p>Abos sind für Zahlungsprivatsphäre schlechter, weil sie eine permanente Verbindung zwischen Kunde, Zahlungsbeziehung und Dienstkonto schaffen. Der Anbieter muss genug Zustand behalten, um erneut abzubuchen, fehlgeschlagene Zahlungen zu wiederholen, zu kündigen, zu verlängern, zu erstatten, Streitfälle zu bearbeiten und Abrechnungsfragen zu beantworten.</p>
+<p>Privacy.Fish nutzt eine Einmalzahlung, weil sie einmal zugeordnet, zur Kontoerstellung genutzt, lange genug für das Erstattungsfenster behalten und danach vom Konto getrennt werden kann.</p>
+<h2 id="schritt-1-ein-selbst-gehostetes-captcha-ohne-google-nutzen">Schritt 1: Ein selbst gehostetes Captcha ohne Google nutzen</h2>
+<p>Ein öffentliches Anmeldeformular braucht Missbrauchsschutz. Wenn jeder unbegrenzt Benutzernamen-Verfügbarkeitsfragen stellen oder unbegrenzt Konten reservieren kann, können Bots das Formular in ein Tool zur Benutzernamen-Enumeration oder in eine Warteschlange für Fake-Konten verwandeln. Aber Google reCAPTCHA oder einen anderen großen Drittanbieter-Challenge-Dienst in das Formular zu setzen, erzeugt ein eigenes Datenschutzproblem.</p>
+<p>Privacy.Fish nutzt <a href="https://capjs.js.org/" title="Cap" target="_blank" rel="nofollow noopener noreferrer">Cap</a>
+, ein Open-Source-Captcha-System, und liefert das Widget von unserer eigenen Website aus, statt die Challenge von Google oder einem Drittanbieter-CDN zu laden. Das <a href="https://github.com/privacy-fish/website-privacy.fish/blob/main/layouts/_partials/blocks/signup.html#L1-L13" title="Signup-Template" target="_blank" rel="nofollow noopener noreferrer">Signup-Template</a>
+ zeigt den Browser auf das lokal bereitgestellte Cap-Widget und WebAssembly-Asset, und das Signup-Backend prüft den Cap-Token gegen unseren konfigurierten Cap-Endpunkt, bevor Benutzernamenprüfungen oder Konto-Reservierungen erlaubt werden.</p>
+<h3 id="warum-captcha-versuche-begrenzt-sind">Warum Captcha-Versuche begrenzt sind</h3>
+<p>Das gelöste Captcha gibt keinen unbegrenzten Zugriff auf den Benutzernamen-Checker. Eine erfolgreiche Menschlichkeitsprüfung erstellt eine kurzlebige Berechtigung mit fünf Versuchen, und der Server verbraucht diese Berechtigung, wenn der Benutzer einen Namen prüft oder ein Konto reserviert. Der relevante Backend-Pfad ist <a href="https://github.com/privacy-fish/website-privacy.fish/blob/main/internal/server/server.go#L128-L151" title="`handleLookupSession`" target="_blank" rel="nofollow noopener noreferrer"><code>handleLookupSession</code></a>
+.</p>
+<p>Das Formular hat außerdem Rate Limits nach Quell-IP und Limits für erfolgreiche Anmeldungen. Das macht Enumeration nicht unmöglich. Es macht Enumeration teurer, langsamer und auffälliger, ohne die Anmeldesitzung an einen Drittanbieter-Captcha-Dienst zu übergeben.</p>
+<p>Für Logs nutzt Privacy.Fish das Modell aus unseren <a href="/de/documentation/privacy-information/#logfile-privacy-information/" title="Logfile-Datenschutzinformationen">Logfile-Datenschutzinformationen</a>
+: interne Sicherheitsanalyse, keine Drittanbieter-Abfragen und Löschung normaler Zeilen, wenn kein Alarm ausgelöst wird.</p>
+<h2 id="schritt-2-die-benutzerliste-schwerer-von-einem-kompromittierten-webserver-stehlbar-machen">Schritt 2: Die Benutzerliste schwerer von einem kompromittierten Webserver stehlbar machen</h2>
+<p>Ein privates Anmeldeformular muss trotzdem eine einfache Frage beantworten: Ist dieser Benutzername verfügbar? Die naive Implementierung ist eine Datenbankabfrage gegen die User-Tabelle unserer E-Mail-Server. Das funktioniert, macht den Signup-Server aber zu einem wertvollen Ziel.</p>
+<h3 id="feste-benutzernamen-speichergröße">Feste Benutzernamen-Speichergröße</h3>
+<p>Der Webserver, auf dem die Privacy.Fish-Website und das Anmeldeformular laufen, muss beantworten können: „Ist dieser Benutzername bereits vergeben?“ Wir wollen aber nicht, dass er eine Klartextliste aller echten Kontonamen enthält. Deshalb ist die bereitgestellte Benutzerdatenbank <code>used.bin</code> keine normale Kundentabelle. Sie ist eine binäre Datenbank mit fester Größe, derzeit standardmäßig eine Million Einträge. Jeder Eintrag ist 32 Byte groß: entweder das <code>HMAC-SHA256</code>-Ergebnis für einen echten Benutzernamen oder 32 zufällige Bytes.</p>
+<p>Die echte Benutzerliste wird auf der Deployment-Workstation verarbeitet, bevor sie auf den Webserver dieser Website hochgeladen wird. Für jeden echten Benutzernamen berechnet der Deployment-Prozess einen keyed hash. Der Pepper ist der geheime Schlüssel für diesen Hash; ohne ihn reicht eine kopierte <code>used.bin</code>-Datei nicht aus, um geratene Benutzernamen offline zu testen. Das Salt ist zusätzliche Eingabe in die Hash-Berechnung; es trennt diese Deployment-Datenbank von anderen Datenbanken und älteren Deployments. Beide Werte werden bei jedem Deployment rotiert, sodass ein Angreifer, der eine alte und eine neue Kopie von <code>used.bin</code> erhält, die Dateien nicht einfach diffen kann, um neue Einträge und damit neu erstellte Konten zu erkennen.</p>
+<p>Nachdem die echten Benutzernamen in 32-Byte-Einträge umgewandelt wurden, wird der Rest der Ein-Million-Einträge-Datenbank mit zufälligen 32-Byte-Padding-Einträgen gefüllt. Danach wird die gesamte Datenbank vor dem Upload gemischt. Die feste Größe verhindert, dass die Kontozahl über die Dateigröße sichtbar wird, und das Mischen verhindert, dass echte Einträge an vorhersehbaren Positionen liegen. Das Signup-Backend prüft außerdem, dass <code>used.bin</code> exakt die konfigurierte Größe hat, bevor es sie nutzt.</p>
+<p>Zwischen Deployments müssen neue Konten trotzdem als „vergeben“ zählen. Wir bauen nicht jedes Mal die vollständige Ein-Million-Einträge-Datenbank neu, wenn ein Konto erstellt wird. Deshalb werden neu bereitgestellte Benutzernamen in eine kleine Seitendatei <code>used.bin.overlay</code> geschrieben, im selben HMAC-Format wie die Hauptdatenbank. Wenn jemand einen Benutzernamen prüft, prüft der Signup-Server beide Stellen: die feste <code>used.bin</code>-Datenbank und die Overlay-Datei. Beim nächsten vollständigen Deployment werden die Overlay-Einträge in eine frisch neu gebaute <code>used.bin</code> integriert, Pepper und Salt rotiert, und das temporäre Overlay kann wieder leer starten.</p>
+<p>Das ist keine magische Verschlüsselung von Benutzernamen. Benutzernamen sind ratbar: Wenn ein Angreifer den Webserver kontrolliert und auch aktuellen Pepper, Salt und Benutzerdatenbank erhält, kann er weiterhin geratenen Namen testen. Der Punkt ist enger: Eine gestohlene Datei soll nicht sofort eine lesbare Kundenliste sein, nicht die genaue Kontozahl verraten, echte Einträge nicht offensichtlich unter Padding-Einträgen zeigen und keine stabilen Hashes offenlegen, die mit einer früheren Deployment-Datenbank verglichen werden können, um neu erstellte Konten zu identifizieren.</p>
+<h3 id="hmac-prüfungen-statt-klartext-benutzernamen-lookups">HMAC-Prüfungen statt Klartext-Benutzernamen-Lookups</h3>
+<p>Wenn ein Benutzer einen Namen prüft, normalisiert der Server ihn, berechnet einen <code>HMAC-SHA256</code>-Wert mit deploy-rotiertem Pepper und Salt und prüft diesen Wert gegen die verwendeten und ausstehenden Stores. Der relevante Code ist <a href="https://github.com/privacy-fish/website-privacy.fish/blob/main/internal/server/server.go#L370-L375" title="`UsernameHMAC`" target="_blank" rel="nofollow noopener noreferrer"><code>UsernameHMAC</code></a>
+ und der <a href="https://github.com/privacy-fish/website-privacy.fish/blob/main/internal/server/server.go#L354-L367" title="`usernameTaken`" target="_blank" rel="nofollow noopener noreferrer"><code>usernameTaken</code></a>
+-Pfad.</p>
+<p>Das ist kein Passwort-Hash. Benutzernamen haben von Natur aus wenig Entropie; viele lassen sich raten. Der Punkt ist enger: Der Signup-Server kann Verfügbarkeitsprüfungen durchführen, ohne eine einfache Klartextliste aller registrierten Konten zu tragen.</p>
+<h3 id="warum-enumeration-trotzdem-teuer-sein-muss">Warum Enumeration trotzdem teuer sein muss</h3>
+<p>Kein öffentlicher Benutzernamen-Checker kann ehrlich versprechen, dass Namen nicht abgefragt werden können. Wenn ein Angreifer fragen kann, ob <code>alice</code> vergeben ist, leakt die Antwort selbst ein Bit Information. Die praktische Verteidigung ist, die Rate zu begrenzen, Versuche pro Menschlichkeitsprüfung zu begrenzen, nicht die ganze Datenbank im Ruhezustand offenzulegen und großflächiges Probieren sichtbar zu machen.</p>
+<p>Genau dafür ist das Privacy.Fish-Anmeldeformular gebaut.</p>
+<h2 id="schritt-3-login-schlüssel-statt-passwörter-verlangen">Schritt 3: Login-Schlüssel statt Passwörter verlangen</h2>
+<p>Privacy.Fish fragt während der Anmeldung nach SSH Public Keys, weil wir sie für den Dienst brauchen. Das hat zwar nichts mit der Sicherheit des Anmeldeformulars selbst zu tun, ist aber trotzdem relevant.</p>
+<p>Ein SSH-Schlüsselpaar wird für kryptografischen Login und für die Verschlüsselung von E-Mail mit age genutzt: Der Public Key kann auf unseren Servern liegen, während der Private Key auf dem Gerät des Benutzers bleibt. Wenn der Benutzer später verbindet, führt das SSH-Protokoll einen Public-Key-Authentifizierungsablauf aus: Der Server prüft, dass der Client eine gültige Signatur mit dem passenden Private Key erzeugen kann, ohne dass der Private Key oder ein wiederverwendbares Mailbox-Passwort an uns gesendet wird.</p>
+<p>Für das Anmeldeformular ist der Datenschutzpunkt simpel: Wir sammeln den gewünschten Benutzernamen und die Authentifizierungsmethode, die wir für den Betrieb des Kontos brauchen. Wir fragen nicht nach Kontakt-E-Mail oder Telefonnummer, weil das Nutzerdaten sind, die wir gar nicht erst haben wollen. Das Backend akzeptiert nur <code>ssh-ed25519</code> Public Keys, dedupliziert sie und kanonisiert sie auf Key-Typ und Key-Material; optionale OpenSSH-Kommentare wie <code>user@laptop</code> werden entfernt, weil sie unbeabsichtigt Namen, Geräte oder Arbeitsplätze verraten können. Der genaue Parser ist <a href="https://github.com/privacy-fish/website-privacy.fish/blob/main/internal/sshkey/parse.go#L18-L47" title="`internal/sshkey/parse.go`" target="_blank" rel="nofollow noopener noreferrer"><code>internal/sshkey/parse.go</code></a>
+.</p>
+<h2 id="schritt-4-einen-temporären-zahlungscode-erstellen">Schritt 4: Einen temporären Zahlungscode erstellen</h2>
+<p>Wenn der Benutzer den Reservieren-Button drückt, sendet der Browser den gewünschten Benutzernamen und die SSH Public Keys an das Privacy.Fish-Signup-Backend. Das Backend validiert den Benutzernamen, kanonisiert die Public Keys, erzeugt eine temporäre Zahlungsreferenz und speichert einen ausstehenden Signup-Datensatz mit Benutzername, kanonisierten SSH Public Keys, Zahlungsreferenz und Erstellungszeit. Danach sendet das Backend die Zahlungsreferenz zurück an den Browser, damit der Benutzer sie mit der gewählten Zahlungsmethode angeben kann. Der relevante Code ist <a href="https://github.com/privacy-fish/website-privacy.fish/blob/main/internal/server/server.go#L185-L257" title="`handleSignup`" target="_blank" rel="nofollow noopener noreferrer"><code>handleSignup</code></a>
+.</p>
+<p>Der Zahlungscode ist absichtlich nicht der Benutzername. Er soll durch den Zahlungskanal reisen: Eine Banküberweisungsreferenz, PayPal-Nachricht, Krypto-Bestätigung oder Notiz in einem Bargeldbrief kann den temporären Zahlungscode enthalten. Was nicht durch diese Kanäle reisen soll, ist die Konto-ID. Der Benutzer sollte nicht seine gewünschte E-Mail-Adresse, seinen echten Namen, seine bestehende E-Mail-Adresse, Telefonnummer oder andere identifizierende Texte neben den Zahlungscode setzen.</p>
+<h3 id="warum-das-konto-reserviert-wird-bevor-die-zahlung-eingeht">Warum das Konto reserviert wird, bevor die Zahlung eingeht</h3>
+<p>Bargeld per Brief, SEPA-Überweisungen und Kryptowährungszahlungen sind nicht immer sofort. Alle Zahlungsmethoden, auch Kreditkarte und PayPal, erfordern trotzdem manuelle Kontoaktivierung, weil der Webserver mit der Privacy.Fish-Website und dem Anmeldeformular absichtlich von der Mail-Infrastruktur getrennt ist.</p>
+<p>Also wird das Konto zuerst reserviert. Der Benutzername wird 30 Tage gehalten, und der Benutzer erhält einen Zahlungscode. Wenn die Zahlung mit diesem Code eingeht, kann Privacy.Fish das richtige Konto erstellen.</p>
+<p>Weil das Anmeldeformular keine Kontaktinformationen sammelt, kann Privacy.Fish keine „Dein Konto ist fertig“-Benachrichtigung senden. Das ist weniger bequem, vermeidet aber einen weiteren dauerhaften Identitätskanal.</p>
+<h2 id="schritt-5-zahlungsmethoden-ohne-einen-zentralen-checkout-anbieter-anbieten">Schritt 5: Zahlungsmethoden ohne einen zentralen Checkout-Anbieter anbieten</h2>
+<p>Die meisten Websites packen alle Zahlungsmethoden hinter einen Checkout-Anbieter. Das ist bequem, schafft aber auch einen zentralen Beobachter, der Zahlungscode, Browsersitzung, IP-Adresse, Gerätedaten, Zahlungswahl, Betrag, Zeitpunkt und oft die Zahlungsidentität sehen kann.</p>
+<p>Privacy.Fish vermeidet das, wo möglich. Wir bevorzugen getrennte Zahlungswege statt eines zentralen Prozessors für alles.</p>
+<h3 id="bargeld-per-brief">Bargeld per Brief</h3>
+<p>Bargeld per Brief ist die stärkste praktische Option, die wir anbieten. Der Benutzer legt 20 EUR in einen Umschlag, fügt nur den temporären Zahlungscode hinzu und sendet ihn an Privacy.Fish. Wir sagen ausdrücklich, dass Benutzer keine Münzen senden sollen, weil Münzen Papier bei der Briefverarbeitung leicht zerreißen.</p>
+<p>Bargeld ist keine magische Anonymität. Postsysteme, Kameras, Fingerabdrücke, Handschrift, Druckermarken, Porto-Zahlung und lokale Postregeln können alle eine Rolle spielen. Aber aus unserer Sicht erhält Privacy.Fish Zahlung und Code, nicht Bankkonto, Kartennummer, PayPal-Identität, Kryptowährungsadresse oder Abrechnungsprofil.</p>
+<h3 id="kryptowährung">Kryptowährung</h3>
+<p>Kryptowährung wird aus Bequemlichkeit unterstützt, nicht weil sie automatisch privat ist. Öffentliche Blockchains sind öffentlich, viele Benutzer kaufen Krypto über KYC-Börsen, und Wallet-Infrastruktur kann Informationen leaken.</p>
+<p>Privacy.Fish nutzt kalte Empfangs-Wallets, damit Private Keys nicht auf Website- oder Mailservern liegen. Für BTC, ETH und USDT geben gängige Wallets und Börsen uns kein verlässliches Zahlungscode-Memo-Feld, deshalb übermitteln Benutzer Transaktionshash und Zahlungscode über ein separates Krypto-Bestätigungsformular.</p>
+<h3 id="sepa-paypal-kreditkarte-und-andere-bequeme-methoden">SEPA, PayPal, Kreditkarte und andere bequeme Methoden</h3>
+<p>SEPA, PayPal, Kreditkarten und ähnliche Komfortmethoden sind gegenüber den Zahlungs­systemen, die sie verarbeiten, nicht privat. Banken, PayPal, Kartennetzwerke, Kartenherausgeber, Acquirer, Zahlungsprozessoren, Betrugssysteme und Compliance-Systeme können je nach Methode Zahlungsidentität, Kontodetails, Gerätedaten, Zeitstempel, Transaktionsreferenzen und andere Zahlungsmetadaten sehen.</p>
+<p>Die Datenschutzverbesserung ist hier nicht, dass diese Zahlungsmethoden anonym werden. Das werden sie nicht. Die Verbesserung ist, dass Privacy.Fish nicht jede Methode durch einen zusätzlichen zentralen Checkout-Anbieter leitet, und dass die Zahlungsnachricht weiterhin nur den temporären Zahlungscode enthalten soll, nicht den gewünschten Kontonamen.</p>
+<h2 id="schritt-6-die-verbindung-zwischen-zahlung-und-konto-löschen">Schritt 6: Die Verbindung zwischen Zahlung und Konto löschen</h2>
+<p>Der stärkste Teil des Designs ist nicht der Zahlungscode selbst. Ein Zahlungscode ist nur eine temporäre Kennung. Das Datenschutzfeature ist die Löschung der Zuordnung, nachdem sie ihren Zweck erfüllt hat.</p>
+<p>Während der Kontoerstellung muss Privacy.Fish drei Dinge zusammen kennen: den gewünschten Benutzernamen, SSH Public Keys und den Zahlungscode, der die Zahlung belegt. Auf der Festplatte des Webservers, auf dem die Privacy.Fish-Website und das Anmeldeformular laufen, werden ausstehende Signup-Daten als age-verschlüsseltes Payload für den Public Key des Administrators gespeichert; der Pending-Datensatz hält Metadaten wie den Username-HMAC und den verschlüsselten Ciphertext. Der relevante Code ist <a href="https://github.com/privacy-fish/website-privacy.fish/blob/main/internal/store/pending.go#L59-L91" title="`internal/store/pending.go`" target="_blank" rel="nofollow noopener noreferrer"><code>internal/store/pending.go</code></a>
+.</p>
+<p>Das bedeutet nicht, dass der laufende Webprozess das übermittelte Formular nie sieht. Ein Formular-Handler erhält das Formular notwendigerweise während der Verarbeitung der Anfrage. Der Punkt ist, dass ausstehende Signup-Daten nicht im Klartext auf der Festplatte des Webservers zurückbleiben und dass dieser Webserver keine Mailkonten automatisch erstellen kann, weil es aus Sicherheitsgründen absichtlich keinen Netzwerkpfad von ihm zur Mail-Infrastruktur gibt.</p>
+<p>Nach Zahlung und Kontoerstellung behält Privacy.Fish die Zahlungscode-zu-Konto-Zuordnung nur so lange, wie sie für die Verbraucher-Erstattungsfrist benötigt wird. Danach wird die Zuordnung gelöscht. Ab dann hat Privacy.Fish eine Liste erhaltener Zahlungen und eine Liste aktiver Konten, aber keinen Systemdatensatz, der beantwortet, welche Zahlung welches Konto erstellt hat.</p>
+<p>Abos können so nicht funktionieren. Ein Abo erfordert laufenden Abrechnungszustand. Der Anbieter muss wissen, welches Konto zu welcher Abrechnungsbeziehung gehört, damit er das Abo verlängern, fehlschlagen lassen, kündigen, erstatten oder bestreiten kann.</p>
+<h2 id="schlussgedanken-was-möglichst-datenschutzfreundlich-bedeutet">Schlussgedanken: Was „möglichst datenschutzfreundlich“ bedeutet</h2>
+<p>Privacy.Fish existiert aus einem sturen Grund: Wir wollen E-Mail-Infrastruktur bauen, die so wenig Nutzerdaten sammelt, wie wir irgendwie können, auch wenn das Produkt dadurch weniger bequem und das Geschäftsmodell weniger profitabel wird.</p>
+<p>Für die Anmeldung bedeutet das: kein echter Name, keine Kontakt-E-Mail, kein Passwort, kein Abo-Konto, kein zentraler Checkout-Anbieter außer dort, wo eine Zahlungsmethode ihn erfordert, kein Benutzername in der Zahlungsnachricht und keine dauerhafte Zahlung-zu-Konto-Verbindung. Oder kürzer: so wenig Daten wie möglich sammeln.</p>
+<p>Ein privates Anmeldeformular entsteht nicht dadurch, dass man einem normalen Checkout eine Datenschutz-Checkbox hinzufügt. Es muss von Anfang an um Datenminimierung herum entworfen werden. Für Privacy.Fish bedeutet das selbst gehosteten Bot-Schutz, begrenzte Benutzernamenprüfungen, SSH-Schlüssel statt Passwörter, temporäre Zahlungscodes, getrennte Zahlungswege und Löschung der Zahlung-zu-Konto-Verbindung.</p>
+
+        </article>
+        
+          <aside class="hidden font-display lg:sticky lg:top-28 lg:block lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto">
+            <div class="p-1">
+              <div
+                data-doc-toc
+                class="text-sm leading-6 text-deep/68 [&_a.active]:text-amber [&_a.active]:before:scale-100 [&_a.active]:before:opacity-100 [&_a]:relative [&_a]:block [&_a]:py-2 [&_a]:pl-5 [&_a]:font-bold [&_a]:text-deep/66 [&_a]:no-underline [&_a]:transition [&_a]:before:absolute [&_a]:before:top-[1.05rem] [&_a]:before:left-0 [&_a]:before:h-2 [&_a]:before:w-2 [&_a]:before:scale-50 [&_a]:before:rounded-full [&_a]:before:bg-amber [&_a]:before:opacity-0 [&_a]:before:transition [&_a:hover]:text-amber [&_a:hover]:before:scale-100 [&_a:hover]:before:opacity-70 [&_li]:my-0 [&_ul]:space-y-0.5 [&_ul_ul]:mt-0.5 [&_ul_ul]:pl-4 [&_ul_ul_a]:text-[0.82rem] [&_ul_ul_a]:font-semibold"
+              >
+                <nav id="TableOfContents">
+  <ul>
+    <li><a href="#warum-private-anmeldeformulare-schwieriger-sind-als-sie-aussehen" title="Warum private Anmeldeformulare schwieriger sind, als sie aussehen">Warum private Anmeldeformulare schwieriger sind, als sie aussehen</a>
+      <ul>
+        <li><a href="#das-problem-mit-normalen-checkout-systemen" title="Das Problem mit normalen Checkout-Systemen">Das Problem mit normalen Checkout-Systemen</a></li>
+        <li><a href="#das-problem-mit-abos" title="Das Problem mit Abos">Das Problem mit Abos</a></li>
+      </ul>
+    </li>
+    <li><a href="#schritt-1-ein-selbst-gehostetes-captcha-ohne-google-nutzen" title="Schritt 1: Ein selbst gehostetes Captcha ohne Google nutzen">Schritt 1: Ein selbst gehostetes Captcha ohne Google nutzen</a>
+      <ul>
+        <li><a href="#warum-captcha-versuche-begrenzt-sind" title="Warum Captcha-Versuche begrenzt sind">Warum Captcha-Versuche begrenzt sind</a></li>
+      </ul>
+    </li>
+    <li><a href="#schritt-2-die-benutzerliste-schwerer-von-einem-kompromittierten-webserver-stehlbar-machen" title="Schritt 2: Die Benutzerliste schwerer von einem kompromittierten Webserver stehlbar machen">Schritt 2: Die Benutzerliste schwerer von einem kompromittierten Webserver stehlbar machen</a>
+      <ul>
+        <li><a href="#feste-benutzernamen-speichergröße" title="Feste Benutzernamen-Speichergröße">Feste Benutzernamen-Speichergröße</a></li>
+        <li><a href="#hmac-prüfungen-statt-klartext-benutzernamen-lookups" title="HMAC-Prüfungen statt Klartext-Benutzernamen-Lookups">HMAC-Prüfungen statt Klartext-Benutzernamen-Lookups</a></li>
+        <li><a href="#warum-enumeration-trotzdem-teuer-sein-muss" title="Warum Enumeration trotzdem teuer sein muss">Warum Enumeration trotzdem teuer sein muss</a></li>
+      </ul>
+    </li>
+    <li><a href="#schritt-3-login-schlüssel-statt-passwörter-verlangen" title="Schritt 3: Login-Schlüssel statt Passwörter verlangen">Schritt 3: Login-Schlüssel statt Passwörter verlangen</a></li>
+    <li><a href="#schritt-4-einen-temporären-zahlungscode-erstellen" title="Schritt 4: Einen temporären Zahlungscode erstellen">Schritt 4: Einen temporären Zahlungscode erstellen</a>
+      <ul>
+        <li><a href="#warum-das-konto-reserviert-wird-bevor-die-zahlung-eingeht" title="Warum das Konto reserviert wird, bevor die Zahlung eingeht">Warum das Konto reserviert wird, bevor die Zahlung eingeht</a></li>
+      </ul>
+    </li>
+    <li><a href="#schritt-5-zahlungsmethoden-ohne-einen-zentralen-checkout-anbieter-anbieten" title="Schritt 5: Zahlungsmethoden ohne einen zentralen Checkout-Anbieter anbieten">Schritt 5: Zahlungsmethoden ohne einen zentralen Checkout-Anbieter anbieten</a>
+      <ul>
+        <li><a href="#bargeld-per-brief" title="Bargeld per Brief">Bargeld per Brief</a></li>
+        <li><a href="#kryptowährung" title="Kryptowährung">Kryptowährung</a></li>
+        <li><a href="#sepa-paypal-kreditkarte-und-andere-bequeme-methoden" title="SEPA, PayPal, Kreditkarte und andere bequeme Methoden">SEPA, PayPal, Kreditkarte und andere bequeme Methoden</a></li>
+      </ul>
+    </li>
+    <li><a href="#schritt-6-die-verbindung-zwischen-zahlung-und-konto-löschen" title="Schritt 6: Die Verbindung zwischen Zahlung und Konto löschen">Schritt 6: Die Verbindung zwischen Zahlung und Konto löschen</a></li>
+    <li><a href="#schlussgedanken-was-möglichst-datenschutzfreundlich-bedeutet" title="Schlussgedanken: Was „möglichst datenschutzfreundlich“ bedeutet">Schlussgedanken: Was „möglichst datenschutzfreundlich“ bedeutet</a></li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </aside>
+        
+      </div>
+
+      
+    </div>
+  </section>
+
+  <script defer src="/js/feature-videos.js"></script>
+
+    </main>
+    <footer class="border-t border-deep/8 bg-[linear-gradient(180deg,#ffffff_0%,#edf7fd_100%)]">
+  
+  
+  <div class="mx-auto max-w-7xl px-6 pt-16 pb-8 lg:px-8 lg:pt-20">
+    <div class="flex flex-col gap-12 border-b border-deep/8 pb-12 lg:flex-row lg:items-start lg:justify-between">
+      <div class="max-w-xl lg:flex-none">
+        <a href="/de/" title="privacy.fish home" class="inline-block no-underline">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/logo.svg" alt="privacy.fish logo" class="h-16 w-auto sm:h-20" loading="lazy" />
+  
+
+
+        </a>
+
+        <p class="mt-6 max-w-lg text-base leading-8 text-deep/70">
+          Ein datenschutzorientierter E-Mail-Dienst, der gespeicherte Daten, Angriffsfläche und Vertrauen minimiert. Privater und sicherer Zugang zum Internet ist ein Menschenrecht.
+        </p>
+      </div>
+
+      <div class="grid gap-8 sm:grid-cols-2 lg:ml-auto lg:flex-none lg:grid-cols-[max-content_minmax(18rem,22rem)] lg:gap-20">
+        <div>
+          <h2 class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">Ressourcen</h2>
+          <nav class="mt-5 space-y-3 text-sm font-semibold text-deep/68">
+            
+              
+              
+              
+              
+              <a href="/de/blog/" title="Blog"  class="block transition hover:text-ocean">Blog</a>
+            
+              
+              
+              
+              
+              <a href="/de/documentation/" title="Dokumentation"  class="block transition hover:text-ocean">Dokumentation</a>
+            
+              
+              
+              
+              
+              <a href="https://github.com/privacy-fish" title="Code" target="_blank" rel="noreferrer" class="block transition hover:text-ocean">Code</a>
+            
+            
+          </nav>
+        </div>
+
+        <div>
+          <h2 class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">Rechtliches</h2>
+          <nav class="mt-5 space-y-3 text-sm font-semibold text-deep/68">
+            
+              
+              
+              <a href="/de/legal-information/" title="Impressum und Unternehmensangaben" class="block transition hover:text-ocean">Impressum und Unternehmensangaben</a>
+            
+              
+              
+              <a href="/de/terms-and-conditions/" title="Allgemeine Geschäftsbedingungen" class="block transition hover:text-ocean">Allgemeine Geschäftsbedingungen</a>
+            
+          </nav>
+          <p class="mt-6 text-sm leading-6 text-deep/54">
+            In Norwegen gehostet. Gebaut, um so wenig nützliche Daten wie möglich zu speichern. Die Website wird über Cloudflare ausgeliefert. Angaben zum Hosting in Norwegen beziehen sich auf die Infrastruktur des E-Mail-Dienstes, nicht auf die Auslieferung dieser Website.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 pt-6 text-sm text-deep/58 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; 2026 privacy.fish</p>
+      <p>Privacy-first E-Mail, by design.</p>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>

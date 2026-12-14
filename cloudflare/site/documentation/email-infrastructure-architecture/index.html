@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<title>Email Infrastructure Architecture | privacy.fish</title>
+
+<meta name="description" content="A technical overview of the privacy.fish email infrastructure, trust boundaries, OpenBSD stack, and operational security model.">
+<meta name="author" content="privacy.fish">
+
+<link rel="canonical" href="https://privacy.fish/documentation/email-infrastructure-architecture/">
+
+  <link rel="alternate" hreflang="en-US" href="https://privacy.fish/documentation/email-infrastructure-architecture/">
+
+  <link rel="alternate" hreflang="de-DE" href="https://privacy.fish/de/documentation/email-infrastructure-architecture/">
+
+
+  
+    
+      <link rel="alternate" hreflang="x-default" href="https://privacy.fish/documentation/email-infrastructure-architecture/">
+    
+  
+    
+  
+
+
+
+
+  
+  
+    <link rel="preload" as="image" href="/images/logo.svg" fetchpriority="high">
+  
+
+
+<script defer src="/js/site.js"></script>
+
+  
+  
+    
+      
+        <link rel="stylesheet" href="/css/main.fb4a1f3f2e5e5ee26fc03b846c7a7a3826a0bf94345f04cf7e04c336ec88c41d.css" integrity="sha256-&#43;0ofPy5eXuJvwDuEbHp6OCagv5Q0XwTPfgTDNuyIxB0=" crossorigin="anonymous" />
+      
+    
+  
+
+
+
+<meta property="og:url" content="https://privacy.fish/documentation/email-infrastructure-architecture/">
+  <meta property="og:site_name" content="privacy.fish">
+  <meta property="og:title" content="Email Infrastructure Architecture">
+  <meta property="og:description" content="A technical overview of the privacy.fish email infrastructure, trust boundaries, OpenBSD stack, and operational security model.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="documentation">
+      <meta property="og:image" content="https://privacy.fish/images/logo.svg">
+
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://privacy.fish/images/logo.svg">
+  <meta name="twitter:title" content="Email Infrastructure Architecture">
+  <meta name="twitter:description" content="A technical overview of the privacy.fish email infrastructure, trust boundaries, OpenBSD stack, and operational security model.">
+
+
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+  </head>
+  <body class="relative">
+    <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-deep/8 bg-white/88 backdrop-blur-xl">
+  
+  
+  
+  
+  
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    <a href="/" title="privacy.fish home" class="no-underline">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/logo.svg" alt="privacy.fish logo" class="h-12 w-auto sm:h-14" loading="eager" fetchpriority="high" />
+  
+
+
+    </a>
+
+    <div class="hidden items-center gap-3 xl:flex">
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/#hero"
+          title="Home"
+          data-nav="/#hero"
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Home
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/blog/"
+          title="Blog"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Blog
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/documentation/"
+          title="Documentation"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean active bg-ocean-soft/80 text-ocean"
+        >
+          Documentation
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/faq/"
+          title="FAQ"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          FAQ
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+        <a
+          href="https://github.com/privacy-fish"
+          title="Code"
+          
+          target="_blank" rel="noreferrer"
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Code
+        </a>
+      
+    </div>
+
+    <div class="hidden items-center gap-3 xl:flex">
+      <details class="group relative">
+    <summary
+      class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-deep/10 bg-white px-3 py-2 text-sm font-bold text-deep/72 shadow-[0_14px_34px_-28px_rgba(6,47,73,0.5)] transition hover:border-ocean/24 hover:bg-ocean-soft/60 hover:text-ocean [&::-webkit-details-marker]:hidden"
+      aria-label="Language"
+    >
+      <span class="flex min-w-0 items-center gap-2">
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-5 w-5 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+        <span class="hidden sm:inline min-w-0 truncate">English</span>
+      </span>
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-3.5 w-3.5 shrink-0 transition group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M297.4 470.6C309.9 483.1 330.2 483.1 342.7 470.6L534.7 278.6C547.2 266.1 547.2 245.8 534.7 233.3C522.2 220.8 501.9 220.8 489.4 233.3L320 402.7L150.6 233.4C138.1 220.9 117.8 220.9 105.3 233.4C92.8 245.9 92.8 266.2 105.3 278.7L297.3 470.7z"/></svg>
+
+
+    </summary>
+
+    <div class="absolute right-0 z-50 mt-3 w-72 overflow-hidden rounded-[1.5rem] border border-deep/10 bg-white shadow-[0_24px_70px_-42px_rgba(6,47,73,0.34)]">
+      <div class="border-b border-deep/8 px-4 py-3">
+        <p class="text-[0.68rem] font-extrabold tracking-[0.22em] text-amber uppercase">Language</p>
+      </div>
+      <div class="max-h-80 overflow-y-auto p-2"><a
+            href="/documentation/email-infrastructure-architecture/"
+            title="Switch to English"
+            aria-current="true"
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean bg-ocean-soft/80 text-ocean"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">English</span>
+            
+              <span class="h-2 w-2 rounded-full bg-amber"></span>
+            
+          </a><a
+            href="/de/documentation/email-infrastructure-architecture/"
+            title="Switch to Deutsch"
+            
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean text-deep/72"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">Deutsch</span>
+            
+          </a></div>
+    </div>
+  </details>
+      <a
+        href="/signup/"
+        title="Create Your Account"
+        class="inline-flex items-center justify-center rounded-full bg-ocean px-5 py-2.5 text-sm font-bold text-white shadow-[0_16px_32px_-18px_rgba(52,142,195,0.7)] transition hover:bg-deep"
+      >
+        Create Your Account
+      </a>
+    </div>
+
+    <button
+      data-mobile-menu-toggle
+      data-open-label="Open menu"
+      data-close-label="Close menu"
+      type="button"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-transparent text-deep transition hover:bg-ocean-soft hover:text-ocean xl:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Open menu"
+    >
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M96 160C96 142.3 110.3 128 128 128L512 128C529.7 128 544 142.3 544 160C544 177.7 529.7 192 512 192L128 192C110.3 192 96 177.7 96 160zM96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320zM544 480C544 497.7 529.7 512 512 512L128 512C110.3 512 96 497.7 96 480C96 462.3 110.3 448 128 448L512 448C529.7 448 544 462.3 544 480z"/></svg>
+
+
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    data-mobile-menu
+    hidden
+    aria-hidden="true"
+    class="pointer-events-none max-h-0 overflow-hidden border-t border-transparent bg-white opacity-0 shadow-none transition-all duration-500 [&.is-open]:pointer-events-auto [&.is-open]:max-h-[32rem] [&.is-open]:border-deep/8 [&.is-open]:opacity-100 xl:hidden"
+  >
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 sm:px-6 lg:px-8">
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/#hero"
+          title="Home"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Home
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/blog/"
+          title="Blog"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Blog
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/documentation/"
+          title="Documentation"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean bg-ocean-soft/70 text-ocean"
+        >
+          Documentation
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/faq/"
+          title="FAQ"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          FAQ
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+        <a
+          href="https://github.com/privacy-fish"
+          title="Code"
+          target="_blank" rel="noreferrer"
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Code
+        </a>
+      
+
+      <div class="px-1 py-2">
+        <details class="group relative w-full">
+    <summary
+      class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-deep/10 bg-white px-3 py-2 text-sm font-bold text-deep/72 shadow-[0_14px_34px_-28px_rgba(6,47,73,0.5)] transition hover:border-ocean/24 hover:bg-ocean-soft/60 hover:text-ocean [&::-webkit-details-marker]:hidden w-full justify-between"
+      aria-label="Language"
+    >
+      <span class="flex min-w-0 items-center gap-2">
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-5 w-5 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+        <span class=" min-w-0 truncate">English</span>
+      </span>
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-3.5 w-3.5 shrink-0 transition group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M297.4 470.6C309.9 483.1 330.2 483.1 342.7 470.6L534.7 278.6C547.2 266.1 547.2 245.8 534.7 233.3C522.2 220.8 501.9 220.8 489.4 233.3L320 402.7L150.6 233.4C138.1 220.9 117.8 220.9 105.3 233.4C92.8 245.9 92.8 266.2 105.3 278.7L297.3 470.7z"/></svg>
+
+
+    </summary>
+
+    <div class="relative z-10 mt-3 w-full overflow-hidden rounded-[1.5rem] border border-deep/10 bg-white shadow-[0_24px_70px_-42px_rgba(6,47,73,0.34)]">
+      <div class="border-b border-deep/8 px-4 py-3">
+        <p class="text-[0.68rem] font-extrabold tracking-[0.22em] text-amber uppercase">Language</p>
+      </div>
+      <div class="max-h-60 overflow-y-auto p-2"><a
+            href="/documentation/email-infrastructure-architecture/"
+            title="Switch to English"
+            aria-current="true"
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean bg-ocean-soft/80 text-ocean"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">English</span>
+            
+              <span class="h-2 w-2 rounded-full bg-amber"></span>
+            
+          </a><a
+            href="/de/documentation/email-infrastructure-architecture/"
+            title="Switch to Deutsch"
+            
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean text-deep/72"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">Deutsch</span>
+            
+          </a></div>
+    </div>
+  </details>
+      </div>
+
+      <a
+        href="/signup/"
+        title="Create Your Account"
+        class="mt-3 inline-flex items-center justify-center rounded-full bg-ocean px-5 py-3 text-sm font-bold text-white transition hover:bg-deep"
+      >
+        Create Your Account
+      </a>
+    </div>
+  </div>
+</header>
+
+    <main>
+      
+  
+  
+  
+  
+  
+    
+  
+
+  <section class="bg-[linear-gradient(180deg,#ffffff_0%,#edf5fb_100%)] pt-28 pb-12 sm:pt-32">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-bold tracking-[0.18em] text-ocean uppercase">
+        
+          <a href="/documentation/" title="Documentation" class="transition hover:text-deep">Documentation</a>
+          <span class="h-1 w-1 rounded-full bg-amber"></span>
+        
+        <span>Documentation</span>
+      </div>
+
+      <h1 class="mt-5 max-w-4xl text-5xl font-extrabold tracking-[-0.05em] text-deep sm:text-6xl">
+        Email Infrastructure Architecture
+      </h1>
+
+      
+        <div class="mt-8 aspect-[21/9] max-w-5xl overflow-hidden rounded-[2rem] border border-deep/8 bg-mist shadow-[0_30px_80px_-58px_rgba(6,47,73,0.36)]">
+          <video
+            class="h-full w-full object-cover object-center"
+            muted
+            playsinline
+            preload="auto"
+            data-limited-video
+            data-play-count="1"
+            poster="/videos/posters/security-model.jpg"
+          >
+            <source src="/videos/security-model.mp4" type="video/mp4" />
+          </video>
+        </div>
+      
+
+      
+        <p class="mt-5 max-w-4xl text-[1.4rem] leading-10 text-deep/80">A technical overview of the privacy.fish email infrastructure, trust boundaries, OpenBSD stack, and operational security model.</p>
+      
+
+      
+        <div class="mt-6 flex flex-wrap gap-3 text-sm font-semibold text-deep/66">
+          <span>17 min read</span>
+          
+        </div>
+      
+    </div>
+  </section>
+
+  <section class="bg-white pb-20">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="grid gap-12 py-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+        <article class="prose prose-lg prose-headings:scroll-mt-32 prose-headings:font-display prose-headings:tracking-[-0.03em] prose-headings:text-deep prose-h2:text-[32px] prose-h2:font-extrabold prose-p:text-deep/88 prose-a:text-ocean prose-strong:text-deep prose-li:text-deep/88 prose-blockquote:text-deep/84 prose-th:text-deep prose-td:text-deep/84 prose-code:text-ocean prose-code:before:content-none prose-code:after:content-none prose-pre:bg-deep prose-pre:text-white max-w-none">
+          <h1 id="infrastructure-security-concepts">Infrastructure Security Concepts</h1>
+<p>The Privacy.Fish infrastructure security model combines several ideas: trusting as little as possible, keeping running systems small, and making compromised servers easy to replace. This section explains the main building blocks of that approach: OpenBSD, OpenSSH, OpenSMTPD, minimal custom code, short-lived server installations, replaceable admin workstations, Norwegian hosting, and the parts of the infrastructure that cannot be fully controlled.</p>
+<p>Privacy.Fish trades server-side convenience for a smaller trust model: fewer services, less retained data, fewer passwords, short-lived servers, and mail stored primarily on devices you control.</p>
+<p>Security is never finished. There is always another control, another audit, or another layer that could be added. Privacy.Fish publishes its setup and design decisions on <a href="https://github.com/privacy-fish" title="github.com/privacy-fish" target="_blank" rel="nofollow noopener noreferrer">github.com/privacy-fish</a>
+ so professional security reviewers and the wider technical community can inspect them, challenge them, and help improve the system over time.</p>
+<h2 id="things-we-have-to-trust-ultimately">Things We Have to Trust Ultimately</h2>
+<p>In order to be able to do any administrative work, we have to trust the following things ulimately:</p>
+<ul>
+<li>stw.no WebUI for managing the server and the VPS (needs username + password + TOTP 2FA)</li>
+<li>cdn.openbsd.org for providing us with install.img (VPS) and install.iso files (hardware server)</li>
+<li>github.com</li>
+<li>the admin workstation (described below)</li>
+<li>the admin workstation SSH private key to administrate the servers</li>
+<li>the client to be able to protect his master key</li>
+</ul>
+<h2 id="hosting-provider-servetheworldno">Hosting Provider servetheworld.no</h2>
+<p>All our servers are located in Norway and hosted with servetheworld.no / stw.no. To run all of our production infrastructure, we rent two dedicated blade servers as well as two Proxmox hosted VMs (VPS) from stw.no.</p>
+<p>ServeTheWorld is a Norwegian hosting provider based in Oslo. For Privacy.Fish, the most important property is jurisdiction: the servers are hosted in Norway, under Norwegian law. Privacy.Fish is a Norwegian LLC.</p>
+<p>STW states that it deploys its dedicated servers in Oslo data centers under Norwegian law. They also state that privacy is supported by Norwegian legislation and that customer data is not handed to another party without a Norwegian court order. (<a href="https://stw.no/en/dedicated-server/" title="Dedicated servers" target="_blank" rel="nofollow noopener noreferrer">Dedicated servers</a>
+, <a href="https://stw.no/en/" title="ServeTheWorld overview" target="_blank" rel="nofollow noopener noreferrer">ServeTheWorld overview</a>
+)</p>
+<p>From a physical and operational security perspective, STW describes its Oslo data center as a high-security facility with capacity for around 4,000 servers, protection against fire, theft, power failure and flooding, redundant network lines, redundant UPS, A/B power, firewalling and diesel generator backup. For colocation, STW also describes redundant cooling, redundant power paths, security around the clock and 24/7 emergency personnel. Their terms include a GDPR data processing agreement, which makes STW a data processor for hosted customer data, but Privacy.Fish still avoids treating the hosting provider as a privacy boundary: mail content is age-encrypted before storage, and the server design minimizes the data that STW or the infrastructure ever needs to handle in readable form. (<a href="https://stw.no/en/colocation/" title="Colocation" target="_blank" rel="nofollow noopener noreferrer">Colocation</a>
+, <a href="https://stw.no/wp-content/uploads/legal/nor-legal/Databehandleravtale_%28DBA%29.pdf" title="Data Processing Agreement" target="_blank" rel="nofollow noopener noreferrer">Data Processing Agreement</a>
+)</p>
+<h2 id="openbsd-as-operating-system">OpenBSD as Operating System</h2>
+<p>OpenBSD is widely considered to be one of the most secure operating systems. All our servers and admin workstations run OpenBSD.</p>
+<p>The reason we use OpenBSD is not only its reputation, but its security philosophy. OpenBSD is designed to be secure by default: non-essential services are disabled, the base system is continuously audited, and many security mechanisms are built into the operating system itself instead of added later as optional hardening. Examples include privilege separation, privilege revocation, chroot jailing, W^X memory protection, randomized memory allocation, <code>pledge(2)</code>, and <code>unveil(2)</code>. For Privacy.Fish, this matters because we want the operating system to help reduce the damage a compromised process can do, even before our own application design is considered. (<a href="https://www.openbsd.org/security.html" title="OpenBSD Security" target="_blank" rel="nofollow noopener noreferrer">OpenBSD Security</a>
+, <a href="https://www.openbsd.org/innovations.html" title="OpenBSD Innovations" target="_blank" rel="nofollow noopener noreferrer">OpenBSD Innovations</a>
+)</p>
+<h2 id="mostly-openbsd-base-packages">Mostly OpenBSD base packages</h2>
+<p>Our email hosting stack is mainly built around two programs that are shipped with every OpenBSD installation by default: OpenSSH and OpenSMTPD. They are part of the so-called OpenBSD base system, which means they are maintained, audited, documented, and released together with the operating system instead of being extra third-party services we have to add and track separately.</p>
+<h2 id="minimal-custom-code">Minimal Custom Code</h2>
+<p>The largest part of our codebase is <a href="https://github.com/privacy-fish/playbook-infrastructure-privacy.fish" title="configuration management code" target="_blank" rel="nofollow noopener noreferrer">configuration management code</a>
+ to install and configure software on the servers.</p>
+<p>TODO links to the custom scripts / tools</p>
+<h2 id="opensmtpd-for-everything-smtp">OpenSMTPD for Everything SMTP</h2>
+<p>OpenSMTPD is our open source mail server of choice. It is open source software developed as part of the OpenBSD project and is even included in OpenBSD’s base system. The mail server talks to gmail.com when you send or receive mail to/from <a href="mailto:example@gmail.com" title="example@gmail.com">example@gmail.com</a>
+. It also fits our security approach because it is small, simple, and designed with security in mind.</p>
+<h2 id="ssh-for-client-interaction">SSH for Client Interaction</h2>
+<p>SSH (Secure Shell) is the standard way to securely log in to most of today&rsquo;s Linux and OpenBSD servers over the internet. It uses an encrypted connection and usually cryptographic keys (like your SSH public keys) instead of reusable passwords.</p>
+<p>We trust OpenSSH because OpenSSH is widely deployed, open source, and heavily scrutinized. Shodan currently lists OpenSSH as the top SSH product with more than 40 million indexed instances, and the OpenSSH project describes it as the premier tool for remote login with the SSH protocol. This popularity is not proof of safety by itself, but it does mean the software is continuously exercised, audited, attacked, and patched in real-world use. (<a href="https://www.openssh.com/" title="OpenSSH" target="_blank" rel="nofollow noopener noreferrer">OpenSSH</a>
+, <a href="https://www.shodan.io/search?query=ssh" title="Shodan SSH search" target="_blank" rel="nofollow noopener noreferrer">Shodan SSH search</a>
+).</p>
+<p>We need OpenSSH installed to administer our servers anyway, so we use it for more than one purpose. Using SSH for client interaction gives Privacy.Fish one key-based authentication system, fewer exposed login services, and no reusable mailbox password.</p>
+<h3 id="why-sftp-instead-of-imappop3">Why SFTP instead of IMAP/POP3</h3>
+<p>Privacy.Fish prioritizes privacy and security above features. Our job is simple: send and deliver email, as private and secure as possible. We think this approach fits privacy-conscious email users who prefer fewer server-side features over giving us more mailbox data, even if that state is encrypted.</p>
+<p>IMAP is useful because it lets clients work with server-side folders, message flags, search, selective downloads, synchronization, and long-lived mailboxes. IMAP servers such as <a href="https://www.dovecot.org/" title="Dovecot" target="_blank" rel="nofollow noopener noreferrer">Dovecot</a>
+, <a href="https://www.cyrusimap.org/" title="Cyrus IMAP" target="_blank" rel="nofollow noopener noreferrer">Cyrus IMAP</a>
+, and <a href="https://www.courier-mta.org/imap/" title="Courier-IMAP" target="_blank" rel="nofollow noopener noreferrer">Courier-IMAP</a>
+ can provide synchronized folders, read/unread state, sent-mail copies, search, indexes, concurrent clients, and long-lived server mailboxes. That is useful, but it requires extra running code and extra mailbox state on the server, even if encrypted.</p>
+<p>Privacy.Fish gives up those features deliberately. We avoid collecting and storing that mailbox state because we do not want that data, not even encrypted. Privacy.Fish is temporary encrypted delivery storage, not a long-term server-side mail archive. That also fits the 14-day retention model.</p>
+<p>With Privacy.Fish, multiple devices can download and decrypt the same encrypted email before one of the devices deletes it from our servers. Your mail client can still sort emails into folders, search them, and store them indefinitely on your own devices. What Privacy.Fish does not support is server-side synchronization of folder moves, read/unread state, sent-mail copies, search indexes, or other mailbox state between devices. If you want that, it has to happen on your devices or in your own tooling, for example with a Thunderbird plugin.</p>
+<p>In our opinion, the gain on security by avoiding the extra running lines of code from dovecot, courier or cyrus, as well as avoiding storing the associated mailbox states, even if encrypted, is worth the loss of convenience.</p>
+<h3 id="why-ssh-instead-of-smtp-auth">Why SSH Instead of SMTP Auth</h3>
+<p>SMTP AUTH is the usual way for email clients to authenticate before sending mail. It commonly relies on account passwords or password-like tokens, and it adds another authentication path that has to be configured, monitored, secured, and exposed to the internet.</p>
+<p>Privacy.Fish avoids that by using SSH for authenticated sending. The client or app submits a prepared email message through an SSH command. A minimal <code>.eml</code> file looks like this:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>From: j.doe@privacy.fish
+</span></span><span style="display:flex;"><span>To: friend@example.com
+</span></span><span style="display:flex;"><span>Subject: Hello
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Hello from Privacy.Fish.
+</span></span></code></pre></div><p>On the CLI, sending that file looks like this:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat msg.eml | ssh j.doe@out.mail.privacy.fish
+</span></span></code></pre></div><p>This lets us use the same SSH key-based account model for sending mail that we already use for downloading mail and managing devices. The server can restrict what the SSH key is allowed to do, avoid reusable mailbox passwords, and keep the authentication surface smaller than running both SSH and SMTP AUTH.</p>
+<h3 id="why-ssh-for-user-authentication-management">Why SSH for User Authentication Management</h3>
+<p>We chose SFTP for managing OpenSSH public keys because we already had SSH installed ;)</p>
+<h2 id="role-isolation-using-openbsd-vmm">Role Isolation Using OpenBSD VMM</h2>
+<p>We currently run multiple OpenBSD VMs on one physical server (with the &ldquo;failover&rdquo; server being hosted in a different datacenter) and each VM has a dedicated role. For example, incoming mail, outgoing mail, stored encrypted mail, key management, and monitoring run in separate VMs. Communication between VMs happens over SSH and is restricted as much as possible.</p>
+<p>This isolation limits the impact of some compromises: root access on one VM does not automatically mean root access on every other VM. However, OpenBSD VMM is still another layer of running code and therefore another security boundary we have to trust. The stronger alternative would be to run each role on separate physical hardware. That is a possible future improvement, but for now we focus resources on the controls that provide the most security value for the current size of the service. Separate physical servers would reduce the risk of an attacker moving from one VM to another through the virtualization layer.</p>
+<h2 id="limiting-attacker-persistence-with-rebuilds">Limiting Attacker Persistence with Rebuilds</h2>
+<p>After a server compromise, the clean way forward is to set up a fresh server and migrate only the required data, which has to be verified not to have been manipulated.</p>
+<p>Privacy.Fish does this every week because it is always reasonable to assume that a 0day vulnerability may have affected us, and now it was found and patched. Weekly rebuilds are meant to remove access from exploits that no longer work after the patch. They do not protect against an unpatched 0day that still works.</p>
+<h3 id="how-0day-exploits-affect-privacyfish">How 0day Exploits Affect Privacy.Fish</h3>
+<p>0day exploits are software bugs that are not publicly known yet, or at least not yet patched by the affected software maintainers. OpenBSD has a strong security record, but it is not magic: serious vulnerabilities still get found and patched.</p>
+<p>In January 2020, <a href="https://www.qualys.com/2020/01/28/cve-2020-7247/lpe-rce-opensmtpd.txt" title="Qualys found an OpenSMTPD bug" target="_blank" rel="nofollow noopener noreferrer">Qualys found an OpenSMTPD bug</a>
+ where a specially crafted email address could make the mail server execute shell commands as root in some configurations. In February 2020, <a href="https://www.qualys.com/2020/02/24/cve-2020-8794/lpe-rce-opensmtpd-default-install.txt" title="Qualys found another OpenSMTPD bug" target="_blank" rel="nofollow noopener noreferrer">Qualys found another OpenSMTPD bug</a>
+ where a malicious or compromised remote mail server could inject commands into OpenSMTPD&rsquo;s internal delivery state. Also in February 2020, an OpenBSD <code>vmm</code> issue was reported where a VM guest could write into host memory; OpenBSD published a <a href="https://www.openbsd.org/errata66.html" title="February 17, 2020 errata patch" target="_blank" rel="nofollow noopener noreferrer">February 17, 2020 errata patch</a>
+.</p>
+<p>Because of this, it is reasonable to treat any internet-facing server as potentially compromisable by a sufficiently capable attacker. The infrastructure is therefore designed around a simple question: if an attacker gets root access today, and the exploit they used is later found and patched, how do we make sure that access does not survive the next rebuild? This does not protect against an unpatched 0day that still works after the rebuild. In that case, the attacker could simply exploit the fresh server again. The rebuild model is mainly about preventing persistence after the original entry point has been closed.</p>
+<p>0day exploits are a part of the modern IT world and there is no way around it. Writing all of the software we use ourselves, in a &ldquo;very secure way&rdquo;, would not remove the bugs every human (and machine) introduces into code. Because of this, we chose software that is already very well audited.</p>
+<h3 id="reducing-attacker-persistence-by-reinstalling-everything-from-scratch-once-a-week">Reducing Attacker-Persistence by Reinstalling Everything from Scratch Once a Week</h3>
+<p>In a traditional long-lived server setup, the operating system may run for months or years. If an attacker uses a 0day exploit before it is publicly known and patched, installing the security update later may close the original bug, but it may not remove the attacker&rsquo;s existing foothold. A hidden backdoor, modified binary, changed configuration file, or added key can remain on the server after the patch is installed.</p>
+<p>Privacy.Fish tries to reduce that risk by treating servers as replaceable infrastructure. Instead of only upgrading servers in place, we regularly rebuild them from scratch using configuration management. The current target lifetime for a physical server installation is one week, and running systems check and install OpenBSD security upgrades every 15 minutes during that time.</p>
+<p>This changes what an attacker has to achieve. After the 0day exploit that the attacker used is found and patched and the servers are rebuilt, the attacker would need to persist in the very small amount of data that is carried from the old server to the new one, or exploit the method that transfers that data (rsync) - otherwise the next rebuild would lock him out for good.</p>
+<h3 id="attacker-persistence-in-dynamic-data">Attacker Persistence in Dynamic Data</h3>
+<p>Dynamic data is data our users generate and modify, so we have to migrate this data from the old to the new server (at least) weekly. That is:</p>
+<ul>
+<li>stored encrypted user emails (<code>.age</code> files)</li>
+<li>signed account-key state, including master keys, mail-operation keys, recovery keys, versions, previous-state hashes, and signatures</li>
+</ul>
+<p>The actual <code>~/.ssh/authorized_keys</code> files are generated from signed account-key state during server setup and propagation.</p>
+<p>Everything else about the server is controlled by code that is on <a href="https://github.com/privacy-fish" title="github.com/privacy-fish" target="_blank" rel="nofollow noopener noreferrer">github.com/privacy-fish</a>
+. The configuration management code and all other automations are published on GitHub. The list of registered users is not published, because it is private operational data, but it is used by configuration management to recreate the required user accounts on a fresh OpenBSD server installation.</p>
+<h4 id="mitigating-the-manipulation-of-stored-encrypted-email-files">Mitigating the Manipulation of Stored Encrypted Email Files</h4>
+<p>The current protection comes from the age encryption of the email files itself. Stored emails are encrypted for the users&rsquo; SSH public keys, and age encryption includes authentication. If an existing encrypted mail file is modified, decryption fails instead of producing silently changed mail. The client application interprets age decryption errors clearly and warns the user when encrypted mail cannot be decrypted.</p>
+<p>This does not detect every possible mailbox manipulation on the fetch server. If an attacker has root access on the fetch server, they could delete stored <code>.age</code> files, replace them, or add new <code>.age</code> files encrypted to the user&rsquo;s public keys. Modified files are detected by age decryption failure, but deletion, replacement, and newly added valid <code>.age</code> files are not detected by age alone.</p>
+<p>Signing stored encrypted mail files is a TODO. It is tracked as infrastructure work in the <a href="https://github.com/privacy-fish/playbook-infrastructure-privacyfish/issues" title="playbook-infrastructure-privacyfish issues" target="_blank" rel="nofollow noopener noreferrer">playbook-infrastructure-privacyfish issues</a>
+.</p>
+<p>Adding signatures would interfere with attacks in the following way:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Attack</th>
+          <th>Age protects</th>
+          <th>Signing protects</th>
+          <th>How signing protects</th>
+          <th>Impact if undetected</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Modify a stored <code>.age</code> file</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Age already detects this during decryption, because modified encrypted files fail age authentication. Signing would add an earlier check: any byte change would make signature verification fail before decryption.</td>
+          <td>The user could receive silently changed encrypted mail. With age alone this should already fail during decryption, but signatures would catch it earlier.</td>
+      </tr>
+      <tr>
+          <td>Replace a stored <code>.age</code> file with a different file</td>
+          <td>No</td>
+          <td>Yes</td>
+          <td>The replacement file would not match the original signature unless the attacker also had the signing key. The fetch server does not have access to the signing server; only the incoming mail path can request signatures for newly encrypted mail.</td>
+          <td>The client could accept a different encrypted message as if it were the original one.</td>
+      </tr>
+      <tr>
+          <td>Add a new <code>.age</code> file</td>
+          <td>No</td>
+          <td>Yes</td>
+          <td>The client would require every downloaded <code>.age</code> file to have a valid Privacy.Fish signature. Unsigned files, or files with invalid signatures, would be rejected.</td>
+          <td>The client could process a fake encrypted message, for example to confuse the user or attack the mail client.</td>
+      </tr>
+      <tr>
+          <td>Delete a stored <code>.age</code> file</td>
+          <td>No</td>
+          <td>No</td>
+          <td>Per-message signatures would not detect deletion if the attacker deleted both the encrypted file and its matching signature file.</td>
+          <td>The user may never see the deleted message. Detecting deletion would require a signed mailbox list or similar global mailbox state.</td>
+      </tr>
+  </tbody>
+</table>
+<p>&hellip;IF an attacker manages to gain access on the fetch server. Trusting OpenBSD and OpenSSH is a very fair bet.</p>
+<p>We continuously improve our service and prefer to honestly tell our users what is implemented and what is not (yet).</p>
+<h4 id="mitigating-the-manipulation-of-ssh-authorized-keys">Mitigating the Manipulation of SSH Authorized Keys</h4>
+<p>Privacy.Fish uses a dedicated key-management server where the users can upload, delete and change their SSH public keys that are used to send and download email as well as for encrypting email files to store. Only the user&rsquo;s master SSH keys can log into the keys server and perform updates. This keeps normal mail keys separate from account-management keys.</p>
+<p>Privacy.Fish treats key changes as signed user intent. Instead of trusting the current <code>authorized_keys</code> file on the key-management server as the source of truth, the user uploads signed account-key state: which master keys manage the account, and which mail-operation keys are allowed to access mail. New mail-operation keys must be signed by the current trusted master key. A new master key must be signed by the previous trusted master key, or by an already registered recovery key.</p>
+<p>The signed account-key state is stored outside the key-management server and is used to generate the actual <code>authorized_keys</code> files for the mail servers. Fresh servers regenerate <code>authorized_keys</code> from the last verified signed state instead of copying the old server&rsquo;s file directly. This means that an attacker with root access on the key-management server can still break live service or submit invalid key data, but cannot create a valid new key state unless they also have the user&rsquo;s current trusted master private key.</p>
+<p>When migrating from an old server to a fresh server, stored user emails are copied with <code>rsync</code>, with the new server pulling the files from the old server. SSH public keys are regenerated from the last verified signed account-key state.</p>
+<h3 id="conclusion">Conclusion</h3>
+<p>Because the server setup is automated, a new mail server only needs minutes to be installed with OpenBSD, configured, the old data migrated and the IPs switched, and it is ready to handle Privacy.Fish email.</p>
+<p>The goal is not to claim that compromise is impossible. The goal is to make attacker persistence as unlikely as technically possible by keeping servers short-lived, rebuilding them quickly and reliably using automation, and carrying forward only the minimum data required to keep the service working.</p>
+<p>That is the Privacy.Fish tradeoff in one sentence: smaller server state, fewer running services, less retained data, and more responsibility on the user side, especially around devices, keys, and local mail storage.</p>
+<h2 id="minimal-and-replaceable-admin-workstation">Minimal and Replaceable Admin Workstation</h2>
+<p>Compromising an administrator can be easier than attacking a hardened server directly.</p>
+<p>The admin workstation is arguably even more attackable than the servers, because it is not located inside a datacenter, but in the administrator&rsquo;s home. We exclusively work from home office.</p>
+<p>The administrator&rsquo;s workstation is, like the servers, designed to be replaced completely regularly and consists of:</p>
+<ul>
+<li>Raspberry Pi</li>
+<li>MicroSD card</li>
+<li>External Screen</li>
+<li>Keyboard</li>
+<li>Mouse</li>
+<li>Network Cable (or Wi-Fi where unavoidable)</li>
+<li>2FA TOTP device for stw.no</li>
+</ul>
+<p>We use configuration management code available on <a href="https://github.com/privacy-fish" title="github.com/privacy-fish" target="_blank" rel="nofollow noopener noreferrer">github.com/privacy-fish</a>
+ to set up the workstations so you can take a look for yourself.</p>
+<p>The only &ldquo;dynamic data&rdquo; that has to be migrated is the administrator&rsquo;s SSH private key. The password to login to stw.no, as well as the password to use the SSH private key, can be memorized.</p>
+<p>The administrator&rsquo;s workstation has pf firewall rules in place to only allow the admin to SSH to the servers and to open the WebUI of stw.no, our server hosting provider.</p>
+<p>Additionally we use mullvad.net on all our workstations, just in case, with a VPN to Norway.</p>
+<p>This is the most reasonably secure workstation setup we could think of.</p>
+<h2 id="things-we-cannot-control">Things We Cannot Control</h2>
+<p>The rebuild model reduces the chance that an attacker can persist inside a mail server, but it does not eliminate every dependency around the server. Some layers cannot be fully verified or regenerated by Privacy.Fish alone: the hosting provider control panel, the provider account recovery process, server hardware and firmware below the operating system, source code and configuration management repositories on GitHub, backups, and the migration process between old and new servers.</p>
+<p>The mitigations are layered. Provider access is protected with 2FA and restricted to the admin workstation. OpenBSD base-system updates are signed and applied through the normal OpenBSD update process. Server state is generated from configuration management instead of being hand-maintained. Backups are meant to restore only the data that cannot be regenerated. Migration should verify the dynamic data that is copied into a fresh server.</p>
+<p>If our source repositories on GitHub, the firmware / BIOS of the servers, backups, our STW account or STW itself, or the migration process were compromised, a rebuild could still carry risk forward. The goal is to keep those dependencies visible, small, and replaceable where possible.</p>
+<h2 id="which-servers-exist">Which Servers Exist</h2>
+<h3 id="alphamailprivacyfish-hardware">alpha.mail.privacy.fish (hardware)</h3>
+<h4 id="inmailprivacyfish-vmm">in.mail.privacy.fish (VMM)</h4>
+<h4 id="spam-inmailprivacyfish-vmm">spam-in.mail.privacy.fish (VMM)</h4>
+<h4 id="outmailprivacyfish-vmm">out.mail.privacy.fish (VMM)</h4>
+<h4 id="spam-outmailprivacyfish-vmm">spam-out.mail.privacy.fish (VMM)</h4>
+<h4 id="fetchmailprivacyfish-vmm">fetch.mail.privacy.fish (VMM)</h4>
+<h4 id="keysmailprivacyfish-vmm">keys.mail.privacy.fish (VMM)</h4>
+<h3 id="omegamailprivacyfish-hardware">omega.mail.privacy.fish (hardware)</h3>
+<p>Omega is the exact same hardware as the physical alpha blade server. Using configuration management and automation, we can set up the Privacy.Fish email infrastructure the same way as on alpha, which we do regularly.</p>
+<p>After migrating the emails and SSH public keys of our users to the other server, we switch over the public IP addresses of our services to the freshly set up server.</p>
+<p>Hence, we switch operations between alpha and omega weekly, while each time setting up the server from scratch.</p>
+<h3 id="backupmailprivacyfish-vps">backup.mail.privacy.fish (VPS)</h3>
+<h3 id="vps"><a href="https://www.privacy.fish" title="www.privacy.fish" target="_blank" rel="nofollow noopener noreferrer">www.privacy.fish</a>
+ (VPS)</h3>
+<h2 id="list-of-relevant-git-repositories">List of Relevant Git Repositories</h2>
+<h3 id="ansible-playbook-mail">Ansible Playbook Mail</h3>
+<h3 id="ansible-playbook-web">Ansible Playbook Web</h3>
+<h3 id="website-privacyfish">website-privacy.fish</h3>
+<h2 id="recreating-the-servers-for-the-email-infrastructure">Recreating the Servers for the Email Infrastructure</h2>
+<h2 id="recreating-the-servers-for-the-web-infrastructure">Recreating the Servers for the Web-Infrastructure</h2>
+<h2 id="weekly-server-lifecycle">Weekly Server Lifecycle</h2>
+<h2 id="monitoring">Monitoring</h2>
+<h3 id="setup">Setup</h3>
+<h3 id="alerting">Alerting</h3>
+<h3 id="incident-response">Incident Response</h3>
+<h3 id="incident-reports">Incident Reports</h3>
+<h2 id="backups">Backups</h2>
+<h3 id="what-is-backed-up">What Is Backed Up</h3>
+<p>/var/log/legal-access.log - SSH / SFTP connections: IP + Port + timestamp
+For 12 months</p>
+<p>/home/<user>/Maildir
+For 7 days</p>
+<p>/home/user/.ssh/authorized_keys
+For 7 days</p>
+<h3 id="backup-clearing-after-deletion">Backup Clearing After Deletion</h3>
+<p>TODO delete mails in backups when they are deleted via SFTP</p>
+<h3 id="restore-process">Restore Process</h3>
+<p>The backups are only for a email server system failure. We do not offer restoring of backups to our users.</p>
+
+        </article>
+        
+          <aside class="hidden font-display lg:sticky lg:top-28 lg:block lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto">
+            <div class="p-1">
+              <div
+                data-doc-toc
+                class="text-sm leading-6 text-deep/68 [&_a.active]:text-amber [&_a.active]:before:scale-100 [&_a.active]:before:opacity-100 [&_a]:relative [&_a]:block [&_a]:py-2 [&_a]:pl-5 [&_a]:font-bold [&_a]:text-deep/66 [&_a]:no-underline [&_a]:transition [&_a]:before:absolute [&_a]:before:top-[1.05rem] [&_a]:before:left-0 [&_a]:before:h-2 [&_a]:before:w-2 [&_a]:before:scale-50 [&_a]:before:rounded-full [&_a]:before:bg-amber [&_a]:before:opacity-0 [&_a]:before:transition [&_a:hover]:text-amber [&_a:hover]:before:scale-100 [&_a:hover]:before:opacity-70 [&_li]:my-0 [&_ul]:space-y-0.5 [&_ul_ul]:mt-0.5 [&_ul_ul]:pl-4 [&_ul_ul_a]:text-[0.82rem] [&_ul_ul_a]:font-semibold"
+              >
+                <nav id="TableOfContents">
+  <ul>
+    <li><a href="#things-we-have-to-trust-ultimately" title="Things We Have to Trust Ultimately">Things We Have to Trust Ultimately</a></li>
+    <li><a href="#hosting-provider-servetheworldno" title="Hosting Provider servetheworld.no">Hosting Provider servetheworld.no</a></li>
+    <li><a href="#openbsd-as-operating-system" title="OpenBSD as Operating System">OpenBSD as Operating System</a></li>
+    <li><a href="#mostly-openbsd-base-packages" title="Mostly OpenBSD base packages">Mostly OpenBSD base packages</a></li>
+    <li><a href="#minimal-custom-code" title="Minimal Custom Code">Minimal Custom Code</a></li>
+    <li><a href="#opensmtpd-for-everything-smtp" title="OpenSMTPD for Everything SMTP">OpenSMTPD for Everything SMTP</a></li>
+    <li><a href="#ssh-for-client-interaction" title="SSH for Client Interaction">SSH for Client Interaction</a>
+      <ul>
+        <li><a href="#why-sftp-instead-of-imappop3" title="Why SFTP instead of IMAP/POP3">Why SFTP instead of IMAP/POP3</a></li>
+        <li><a href="#why-ssh-instead-of-smtp-auth" title="Why SSH Instead of SMTP Auth">Why SSH Instead of SMTP Auth</a></li>
+        <li><a href="#why-ssh-for-user-authentication-management" title="Why SSH for User Authentication Management">Why SSH for User Authentication Management</a></li>
+      </ul>
+    </li>
+    <li><a href="#role-isolation-using-openbsd-vmm" title="Role Isolation Using OpenBSD VMM">Role Isolation Using OpenBSD VMM</a></li>
+    <li><a href="#limiting-attacker-persistence-with-rebuilds" title="Limiting Attacker Persistence with Rebuilds">Limiting Attacker Persistence with Rebuilds</a>
+      <ul>
+        <li><a href="#how-0day-exploits-affect-privacyfish" title="How 0day Exploits Affect Privacy.Fish">How 0day Exploits Affect Privacy.Fish</a></li>
+        <li><a href="#reducing-attacker-persistence-by-reinstalling-everything-from-scratch-once-a-week" title="Reducing Attacker-Persistence by Reinstalling Everything from Scratch Once a Week">Reducing Attacker-Persistence by Reinstalling Everything from Scratch Once a Week</a></li>
+        <li><a href="#attacker-persistence-in-dynamic-data" title="Attacker Persistence in Dynamic Data">Attacker Persistence in Dynamic Data</a></li>
+        <li><a href="#conclusion" title="Conclusion">Conclusion</a></li>
+      </ul>
+    </li>
+    <li><a href="#minimal-and-replaceable-admin-workstation" title="Minimal and Replaceable Admin Workstation">Minimal and Replaceable Admin Workstation</a></li>
+    <li><a href="#things-we-cannot-control" title="Things We Cannot Control">Things We Cannot Control</a></li>
+    <li><a href="#which-servers-exist" title="Which Servers Exist">Which Servers Exist</a>
+      <ul>
+        <li><a href="#alphamailprivacyfish-hardware" title="alpha.mail.privacy.fish (hardware)">alpha.mail.privacy.fish (hardware)</a></li>
+        <li><a href="#omegamailprivacyfish-hardware" title="omega.mail.privacy.fish (hardware)">omega.mail.privacy.fish (hardware)</a></li>
+        <li><a href="#backupmailprivacyfish-vps" title="backup.mail.privacy.fish (VPS)">backup.mail.privacy.fish (VPS)</a></li>
+        <li><a href="#vps" title="www.privacy.fish (VPS)">www.privacy.fish (VPS)</a></li>
+      </ul>
+    </li>
+    <li><a href="#list-of-relevant-git-repositories" title="List of Relevant Git Repositories">List of Relevant Git Repositories</a>
+      <ul>
+        <li><a href="#ansible-playbook-mail" title="Ansible Playbook Mail">Ansible Playbook Mail</a></li>
+        <li><a href="#ansible-playbook-web" title="Ansible Playbook Web">Ansible Playbook Web</a></li>
+        <li><a href="#website-privacyfish" title="website-privacy.fish">website-privacy.fish</a></li>
+      </ul>
+    </li>
+    <li><a href="#recreating-the-servers-for-the-email-infrastructure" title="Recreating the Servers for the Email Infrastructure">Recreating the Servers for the Email Infrastructure</a></li>
+    <li><a href="#recreating-the-servers-for-the-web-infrastructure" title="Recreating the Servers for the Web-Infrastructure">Recreating the Servers for the Web-Infrastructure</a></li>
+    <li><a href="#weekly-server-lifecycle" title="Weekly Server Lifecycle">Weekly Server Lifecycle</a></li>
+    <li><a href="#monitoring" title="Monitoring">Monitoring</a>
+      <ul>
+        <li><a href="#setup" title="Setup">Setup</a></li>
+        <li><a href="#alerting" title="Alerting">Alerting</a></li>
+        <li><a href="#incident-response" title="Incident Response">Incident Response</a></li>
+        <li><a href="#incident-reports" title="Incident Reports">Incident Reports</a></li>
+      </ul>
+    </li>
+    <li><a href="#backups" title="Backups">Backups</a>
+      <ul>
+        <li><a href="#what-is-backed-up" title="What Is Backed Up">What Is Backed Up</a></li>
+        <li><a href="#backup-clearing-after-deletion" title="Backup Clearing After Deletion">Backup Clearing After Deletion</a></li>
+        <li><a href="#restore-process" title="Restore Process">Restore Process</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </aside>
+        
+      </div>
+
+      
+        <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+          
+            <a
+              href="/documentation/"
+              title="Back to Documentation"
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-deep/12 bg-white px-6 py-3 text-sm font-bold text-deep transition hover:border-ocean/28 hover:text-ocean"
+            >
+              
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M73.4 297.4C60.9 309.9 60.9 330.2 73.4 342.7L233.4 502.7C245.9 515.2 266.2 515.2 278.7 502.7C291.2 490.2 291.2 469.9 278.7 457.4L173.3 352L544 352C561.7 352 576 337.7 576 320C576 302.3 561.7 288 544 288L173.3 288L278.7 182.6C291.2 170.1 291.2 149.8 278.7 137.3C266.2 124.8 245.9 124.8 233.4 137.3L73.4 297.3z"/></svg>
+
+
+              Back to Documentation
+            </a>
+          
+          
+          <a
+            href="/signup/"
+            title="Create Your Account"
+            class="inline-flex items-center justify-center rounded-full bg-ocean px-6 py-3 text-sm font-bold text-white transition hover:bg-deep"
+          >
+            Create Your Account
+          </a>
+        </div>
+      
+    </div>
+  </section>
+
+  <script defer src="/js/feature-videos.js"></script>
+
+    </main>
+    <footer class="border-t border-deep/8 bg-[linear-gradient(180deg,#ffffff_0%,#edf7fd_100%)]">
+  
+  
+  <div class="mx-auto max-w-7xl px-6 pt-16 pb-8 lg:px-8 lg:pt-20">
+    <div class="flex flex-col gap-12 border-b border-deep/8 pb-12 lg:flex-row lg:items-start lg:justify-between">
+      <div class="max-w-xl lg:flex-none">
+        <a href="/" title="privacy.fish home" class="inline-block no-underline">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/logo.svg" alt="privacy.fish logo" class="h-16 w-auto sm:h-20" loading="lazy" />
+  
+
+
+        </a>
+
+        <p class="mt-6 max-w-lg text-base leading-8 text-deep/70">
+          A privacy-first email service built to minimize retained data, attack surface, and trust. Private and secure access to the internet is a human right.
+        </p>
+      </div>
+
+      <div class="grid gap-8 sm:grid-cols-2 lg:ml-auto lg:flex-none lg:grid-cols-[max-content_minmax(18rem,22rem)] lg:gap-20">
+        <div>
+          <h2 class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">Resources</h2>
+          <nav class="mt-5 space-y-3 text-sm font-semibold text-deep/68">
+            
+              
+              
+              
+              
+              <a href="/blog/" title="Blog"  class="block transition hover:text-ocean">Blog</a>
+            
+              
+              
+              
+              
+              <a href="/documentation/" title="Documentation"  class="block transition hover:text-ocean">Documentation</a>
+            
+              
+              
+              
+              
+              <a href="https://github.com/privacy-fish" title="Code" target="_blank" rel="noreferrer" class="block transition hover:text-ocean">Code</a>
+            
+            
+          </nav>
+        </div>
+
+        <div>
+          <h2 class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">Legal</h2>
+          <nav class="mt-5 space-y-3 text-sm font-semibold text-deep/68">
+            
+              
+              
+              <a href="/legal-information/" title="Company legal information" class="block transition hover:text-ocean">Company legal information</a>
+            
+              
+              
+              <a href="/terms-and-conditions/" title="Terms and conditions" class="block transition hover:text-ocean">Terms and conditions</a>
+            
+          </nav>
+          <p class="mt-6 text-sm leading-6 text-deep/54">
+            Hosted in Norway. Built to retain as little useful data as possible. Website delivery uses Cloudflare. Statements about Norwegian hosting refer to the mail-service infrastructure, not to this website’s delivery.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 pt-6 text-sm text-deep/58 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; 2026 privacy.fish</p>
+      <p>Privacy-first email, by design.</p>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "privacy-fish-archive",
+  "compatibility_date": "2026-12-14",
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_metrics": false,
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "./site",
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  },
+  "build": { "command": "node verify.mjs" }
+}

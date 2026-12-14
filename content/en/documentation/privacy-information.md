@@ -206,4 +206,8 @@ Logfiles from the servers are streamed to an internal analysis system, processed
 
 ### Logfiles Web Server
 
+Website hosting and request processing: see [Website Privacy Information](/documentation/privacy-information/#website-privacy-information).
+
 ## Website Privacy Information
+
+Cloudflare delivers this website and processes technical request data, including IP addresses. Disabling our own access logs does not prevent Cloudflare’s processing or storage. Details: [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/).

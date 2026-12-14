@@ -193,4 +193,8 @@ Logfiles von den Servern werden an ein internes Analysesystem gestreamt, für Si
 
 ### Logfiles des Webservers
 
+Website-Hosting und Verarbeitung von Anfragedaten: siehe [Website-Datenschutzinformationen](/de/documentation/privacy-information/#website-datenschutzinformationen).
+
 ## Website-Datenschutzinformationen
+
+Cloudflare stellt diese Website bereit und verarbeitet technische Anfragedaten einschließlich IP-Adressen. Deaktivierte eigene Zugriffsprotokolle verhindern diese Verarbeitung oder Speicherung durch Cloudflare nicht. Einzelheiten: [Datenschutzerklärung von Cloudflare](https://www.cloudflare.com/privacypolicy/).

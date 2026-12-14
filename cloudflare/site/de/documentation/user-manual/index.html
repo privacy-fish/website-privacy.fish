@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="de" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<title>Benutzerhandbuch | privacy.fish</title>
+
+<meta name="description" content="Benutzerorientierte Hinweise zu Kontoerstellung, SSH-Schlüsseln, Zahlung, Bereitstellung, E-Mail-Zugriff, Senden, Empfangen und Löschung.">
+<meta name="author" content="privacy.fish">
+
+<link rel="canonical" href="https://privacy.fish/de/documentation/user-manual/">
+
+  <link rel="alternate" hreflang="en-US" href="https://privacy.fish/documentation/user-manual/">
+
+  <link rel="alternate" hreflang="de-DE" href="https://privacy.fish/de/documentation/user-manual/">
+
+
+  
+    
+      <link rel="alternate" hreflang="x-default" href="https://privacy.fish/documentation/user-manual/">
+    
+  
+    
+  
+
+
+
+
+  
+  
+    <link rel="preload" as="image" href="/images/logo.svg" fetchpriority="high">
+  
+
+
+<script defer src="/js/site.js"></script>
+
+  
+  
+    
+      
+        <link rel="stylesheet" href="/css/main.fb4a1f3f2e5e5ee26fc03b846c7a7a3826a0bf94345f04cf7e04c336ec88c41d.css" integrity="sha256-&#43;0ofPy5eXuJvwDuEbHp6OCagv5Q0XwTPfgTDNuyIxB0=" crossorigin="anonymous" />
+      
+    
+  
+
+
+
+<meta property="og:url" content="https://privacy.fish/de/documentation/user-manual/">
+  <meta property="og:site_name" content="privacy.fish">
+  <meta property="og:title" content="Benutzerhandbuch">
+  <meta property="og:description" content="Benutzerorientierte Hinweise zu Kontoerstellung, SSH-Schlüsseln, Zahlung, Bereitstellung, E-Mail-Zugriff, Senden, Empfangen und Löschung.">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="documentation">
+      <meta property="og:image" content="https://privacy.fish/images/logo.svg">
+
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://privacy.fish/images/logo.svg">
+  <meta name="twitter:title" content="Benutzerhandbuch">
+  <meta name="twitter:description" content="Benutzerorientierte Hinweise zu Kontoerstellung, SSH-Schlüsseln, Zahlung, Bereitstellung, E-Mail-Zugriff, Senden, Empfangen und Löschung.">
+
+
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+  </head>
+  <body class="relative">
+    <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-deep/8 bg-white/88 backdrop-blur-xl">
+  
+  
+  
+  
+  
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    <a href="/de/" title="privacy.fish home" class="no-underline">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/logo.svg" alt="privacy.fish logo" class="h-12 w-auto sm:h-14" loading="eager" fetchpriority="high" />
+  
+
+
+    </a>
+
+    <div class="hidden items-center gap-3 xl:flex">
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/#hero"
+          title="Start"
+          data-nav="/#hero"
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Start
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/blog/"
+          title="Blog"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Blog
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/documentation/"
+          title="Dokumentation"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean active bg-ocean-soft/80 text-ocean"
+        >
+          Dokumentation
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/faq/"
+          title="FAQ"
+          
+          
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          FAQ
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+        <a
+          href="https://github.com/privacy-fish"
+          title="Code"
+          
+          target="_blank" rel="noreferrer"
+          class="navbar-link rounded-full px-3 py-2 text-sm font-semibold tracking-[0.02em] text-deep/66 transition hover:bg-ocean-soft/60 hover:text-ocean"
+        >
+          Code
+        </a>
+      
+    </div>
+
+    <div class="hidden items-center gap-3 xl:flex">
+      <details class="group relative">
+    <summary
+      class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-deep/10 bg-white px-3 py-2 text-sm font-bold text-deep/72 shadow-[0_14px_34px_-28px_rgba(6,47,73,0.5)] transition hover:border-ocean/24 hover:bg-ocean-soft/60 hover:text-ocean [&::-webkit-details-marker]:hidden"
+      aria-label="Sprache"
+    >
+      <span class="flex min-w-0 items-center gap-2">
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-5 w-5 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+        <span class="hidden sm:inline min-w-0 truncate">Deutsch</span>
+      </span>
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-3.5 w-3.5 shrink-0 transition group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M297.4 470.6C309.9 483.1 330.2 483.1 342.7 470.6L534.7 278.6C547.2 266.1 547.2 245.8 534.7 233.3C522.2 220.8 501.9 220.8 489.4 233.3L320 402.7L150.6 233.4C138.1 220.9 117.8 220.9 105.3 233.4C92.8 245.9 92.8 266.2 105.3 278.7L297.3 470.7z"/></svg>
+
+
+    </summary>
+
+    <div class="absolute right-0 z-50 mt-3 w-72 overflow-hidden rounded-[1.5rem] border border-deep/10 bg-white shadow-[0_24px_70px_-42px_rgba(6,47,73,0.34)]">
+      <div class="border-b border-deep/8 px-4 py-3">
+        <p class="text-[0.68rem] font-extrabold tracking-[0.22em] text-amber uppercase">Sprache</p>
+      </div>
+      <div class="max-h-80 overflow-y-auto p-2"><a
+            href="/documentation/user-manual/"
+            title="Zu English wechseln"
+            
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean text-deep/72"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">English</span>
+            
+          </a><a
+            href="/de/documentation/user-manual/"
+            title="Zu Deutsch wechseln"
+            aria-current="true"
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean bg-ocean-soft/80 text-ocean"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">Deutsch</span>
+            
+              <span class="h-2 w-2 rounded-full bg-amber"></span>
+            
+          </a></div>
+    </div>
+  </details>
+      <a
+        href="/de/signup/"
+        title="Konto erstellen"
+        class="inline-flex items-center justify-center rounded-full bg-ocean px-5 py-2.5 text-sm font-bold text-white shadow-[0_16px_32px_-18px_rgba(52,142,195,0.7)] transition hover:bg-deep"
+      >
+        Konto erstellen
+      </a>
+    </div>
+
+    <button
+      data-mobile-menu-toggle
+      data-open-label="Menü öffnen"
+      data-close-label="Menü schließen"
+      type="button"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-transparent text-deep transition hover:bg-ocean-soft hover:text-ocean xl:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Menü öffnen"
+    >
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M96 160C96 142.3 110.3 128 128 128L512 128C529.7 128 544 142.3 544 160C544 177.7 529.7 192 512 192L128 192C110.3 192 96 177.7 96 160zM96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320zM544 480C544 497.7 529.7 512 512 512L128 512C110.3 512 96 497.7 96 480C96 462.3 110.3 448 128 448L512 448C529.7 448 544 462.3 544 480z"/></svg>
+
+
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    data-mobile-menu
+    hidden
+    aria-hidden="true"
+    class="pointer-events-none max-h-0 overflow-hidden border-t border-transparent bg-white opacity-0 shadow-none transition-all duration-500 [&.is-open]:pointer-events-auto [&.is-open]:max-h-[32rem] [&.is-open]:border-deep/8 [&.is-open]:opacity-100 xl:hidden"
+  >
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 sm:px-6 lg:px-8">
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/#hero"
+          title="Start"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Start
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/blog/"
+          title="Blog"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Blog
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/documentation/"
+          title="Dokumentation"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean bg-ocean-soft/70 text-ocean"
+        >
+          Dokumentation
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+          
+        
+        <a
+          href="/de/faq/"
+          title="FAQ"
+          
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          FAQ
+        </a>
+      
+        
+        
+        
+        
+        
+        
+        
+        <a
+          href="https://github.com/privacy-fish"
+          title="Code"
+          target="_blank" rel="noreferrer"
+          class="rounded-2xl px-4 py-3 text-sm font-semibold text-deep/78 transition hover:bg-ocean-soft hover:text-ocean"
+        >
+          Code
+        </a>
+      
+
+      <div class="px-1 py-2">
+        <details class="group relative w-full">
+    <summary
+      class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-deep/10 bg-white px-3 py-2 text-sm font-bold text-deep/72 shadow-[0_14px_34px_-28px_rgba(6,47,73,0.5)] transition hover:border-ocean/24 hover:bg-ocean-soft/60 hover:text-ocean [&::-webkit-details-marker]:hidden w-full justify-between"
+      aria-label="Sprache"
+    >
+      <span class="flex min-w-0 items-center gap-2">
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-5 w-5 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+        <span class=" min-w-0 truncate">Deutsch</span>
+      </span>
+      
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-3.5 w-3.5 shrink-0 transition group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M297.4 470.6C309.9 483.1 330.2 483.1 342.7 470.6L534.7 278.6C547.2 266.1 547.2 245.8 534.7 233.3C522.2 220.8 501.9 220.8 489.4 233.3L320 402.7L150.6 233.4C138.1 220.9 117.8 220.9 105.3 233.4C92.8 245.9 92.8 266.2 105.3 278.7L297.3 470.7z"/></svg>
+
+
+    </summary>
+
+    <div class="relative z-10 mt-3 w-full overflow-hidden rounded-[1.5rem] border border-deep/10 bg-white shadow-[0_24px_70px_-42px_rgba(6,47,73,0.34)]">
+      <div class="border-b border-deep/8 px-4 py-3">
+        <p class="text-[0.68rem] font-extrabold tracking-[0.22em] text-amber uppercase">Sprache</p>
+      </div>
+      <div class="max-h-60 overflow-y-auto p-2"><a
+            href="/documentation/user-manual/"
+            title="Zu English wechseln"
+            
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean text-deep/72"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/gb.svg" alt="English flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">English</span>
+            
+          </a><a
+            href="/de/documentation/user-manual/"
+            title="Zu Deutsch wechseln"
+            aria-current="true"
+            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition hover:bg-ocean-soft/70 hover:text-ocean bg-ocean-soft/80 text-ocean"
+          >
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/flags/de.svg" alt="Deutsch flag" class="h-6 w-6 rounded-full object-cover ring-1 ring-deep/10" loading="lazy" />
+  
+
+
+            <span class="min-w-0 flex-1 truncate">Deutsch</span>
+            
+              <span class="h-2 w-2 rounded-full bg-amber"></span>
+            
+          </a></div>
+    </div>
+  </details>
+      </div>
+
+      <a
+        href="/de/signup/"
+        title="Konto erstellen"
+        class="mt-3 inline-flex items-center justify-center rounded-full bg-ocean px-5 py-3 text-sm font-bold text-white transition hover:bg-deep"
+      >
+        Konto erstellen
+      </a>
+    </div>
+  </div>
+</header>
+
+    <main>
+      
+  
+  
+  
+  
+  
+    
+  
+
+  <section class="bg-[linear-gradient(180deg,#ffffff_0%,#edf5fb_100%)] pt-28 pb-12 sm:pt-32">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-bold tracking-[0.18em] text-ocean uppercase">
+        
+          <a href="/de/documentation/" title="Dokumentation" class="transition hover:text-deep">Dokumentation</a>
+          <span class="h-1 w-1 rounded-full bg-amber"></span>
+        
+        <span>Dokumentation</span>
+      </div>
+
+      <h1 class="mt-5 max-w-4xl text-5xl font-extrabold tracking-[-0.05em] text-deep sm:text-6xl">
+        Benutzerhandbuch
+      </h1>
+
+      
+        <div class="mt-8 aspect-[21/9] max-w-5xl overflow-hidden rounded-[2rem] border border-deep/8 bg-mist shadow-[0_30px_80px_-58px_rgba(6,47,73,0.36)]">
+          <video
+            class="h-full w-full object-cover object-center"
+            muted
+            playsinline
+            preload="auto"
+            data-limited-video
+            data-play-count="1"
+            poster="/videos/posters/secure-email-workflow.jpg"
+          >
+            <source src="/videos/secure-email-workflow.mp4" type="video/mp4" />
+          </video>
+        </div>
+      
+
+      
+        <p class="mt-5 max-w-4xl text-[1.4rem] leading-10 text-deep/80">Benutzerorientierte Hinweise zu Kontoerstellung, SSH-Schlüsseln, Zahlung, Bereitstellung, E-Mail-Zugriff, Senden, Empfangen und Löschung.</p>
+      
+
+      
+        <div class="mt-6 flex flex-wrap gap-3 text-sm font-semibold text-deep/66">
+          <span>2 Min. Lesezeit</span>
+          
+        </div>
+      
+    </div>
+  </section>
+
+  <section class="bg-white pb-20">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="grid gap-12 py-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+        <article class="prose prose-lg prose-headings:scroll-mt-32 prose-headings:font-display prose-headings:tracking-[-0.03em] prose-headings:text-deep prose-h2:text-[32px] prose-h2:font-extrabold prose-p:text-deep/88 prose-a:text-ocean prose-strong:text-deep prose-li:text-deep/88 prose-blockquote:text-deep/84 prose-th:text-deep prose-td:text-deep/84 prose-code:text-ocean prose-code:before:content-none prose-code:after:content-none prose-pre:bg-deep prose-pre:text-white max-w-none">
+          <h2 id="kontoerstellung">Kontoerstellung</h2>
+<h3 id="client-app-installieren">Client-App installieren</h3>
+<h3 id="ssh-schlüssel-für-deine-geräte-erzeugen">SSH-Schlüssel für deine Geräte erzeugen</h3>
+<h3 id="das-anmeldeformular-verwenden">Das Anmeldeformular verwenden</h3>
+<h3 id="eine-private-zahlung-ausführen">Eine private Zahlung ausführen</h3>
+<h3 id="wie-wir-dein-konto-aktivieren">Wie wir dein Konto aktivieren</h3>
+<p>Innerhalb von 24 Stunden nach Eingang deiner Zahlung zusammen mit dem zugehörigen Zahlungscode erstellen Privacy.Fish-Administratoren dein Konto manuell.</p>
+<p>Das Anmeldeformular fragt nicht nach identifizierenden Kontaktinformationen. Deshalb haben wir keine Möglichkeit, dich zu benachrichtigen, wenn das Konto bereit ist. Der sicherste Ansatz ist, nach der Zahlung bis zu 24 Stunden zu warten, bevor du versuchst, das Konto zu nutzen.</p>
+<p>Auch wenn wir sofortige Zahlungsmethoden wie PayPal und Kreditkarten anbieten, verbinden wir den Signup-Webserver absichtlich nicht mit den Mailservern, um neue Konten automatisch zu erstellen. Dem Webserver, auf dem das Anmeldeformular läuft, wird nicht vertraut, automatisch Konten auf der E-Mail-Server-Infrastruktur zu erstellen.</p>
+<p>Wenn du das Anmeldeformular absendest, werden dein gewünschter Benutzername, deine SSH Public Keys und der temporäre Zahlungscode in age-verschlüsselter Form auf dem Webserver gespeichert. Innerhalb von 24 Stunden werden die Daten heruntergeladen, vom Administrator entschlüsselt und danach sicher vom Webserver gelöscht. Mit den entschlüsselten Kontodaten prüfen unsere Administratoren manuell neu eingegangene Zahlungen und erstellen dein Konto auf den E-Mail-Servern.</p>
+<h2 id="client-app-mit-deinem-mail-user-agent-verbinden">Client-App mit deinem Mail User Agent verbinden</h2>
+<h2 id="e-mail-senden">E-Mail senden</h2>
+<h3 id="normale-zustellung">Normale Zustellung</h3>
+<h3 id="warnungen-bei-unsicherem-tls">Warnungen bei unsicherem TLS</h3>
+<h3 id="aliase-verwenden">Aliase verwenden</h3>
+<h2 id="e-mail-empfangen">E-Mail empfangen</h2>
+<h3 id="wie-e-mail-in-deiner-app-heruntergeladen-und-entschlüsselt-wird">Wie E-Mail in deiner App heruntergeladen und entschlüsselt wird</h3>
+<h2 id="e-mail-von-unseren-servern-löschen">E-Mail von unseren Servern löschen</h2>
+<h2 id="aliase-bestimmen-und-verwenden">Aliase bestimmen und verwenden</h2>
+<h2 id="geräte-und-ssh-schlüsselpaare-verwalten">Geräte und SSH-Schlüsselpaare verwalten</h2>
+<h3 id="ein-gerät-hinzufügen">Ein Gerät hinzufügen</h3>
+<h3 id="ein-gerät-entfernen">Ein Gerät entfernen</h3>
+<h3 id="einen-backup-ssh-schlüssel-erstellen">Einen Backup-SSH-Schlüssel erstellen</h3>
+<h3 id="ein-konto-mit-einem-backup-ssh-schlüssel-wiederherstellen">Ein Konto mit einem Backup-SSH-Schlüssel wiederherstellen</h3>
+
+        </article>
+        
+          <aside class="hidden font-display lg:sticky lg:top-28 lg:block lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto">
+            <div class="p-1">
+              <div
+                data-doc-toc
+                class="text-sm leading-6 text-deep/68 [&_a.active]:text-amber [&_a.active]:before:scale-100 [&_a.active]:before:opacity-100 [&_a]:relative [&_a]:block [&_a]:py-2 [&_a]:pl-5 [&_a]:font-bold [&_a]:text-deep/66 [&_a]:no-underline [&_a]:transition [&_a]:before:absolute [&_a]:before:top-[1.05rem] [&_a]:before:left-0 [&_a]:before:h-2 [&_a]:before:w-2 [&_a]:before:scale-50 [&_a]:before:rounded-full [&_a]:before:bg-amber [&_a]:before:opacity-0 [&_a]:before:transition [&_a:hover]:text-amber [&_a:hover]:before:scale-100 [&_a:hover]:before:opacity-70 [&_li]:my-0 [&_ul]:space-y-0.5 [&_ul_ul]:mt-0.5 [&_ul_ul]:pl-4 [&_ul_ul_a]:text-[0.82rem] [&_ul_ul_a]:font-semibold"
+              >
+                <nav id="TableOfContents">
+  <ul>
+    <li><a href="#kontoerstellung" title="Kontoerstellung">Kontoerstellung</a>
+      <ul>
+        <li><a href="#client-app-installieren" title="Client-App installieren">Client-App installieren</a></li>
+        <li><a href="#ssh-schlüssel-für-deine-geräte-erzeugen" title="SSH-Schlüssel für deine Geräte erzeugen">SSH-Schlüssel für deine Geräte erzeugen</a></li>
+        <li><a href="#das-anmeldeformular-verwenden" title="Das Anmeldeformular verwenden">Das Anmeldeformular verwenden</a></li>
+        <li><a href="#eine-private-zahlung-ausführen" title="Eine private Zahlung ausführen">Eine private Zahlung ausführen</a></li>
+        <li><a href="#wie-wir-dein-konto-aktivieren" title="Wie wir dein Konto aktivieren">Wie wir dein Konto aktivieren</a></li>
+      </ul>
+    </li>
+    <li><a href="#client-app-mit-deinem-mail-user-agent-verbinden" title="Client-App mit deinem Mail User Agent verbinden">Client-App mit deinem Mail User Agent verbinden</a></li>
+    <li><a href="#e-mail-senden" title="E-Mail senden">E-Mail senden</a>
+      <ul>
+        <li><a href="#normale-zustellung" title="Normale Zustellung">Normale Zustellung</a></li>
+        <li><a href="#warnungen-bei-unsicherem-tls" title="Warnungen bei unsicherem TLS">Warnungen bei unsicherem TLS</a></li>
+        <li><a href="#aliase-verwenden" title="Aliase verwenden">Aliase verwenden</a></li>
+      </ul>
+    </li>
+    <li><a href="#e-mail-empfangen" title="E-Mail empfangen">E-Mail empfangen</a>
+      <ul>
+        <li><a href="#wie-e-mail-in-deiner-app-heruntergeladen-und-entschlüsselt-wird" title="Wie E-Mail in deiner App heruntergeladen und entschlüsselt wird">Wie E-Mail in deiner App heruntergeladen und entschlüsselt wird</a></li>
+      </ul>
+    </li>
+    <li><a href="#e-mail-von-unseren-servern-löschen" title="E-Mail von unseren Servern löschen">E-Mail von unseren Servern löschen</a></li>
+    <li><a href="#aliase-bestimmen-und-verwenden" title="Aliase bestimmen und verwenden">Aliase bestimmen und verwenden</a></li>
+    <li><a href="#geräte-und-ssh-schlüsselpaare-verwalten" title="Geräte und SSH-Schlüsselpaare verwalten">Geräte und SSH-Schlüsselpaare verwalten</a>
+      <ul>
+        <li><a href="#ein-gerät-hinzufügen" title="Ein Gerät hinzufügen">Ein Gerät hinzufügen</a></li>
+        <li><a href="#ein-gerät-entfernen" title="Ein Gerät entfernen">Ein Gerät entfernen</a></li>
+        <li><a href="#einen-backup-ssh-schlüssel-erstellen" title="Einen Backup-SSH-Schlüssel erstellen">Einen Backup-SSH-Schlüssel erstellen</a></li>
+        <li><a href="#ein-konto-mit-einem-backup-ssh-schlüssel-wiederherstellen" title="Ein Konto mit einem Backup-SSH-Schlüssel wiederherstellen">Ein Konto mit einem Backup-SSH-Schlüssel wiederherstellen</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </aside>
+        
+      </div>
+
+      
+        <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+          
+            <a
+              href="/de/documentation/"
+              title="Zurück zu Dokumentation"
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-deep/12 bg-white px-6 py-3 text-sm font-bold text-deep transition hover:border-ocean/28 hover:text-ocean"
+            >
+              
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M73.4 297.4C60.9 309.9 60.9 330.2 73.4 342.7L233.4 502.7C245.9 515.2 266.2 515.2 278.7 502.7C291.2 490.2 291.2 469.9 278.7 457.4L173.3 352L544 352C561.7 352 576 337.7 576 320C576 302.3 561.7 288 544 288L173.3 288L278.7 182.6C291.2 170.1 291.2 149.8 278.7 137.3C266.2 124.8 245.9 124.8 233.4 137.3L73.4 297.3z"/></svg>
+
+
+              Zurück zu Dokumentation
+            </a>
+          
+          
+          <a
+            href="/de/signup/"
+            title="Konto erstellen"
+            class="inline-flex items-center justify-center rounded-full bg-ocean px-6 py-3 text-sm font-bold text-white transition hover:bg-deep"
+          >
+            Konto erstellen
+          </a>
+        </div>
+      
+    </div>
+  </section>
+
+  <script defer src="/js/feature-videos.js"></script>
+
+    </main>
+    <footer class="border-t border-deep/8 bg-[linear-gradient(180deg,#ffffff_0%,#edf7fd_100%)]">
+  
+  
+  <div class="mx-auto max-w-7xl px-6 pt-16 pb-8 lg:px-8 lg:pt-20">
+    <div class="flex flex-col gap-12 border-b border-deep/8 pb-12 lg:flex-row lg:items-start lg:justify-between">
+      <div class="max-w-xl lg:flex-none">
+        <a href="/de/" title="privacy.fish home" class="inline-block no-underline">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+    <img src="/images/logo.svg" alt="privacy.fish logo" class="h-16 w-auto sm:h-20" loading="lazy" />
+  
+
+
+        </a>
+
+        <p class="mt-6 max-w-lg text-base leading-8 text-deep/70">
+          Ein datenschutzorientierter E-Mail-Dienst, der gespeicherte Daten, Angriffsfläche und Vertrauen minimiert. Privater und sicherer Zugang zum Internet ist ein Menschenrecht.
+        </p>
+      </div>
+
+      <div class="grid gap-8 sm:grid-cols-2 lg:ml-auto lg:flex-none lg:grid-cols-[max-content_minmax(18rem,22rem)] lg:gap-20">
+        <div>
+          <h2 class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">Ressourcen</h2>
+          <nav class="mt-5 space-y-3 text-sm font-semibold text-deep/68">
+            
+              
+              
+              
+              
+              <a href="/de/blog/" title="Blog"  class="block transition hover:text-ocean">Blog</a>
+            
+              
+              
+              
+              
+              <a href="/de/documentation/" title="Dokumentation"  class="block transition hover:text-ocean">Dokumentation</a>
+            
+              
+              
+              
+              
+              <a href="https://github.com/privacy-fish" title="Code" target="_blank" rel="noreferrer" class="block transition hover:text-ocean">Code</a>
+            
+            
+          </nav>
+        </div>
+
+        <div>
+          <h2 class="text-[0.74rem] font-bold tracking-[0.22em] text-amber uppercase">Rechtliches</h2>
+          <nav class="mt-5 space-y-3 text-sm font-semibold text-deep/68">
+            
+              
+              
+              <a href="/de/legal-information/" title="Impressum und Unternehmensangaben" class="block transition hover:text-ocean">Impressum und Unternehmensangaben</a>
+            
+              
+              
+              <a href="/de/terms-and-conditions/" title="Allgemeine Geschäftsbedingungen" class="block transition hover:text-ocean">Allgemeine Geschäftsbedingungen</a>
+            
+          </nav>
+          <p class="mt-6 text-sm leading-6 text-deep/54">
+            In Norwegen gehostet. Gebaut, um so wenig nützliche Daten wie möglich zu speichern. Die Website wird über Cloudflare ausgeliefert. Angaben zum Hosting in Norwegen beziehen sich auf die Infrastruktur des E-Mail-Dienstes, nicht auf die Auslieferung dieser Website.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 pt-6 text-sm text-deep/58 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; 2026 privacy.fish</p>
+      <p>Privacy-first E-Mail, by design.</p>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>

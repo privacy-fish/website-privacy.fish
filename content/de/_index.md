@@ -81,7 +81,7 @@ blocks:
         image_position: "left"
         items:
           - "Wir wollen keine Daten, die wir nicht benötigen, und löschen Daten lieber, als sie dauerhaft schützen zu müssen."
-          - "Keine Analytics, keine Tracker, keine Website-, Mail- oder SSH-Auth-Logs."
+          - "Keine Analytics, keine Tracker, keine Mail- oder SSH-Auth-Logs. Website-Hosting und Verarbeitung von Anfragedaten: siehe <a href=\"/de/documentation/privacy-information/#website-datenschutzinformationen\">Website-Datenschutzinformationen</a>."
           - "Du lädst E-Mails selbst von unseren Servern herunter und löschst sie. Nicht gelöschte E-Mails werden nach 14 Tagen gelöscht."
       - title: "Private Zahlung"
         video: "/videos/private-payment.mp4"

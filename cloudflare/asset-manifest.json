@@ -1,0 +1,454 @@
+{
+  "_headers": {
+    "size": 597,
+    "sha256": "a2c9c6ed81e2ded292e39ba796e785e129daf76c75fdfca608bd54022b676c68"
+  },
+  "_redirects": {
+    "size": 7226,
+    "sha256": "b5aef1a9d9885266a9756a41c2add541df6ebf4d6be6d5023db10f252f617dba"
+  },
+  "apple-touch-icon.png": {
+    "size": 24058,
+    "sha256": "bc442377498ddd2c8623346bec444d2699f73913924e916e7e2c957b346904ab"
+  },
+  "blog/index.html": {
+    "size": 27753,
+    "sha256": "df7a85e8da877e12fc52d4d1c9ba33d6451de70f73843ca46e4a5179cea07721"
+  },
+  "blog/norway-email-privacy-law-why-it-beats-germany-switzerland-the-eu-and-us-for-private-email/index.html": {
+    "size": 42814,
+    "sha256": "c79cda3819f4f2c19d68d76bb88201a30df9a88dfb81eea08540989b2b979a46"
+  },
+  "blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/index.html": {
+    "size": 44904,
+    "sha256": "d328820748eac71ec4d6f88c7d854c67ee5b47bccc4d0d3e487c960f900e34b2"
+  },
+  "blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/index.html": {
+    "size": 32717,
+    "sha256": "8bc755e6ccaeb050815010a3839f5621056ff1d5496509ade990b2342bb42ee0"
+  },
+  "css/main.fb4a1f3f2e5e5ee26fc03b846c7a7a3826a0bf94345f04cf7e04c336ec88c41d.css": {
+    "size": 88604,
+    "sha256": "fb4a1f3f2e5e5ee26fc03b846c7a7a3826a0bf94345f04cf7e04c336ec88c41d"
+  },
+  "de/blog/index.html": {
+    "size": 28199,
+    "sha256": "3ae8fdaf8bc90a085ba298292337bfe86ea9c0b20bbea05ab85c305577b8b67f"
+  },
+  "de/blog/norway-email-privacy-law-why-it-beats-germany-switzerland-the-eu-and-us-for-private-email/index.html": {
+    "size": 45372,
+    "sha256": "0d21419b4f1e35d916163204d8d4342e81e2043ec0358c7762de9a71898ebaff"
+  },
+  "de/blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/index.html": {
+    "size": 47851,
+    "sha256": "df4eeb533138dedc9a149a0ea7442409be4d432a552c97bf3e99005893d9c5f4"
+  },
+  "de/blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/index.html": {
+    "size": 35026,
+    "sha256": "b4bc15b478c19955924d90b97c2f69e506105943e1e747fd488bd20a992b83ab"
+  },
+  "de/documentation/administrator-workstation-design/index.html": {
+    "size": 25253,
+    "sha256": "28c1e53a54df81c715590f1b0f5872e3cac8adeb911140e3ddc6ae1d7abbfa36"
+  },
+  "de/documentation/company-introduction/index.html": {
+    "size": 27130,
+    "sha256": "7f66dd680a91b90ea785377e5f336189dad456968f7909c88c4bd34122c4f438"
+  },
+  "de/documentation/company-philosophy/index.html": {
+    "size": 372,
+    "sha256": "59c413bf3f39a34efc56d665a03ea405e34cb0fbe33f76a8c09aeb513fb32191"
+  },
+  "de/documentation/email-infrastructure-architecture/index.html": {
+    "size": 61591,
+    "sha256": "da4c8c45b5a67b64a34cc29d04b069f4b09ecaa0da5500acb8ad772da4164de4"
+  },
+  "de/documentation/getting-started/openbsd/index.html": {
+    "size": 23735,
+    "sha256": "b46afc1ca5059b0e6f934fa825243c2497a6c908e1e1f12256117ee57e4ee0af"
+  },
+  "de/documentation/index.html": {
+    "size": 42406,
+    "sha256": "940c5db2d5569c9f5e1c99f136d1fd6ec0827dcedac1f82efc9c6fa08c22a43a"
+  },
+  "de/documentation/jurisdiction/index.html": {
+    "size": 83351,
+    "sha256": "ffb3ecc29c5513635f43f625a42885e9edebd3cea711d9cdf79c609983548fd2"
+  },
+  "de/documentation/payment-and-account-creation/index.html": {
+    "size": 369,
+    "sha256": "03ea8dfe2990383e928f2b474785abb44dfd4892843ce415ebc3caa8b7a2518f"
+  },
+  "de/documentation/privacy-information/index.html": {
+    "size": 47860,
+    "sha256": "d0c994780dd669d680f490f1f399771e70202955d50c49b523cbe503958fd030"
+  },
+  "de/documentation/references/index.html": {
+    "size": 30522,
+    "sha256": "9ae992ffdfabd430ad46699135e09baffe3d940df6a7f971e1a344d478ad3865"
+  },
+  "de/documentation/risk-management-and-compromise-response/index.html": {
+    "size": 25811,
+    "sha256": "e12922065a3c95ec65c3a08295375f8c84dee7d0ae68b52ca18305353e68223c"
+  },
+  "de/documentation/user-manual/index.html": {
+    "size": 27903,
+    "sha256": "427c88d3b31bf0606f427d2ea80b9c85a3758ae2c8ad5d4d9089afef2185a7a6"
+  },
+  "de/faq/index.html": {
+    "size": 29596,
+    "sha256": "a6d44d6c5399d5f50a6470f6efc42edf98d64e4dd4f283df166afa2099af3d6e"
+  },
+  "de/index.html": {
+    "size": 66826,
+    "sha256": "21b9b074fa772d2dc741f5440990374734bcdd1d0a0d56fa276be8fed07ca454"
+  },
+  "de/legal-information/index.html": {
+    "size": 20471,
+    "sha256": "dd98ef691845bf6fe8c64cf491de9bda46ac9799207067e459e1ae10b87124a1"
+  },
+  "de/signup/index.html": {
+    "size": 62864,
+    "sha256": "d464e0403304bdeb53cbfa3084a7ad70e06a32bb147bdf283ea88d16937a1e56"
+  },
+  "de/sitemap.xml": {
+    "size": 9038,
+    "sha256": "20f3d6afb21e8f669a113e20bb76cce85f22c345396973564bc83d8c7afac3e6"
+  },
+  "de/terms-and-conditions/index.html": {
+    "size": 21514,
+    "sha256": "316897d639c39b61661fbe1887d092565a287dddecf9682643eb95422c65dcce"
+  },
+  "documentation/administrator-workstation-design/index.html": {
+    "size": 24755,
+    "sha256": "ed598b9570a037474db1aa445b9a5a75123c0142e2607df7be76fcee993af6d7"
+  },
+  "documentation/company-introduction/index.html": {
+    "size": 26225,
+    "sha256": "bfaf0723ba54558f1715097f55244b631c0e4c4e7b5da164d8ca4aa4d8a96e5c"
+  },
+  "documentation/company-philosophy/index.html": {
+    "size": 363,
+    "sha256": "66b09284396b381f95d5e0106674487d908f6c54b551d68cee77c7c253f406e6"
+  },
+  "documentation/email-infrastructure-architecture/index.html": {
+    "size": 57900,
+    "sha256": "23f0beef99bfd81737142711114f6a41f43599913dfba6d62d2dd2a852f58d33"
+  },
+  "documentation/getting-started/openbsd/index.html": {
+    "size": 23206,
+    "sha256": "fb629882b99aa05e530a33a6de07a6eee545297c275bd9b5b98e3cdd4a054997"
+  },
+  "documentation/index.html": {
+    "size": 41918,
+    "sha256": "4fd07f6943a78f6908bafe09fa8c10a1c7f6ff8aee8b5d37c104c1f932c42369"
+  },
+  "documentation/jurisdiction/index.html": {
+    "size": 80023,
+    "sha256": "89647d3ca24353a9efaca86efb0cf705f3addb4962f71a43593dee8e963fb227"
+  },
+  "documentation/payment-and-account-creation/index.html": {
+    "size": 360,
+    "sha256": "c180d51c464d8aa7450edf3d5c6f698110d89333dd10da15312aa7624d69763a"
+  },
+  "documentation/privacy-information/index.html": {
+    "size": 44909,
+    "sha256": "63322cbdca9f5c3bbe827f62388850a12a26ccc43f2ff0950d448e607dac075c"
+  },
+  "documentation/references/index.html": {
+    "size": 29381,
+    "sha256": "17dd8525599893ae8b99c7df763ce3bad726859c3c403bd1101a30c33708edb4"
+  },
+  "documentation/risk-management-and-compromise-response/index.html": {
+    "size": 25109,
+    "sha256": "42f9447c114e3e8d22ba689c4b769251b9927fde33f26008675951c1762ee46e"
+  },
+  "documentation/user-manual/index.html": {
+    "size": 26992,
+    "sha256": "13334b4908f96a8d576c6a5dd9dde01f80d49d9ed2ed984a4aa091c8743cbc42"
+  },
+  "en/index.html": {
+    "size": 258,
+    "sha256": "22bdbf0ef128926015fa381f74188f5249da28f55dc0403b9b42e86d12d16c30"
+  },
+  "en/sitemap.xml": {
+    "size": 8981,
+    "sha256": "363271fc34dbbe9c50c7ff58bb1cf62c39be4c24aeff2a69127309ff62d0b32c"
+  },
+  "faq/index.html": {
+    "size": 29151,
+    "sha256": "dae0f1dc3a722f0f7b11339f44bba1e0fe7bf7ad3cbd1959b6ff839b4829b610"
+  },
+  "favicon-96x96.png": {
+    "size": 11525,
+    "sha256": "c35786022075dba636e99cba2e4f1362af9e1a267dcd7ba753a1e3ade0b414ad"
+  },
+  "favicon.ico": {
+    "size": 15086,
+    "sha256": "d50201bc38971868939945f58976c32649295a2c24ee730de6c0288175827350"
+  },
+  "favicon.svg": {
+    "size": 297963,
+    "sha256": "f643050734f673e1cd143b4ebbfae34fa1f785d4ec75a86a0df86eed013a9cad"
+  },
+  "fonts/iAWriterDuoS-Bold.woff2": {
+    "size": 45532,
+    "sha256": "55ce1ee72f37c39b6794475b452604fcc8f079953d63301ef0317a200979a36b"
+  },
+  "fonts/iAWriterDuoS-BoldItalic.woff2": {
+    "size": 41896,
+    "sha256": "11eafc22d3f82023618986db2528365d898cd0d4f93718b28591f1c4106b7ac9"
+  },
+  "fonts/iAWriterDuoS-Italic.woff2": {
+    "size": 41368,
+    "sha256": "9f222ffef4db4328b76aa1e2fca72c3a3f9259e2d1ec01fcc897771d6ed27d5d"
+  },
+  "fonts/iAWriterDuoS-Regular.woff2": {
+    "size": 44660,
+    "sha256": "06d9d43b41252c748ae4e8f9134c41738e94e67066bf77734b62555fe3c7697a"
+  },
+  "fonts/jetbrains-mono-v24-latin-500.woff2": {
+    "size": 21832,
+    "sha256": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a"
+  },
+  "fonts/jetbrains-mono-v24-latin-600.woff2": {
+    "size": 21860,
+    "sha256": "400c6bfda18d5d14acad1c15d6dcb9f8e13c015e7286317e0b9a482539bef147"
+  },
+  "fonts/jetbrains-mono-v24-latin-700.woff2": {
+    "size": 21908,
+    "sha256": "d0d4e818808f2a0ba39b2b09d1989366f63494e295f003c7ef436697378507e8"
+  },
+  "fonts/jetbrains-mono-v24-latin-800.woff2": {
+    "size": 21236,
+    "sha256": "237d0cbcf1aacd607e07f610d79cbc880edbffcc99ebcf417c502f8fa873ee53"
+  },
+  "fonts/jetbrains-mono-v24-latin-regular.woff2": {
+    "size": 21168,
+    "sha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb"
+  },
+  "fonts/open-sans-v44-latin-500.woff2": {
+    "size": 18728,
+    "sha256": "fcb3290e95d43c9427acb996e3c1243c44f003eae5104707b3f5ed65fba7d452"
+  },
+  "fonts/open-sans-v44-latin-600.woff2": {
+    "size": 18620,
+    "sha256": "a97a6ed7ef9f75c495e9224f5c59b2271d826e4a4345b738b390b0c76cc9f412"
+  },
+  "fonts/open-sans-v44-latin-700.woff2": {
+    "size": 18204,
+    "sha256": "594a622208d1dad5d1dd58aef74f212ce7132d8f0aa5bacea6cfeb86d308c17a"
+  },
+  "fonts/open-sans-v44-latin-800.woff2": {
+    "size": 18600,
+    "sha256": "fef878a06bd272926ceed713ac28deb89e0a9c59f6680925eaed701f3e8b4913"
+  },
+  "fonts/open-sans-v44-latin-regular.woff2": {
+    "size": 18640,
+    "sha256": "0e44026ad31376af1b56593cd4acb4f353f8e8789c51759e18f64578e4ef296a"
+  },
+  "images/flags/de.svg": {
+    "size": 229,
+    "sha256": "c02c7eecdb7d56f92354979649cb3ab72a71a66841fa9772e1cf73b4d95e2938"
+  },
+  "images/flags/gb.svg": {
+    "size": 505,
+    "sha256": "c9024642b4a233b316ddc9a0c395d7b25e71499e53d2ecea0d5b89a8202c7b81"
+  },
+  "images/logo.svg": {
+    "size": 24618,
+    "sha256": "da4800db07a861a49e08d35a1dc4c94d292f4fb474466d7c3352bd8539383cd5"
+  },
+  "images/logos/android.svg": {
+    "size": 1544,
+    "sha256": "5f05dae657da9f31e5d4a09b7976f39881617f6b3e4d4562d9ee16295d250bdb"
+  },
+  "images/logos/bitcoin.svg": {
+    "size": 1498,
+    "sha256": "b014fc93884b416f1ba5d95968a671700707d874b9353327b7c857d427893c6c"
+  },
+  "images/logos/cli.svg": {
+    "size": 1328,
+    "sha256": "0fc6caf69a36f56da59382e1c5ef243c319eec0cb9a7b4b36bd6e952a0378245"
+  },
+  "images/logos/dintero.svg": {
+    "size": 1378,
+    "sha256": "11256d3bb23ede5f4e783e16031ad7e90a45f390c764bc727e654b20a360300d"
+  },
+  "images/logos/iphone.png": {
+    "size": 4594,
+    "sha256": "dff3cc8eb5727f03da4539b586a1e0dd78c59d058aea3ea0e7c41d3c8a4b99ee"
+  },
+  "images/logos/linux.svg": {
+    "size": 447101,
+    "sha256": "266a6688928bc919e06bfc515b5e7336cde707bb990c4d8d59c7660a21357f18"
+  },
+  "images/logos/macos.svg": {
+    "size": 4015,
+    "sha256": "9991841505f7b2fbe57d446dd766860898121ba9955ed2db11c77cf07f0e367f"
+  },
+  "images/logos/openbsd.png": {
+    "size": 43562,
+    "sha256": "6c1f93a69a7444a997ccd7d41ac6cb0cb8671ebe7e88f5fe1fa1d2b8bcb712a5"
+  },
+  "images/logos/paypal.svg": {
+    "size": 11083,
+    "sha256": "036f5ec2d493c1c70c99b98eb3a666241af203a93f3fc3b8b64316794b4dcd3f"
+  },
+  "images/logos/sepa.svg": {
+    "size": 3411,
+    "sha256": "a6468873fed21a0239d3ff035cc0692b043febd5dd608c6320038f94b74b2f46"
+  },
+  "images/logos/windows.svg": {
+    "size": 389,
+    "sha256": "f622b9f4e24e63fc33ab1d6a724361d7d3d5ec78847538eefd00eeeadc0cddf9"
+  },
+  "index.html": {
+    "size": 65781,
+    "sha256": "3c8d9883fac377b670f30b1fede9d2ce9b8bee8d37b668fce7323ccf008bd005"
+  },
+  "js/blog-videos.js": {
+    "size": 4424,
+    "sha256": "0194b26fa9ebc028c5882d18e74793d759f04dd4b795c8c599570d3a951fafa4"
+  },
+  "js/cap-config.js": {
+    "size": 243,
+    "sha256": "eec5602ef3c6f3a37bf2b9e95589be27a542867692e0386b919f6bbc321e6de7"
+  },
+  "js/feature-videos.js": {
+    "size": 2461,
+    "sha256": "22648f7caebcf729a9d54ae25456486ffd8397fde4f66e79af49c59d104fcf38"
+  },
+  "js/signup.js": {
+    "size": 26698,
+    "sha256": "f87cd0490591b484c825de3a1e6ace3cada9437894ec9933c1f00ef7044de06d"
+  },
+  "js/site.js": {
+    "size": 9786,
+    "sha256": "5f7a2d985279289d077f59faf48d4708dfa59254a320f62a2451ab28f18941bf"
+  },
+  "legal-information/index.html": {
+    "size": 19944,
+    "sha256": "f93af42ba960dba436cef6179ea11de307e91caf806c5cb7db60428c99836e26"
+  },
+  "robots.txt": {
+    "size": 14,
+    "sha256": "fd89345af6aca5dab85f2aa6a830e270a362b1fa6b5f19607ddd773a081ed651"
+  },
+  "signup/index.html": {
+    "size": 61523,
+    "sha256": "fa8772d4a97c0ef838f18a8499b1081e31c54583f361c48df4f3eccacf35d808"
+  },
+  "site.webmanifest": {
+    "size": 436,
+    "sha256": "91a78d4fe16316df93ec91b33a15c7ed84aab2b0de8a9959da40f108dfc2154e"
+  },
+  "sitemap.xml": {
+    "size": 422,
+    "sha256": "40c39a7c0790db468ac57162fd6ac53cbb1b5a5e82e91ce11941409b439e4ea4"
+  },
+  "terms-and-conditions/index.html": {
+    "size": 20756,
+    "sha256": "260217fd082d8412060ee7dc1ca3eb1d31527f29857212a961a1a649ef0c10bb"
+  },
+  "videos/blog/norway-email-privacy-law-why-it-beats-germany-switzerland-the-eu-and-us-for-private-email/norway-email-privacy-law.mp4": {
+    "size": 1612117,
+    "sha256": "ecb3aba35c35fffcbc60c0aed9c8aecc4b555a84fc3d69a4d9914a65da9554e1"
+  },
+  "videos/blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/anonymous-online-payment.mp4": {
+    "size": 1337702,
+    "sha256": "62733592f36248f9aced9b9aca79aa0a21c628af0efcd93ea942454c9b3f6310"
+  },
+  "videos/blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/ssh-as-sign-in.mp4": {
+    "size": 1573930,
+    "sha256": "6b463715ad5b3779e96d685366d9a84204b0ab719415306d9b22d1b89e7f6a29"
+  },
+  "videos/data-minimization-by-default-old.mp4": {
+    "size": 811805,
+    "sha256": "121721beab74596f6dd833e77ff562eee62718523baf031c7b6e28e64a43d695"
+  },
+  "videos/data-minimization-by-default-original-old.mp4": {
+    "size": 3605973,
+    "sha256": "51355546da51539f69cab4eadacadd7e9685e1c59e7860aceef33e5d065946a8"
+  },
+  "videos/data-minimization-by-default-original.mp4": {
+    "size": 227778,
+    "sha256": "cc104c18eac0122f41f1a2bfd30bbc4e0e76530a2dbd82a6a4c3608704cb5264"
+  },
+  "videos/data-minimization-by-default.mp4": {
+    "size": 231803,
+    "sha256": "056afe37f6c7bad3c57b393e0d34cd2537da07adc5d85a2280eced68c3f1fbe5"
+  },
+  "videos/norways-privacy-jurisdiction-original.mp4": {
+    "size": 623243,
+    "sha256": "9c0086fe0a2611b82fdf1894ea412ba3591cf8183d89a5ceea573efd65a54e3d"
+  },
+  "videos/norways-privacy-jurisdiction.mp4": {
+    "size": 597771,
+    "sha256": "2ca7442a02bce22070f66b832e33eaef795ea735218ca4819be8822d1cc58be1"
+  },
+  "videos/posters/blog/norway-email-privacy-law-why-it-beats-germany-switzerland-the-eu-and-us-for-private-email/norway-email-privacy-law.jpg": {
+    "size": 34569,
+    "sha256": "1226e502d41dd71531ab1a3051673266fac512fdc306c5bcbffb6af72487f53b"
+  },
+  "videos/posters/blog/the-most-privacy-friendly-one-time-payment-form-you-can-build/anonymous-online-payment.jpg": {
+    "size": 39703,
+    "sha256": "46777b655e18c61c89ba7281184c26c390d1bd72cb3071e975c850e0996992ce"
+  },
+  "videos/posters/blog/there-is-better-authentication-than-username-and-password-why-we-trust-ssh-instead/ssh-as-sign-in.jpg": {
+    "size": 61429,
+    "sha256": "34960ff6bd313458713f2464bf650bab15b0572e2962c41398ddc5055ed648f0"
+  },
+  "videos/posters/data-minimization-by-default.jpg": {
+    "size": 16499,
+    "sha256": "c4653b22c975a82f587f141ef0b1663e45e4cecc058c19ad1c2b0fba1591e3a2"
+  },
+  "videos/posters/norways-privacy-jurisdiction.jpg": {
+    "size": 31747,
+    "sha256": "4c44af08094599ab44c5ca2a01630f7657ad100ca8ffecfd8d41c87cf9d967f8"
+  },
+  "videos/posters/private-payment.jpg": {
+    "size": 44747,
+    "sha256": "020b2a961ebd702fad06f74601c7f2e535301cb2d9e2844c157eb68dac8b2a00"
+  },
+  "videos/posters/secure-email-workflow.jpg": {
+    "size": 38300,
+    "sha256": "9acd8932d8666a903bb52888a085c27b4fbf7e06eb285bf505c2743c2a12b0b6"
+  },
+  "videos/posters/security-model.jpg": {
+    "size": 22096,
+    "sha256": "13e19c104bd58b74877ed550aee58c84c1466fe30ba762f2a51568df0db0b189"
+  },
+  "videos/private-payment-original.mp4": {
+    "size": 1901916,
+    "sha256": "0d8b855368b86cda6515108806c87b980cbd449ff0a575fb75a14806073c4c67"
+  },
+  "videos/private-payment.mp4": {
+    "size": 1011732,
+    "sha256": "54c5aa56143ed94a658985a66d9c9de6f6dc9d0f9d34a638dad20205dc9635b3"
+  },
+  "videos/secure-email-workflow-original.mp4": {
+    "size": 722074,
+    "sha256": "9bf04af67b8c23154323bd1011ae1efe30b81ce40c7853e6da2414536c993df3"
+  },
+  "videos/secure-email-workflow.mp4": {
+    "size": 687084,
+    "sha256": "b34ca343e9ad00515acd9b846e643690250d2731afbb6040d57ae0f702854238"
+  },
+  "videos/security-model-original.mp4": {
+    "size": 649267,
+    "sha256": "fb999dfc06e59df082d2a2f26a101654eddc6eb90b62c7bf8dbad1ebc4e1532e"
+  },
+  "videos/security-model.mp4": {
+    "size": 575369,
+    "sha256": "f739ac75a039ecc4820e426e75bb79fbad132aefcf75ae36f36a60031a408ad4"
+  },
+  "web-app-manifest-192x192.png": {
+    "size": 26200,
+    "sha256": "816fc9c64469ad8c0cb12099c8a6e655c9a381299b9ffac01304aa5ab1dc8950"
+  },
+  "web-app-manifest-512x512.png": {
+    "size": 83758,
+    "sha256": "15883176e4ea2760604a9152953fdf214e25786d093a1aa9b8e7512c3f9c579c"
+  }
+}
