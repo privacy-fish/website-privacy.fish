@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "privacy-fish-archive",
+  "name": "privacy-fish-public",
   "compatibility_date": "2026-12-14",
   "workers_dev": false,
   "preview_urls": false,
